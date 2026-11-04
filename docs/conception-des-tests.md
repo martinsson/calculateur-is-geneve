@@ -46,7 +46,7 @@ Limite : ce simulateur n'est pas tenu par un contrat partagé avec le vrai backe
 
 ## Politesse envers le service public
 
-`CALCULETTE_DELAI_MS` (250 ms par défaut) espace les appels REST. `CALCULETTE_PAS_EXHAUSTIF` (50 par défaut) n'interroge qu'une tranche sur N. Sur la réécriture : délai 0, pas 1.
+`CALCULETTE_DELAI_MS` (250 ms par défaut) espace les appels REST. `CALCULETTE_PAS_EXHAUSTIF` (100 par défaut) n'interroge qu'une tranche sur N. Sur la réécriture : délai 0, pas 1.
 
 ## Limites connues
 
@@ -54,3 +54,13 @@ Limite : ce simulateur n'est pas tenu par un contrat partagé avec le vrai backe
 - Le fichier `01` et la liste des années dépendent du calendrier : à mettre à jour à l'ouverture de 2027.
 - Les textes d'aide ne sont vérifiés que par extraits.
 - Les rendus visuels, l'accessibilité et les navigateurs autres que Chromium ne sont pas couverts.
+
+## Dernière exécution sur le service public (4 novembre 2026)
+
+| Suite | Résultat |
+|---|---|
+| `test:ui` | 165 scénarios sur 165 |
+| `test:api` | 798 scénarios sur 798 |
+| `test:exhaustif`, pas de 100 | 87 scénarios sur 87, dont 10 rejoués après correction (coupures réseau, écarts ajoutés à la liste connue) |
+
+Les 7 exemples `@ecart-publication` sont exclus de ces résultats. Ils n'ont encore jamais été vus au vert, faute de cible conforme aux publications.
