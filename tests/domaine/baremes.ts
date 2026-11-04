@@ -18,19 +18,26 @@ function charger(fichier: string): Table {
 export const chargerPerception = (annee: number): Table => charger(`perception-${annee}.csv`);
 export const chargerRectification = (annee: number): Table => charger(`rectification-${annee}.csv`);
 
-/** Le revenu annuel est ramené au mois (revenu / 12) pour trouver la tranche. */
-export function tauxPourRevenuAnnuel(tranches: Tranche[], revenuAnnuel: number): number {
-  const mensuelCentimes = (revenuAnnuel * 100) / 12;
-  let taux = 0;
+const enCentimes = (chf: number) => Math.round(chf * 100);
+
+/** Le revenu annuel est ramené au mois (revenu / 12) pour trouver la tranche. Calcul entier : aucune erreur de flottant. */
+export function trancheDuRevenu(tranches: Tranche[], revenuAnnuel: number): Tranche | undefined {
+  const annuelCentimes = enCentimes(revenuAnnuel);
+  let trouvee: Tranche | undefined;
   for (const t of tranches) {
-    if (t.seuilCentimes > mensuelCentimes) break;
-    taux = t.tauxCentiemes;
+    if (t.seuilCentimes * 12 > annuelCentimes) break;
+    trouvee = t;
   }
-  return taux;
+  return trouvee;
 }
 
-/** Impôt = revenu × taux, tronqué au multiple de 5 centimes inférieur. */
+export const tauxPourRevenuAnnuel = (tranches: Tranche[], revenuAnnuel: number): number =>
+  trancheDuRevenu(tranches, revenuAnnuel)?.tauxCentiemes ?? 0;
+
+/** Impôt = revenu × taux, tronqué au multiple de 5 centimes inférieur. Calcul entier. */
 export function impotEnCentimes(revenuAnnuel: number, tauxCentiemes: number): number {
-  const centimes = Math.round(revenuAnnuel * tauxCentiemes) / 100;
-  return Math.floor(centimes / 5 + 1e-9) * 5;
+  return Math.floor((enCentimes(revenuAnnuel) * tauxCentiemes) / 50_000) * 5;
 }
+
+/** Premier revenu annuel entier de la tranche. */
+export const revenuAnnuelMinimal = (t: Tranche): number => Math.ceil((t.seuilCentimes * 12) / 100);

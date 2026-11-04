@@ -1,14 +1,22 @@
 # Tables officielles de référence
 
-Oracle indépendant de l'application : ces fichiers ne viennent pas de la calculette, mais des publications de l'AFC.
+Oracle indépendant de l'application : ces fichiers ne viennent pas de la calculette, mais des publications de l'AFC, conservées telles quelles dans `sources/` (`sources/manifeste.json` : page, URL, date de téléchargement, sha256).
 
-| Fichiers | Source | Page |
+| Fichiers | Barèmes | Source |
 |---|---|---|
-| `perception-AAAA.csv` | fichiers ASCII `tarAAge.txt`, enregistrements de type `06` (A, B, C, H) | `https://www.ge.ch/document/baremes-AAAA-perception-impot-source-au-format-ascii` |
-| `rectification-AAAA.csv` | PDF « Barème C de rectification », converti avec `pdftotext -layout` | `https://www.ge.ch/document/bareme-c-rectification-impot-source-AAAA` |
+| `perception-AAAA.csv` | A, B, C, H1-H5 | ASCII `tarAAge.txt`, enregistrements `06` |
+| `perception-AAAA.csv` | H0 | PDF « Barèmes de rectification » : H0 n'est publié que là |
+| `rectification-AAAA.csv` | Cr0-Cr5 | PDF « Barème C de rectification » |
 
-Colonnes : `code`, `seuil_mensuel_centimes` (borne basse de la tranche), `taux_centiemes_pct` (1106 = 11,06 %).
+Années : 2018 à 2026. Colonnes : `code`, `seuil_mensuel_centimes` (borne basse de la tranche), `taux_centiemes_pct` (1106 = 11,06 %).
 
-Limite : le barème `H0` n'existe dans aucune publication, alors que l'application le propose (anomalie A-05). Ses valeurs dans les scénarios sont donc caractérisées depuis l'application, pas validées par l'oracle.
+## À savoir sur les sources
 
-Régénération : `tools/exporter_baremes.py`, à partir des fichiers téléchargés.
+- En 2018-2020, l'ASCII contient chaque code deux fois (`0601GEA0N` et `0601GEA0Y`), avec des taux identiques. Seule la variante `N` est retenue.
+- La convention des bornes change : `5'300.05 – 5'400` jusqu'en 2023, `5'100 – 5'199.95` depuis 2024. La recherche par seuil en centimes couvre les deux.
+- A1-A5 n'existent qu'en ASCII : leurs écarts éventuels ne peuvent pas être recoupés avec un PDF.
+- ASCII, PDF de perception et PDF de rectification ne présentent aucune différence de 2018 à 2026 sur tous les points comparés (voir `docs/validation-baremes.md`).
+
+## Régénération
+
+`python3 tools/exporter_baremes.py testdata/baremes/sources testdata/baremes`

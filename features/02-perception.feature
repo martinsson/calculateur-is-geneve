@@ -31,6 +31,7 @@ Fonctionnalité: Taux et impôt des barèmes de perception A, B, C et H
       | C3 | 2024 | 95000 | 5.65 | 5367.50 | revenu courant |
       | C4 | 2024 | 95000 | 3.23 | 3068.50 | revenu courant |
       | C5 | 2024 | 95000 | 1.25 | 1187.50 | revenu courant |
+      | H0 | 2024 | 95000 | 8.02 | 7619.00 | revenu courant |
       | H1 | 2024 | 95000 | 4.08 | 3876.00 | revenu courant |
       | H2 | 2024 | 95000 | 0.97 | 921.50 | revenu courant |
       | H3 | 2024 | 95000 | 0.00 | 0.00 | revenu courant |
@@ -54,6 +55,7 @@ Fonctionnalité: Taux et impôt des barèmes de perception A, B, C et H
       | C3 | 2025 | 95000 | 4.90 | 4655.00 | revenu courant |
       | C4 | 2025 | 95000 | 2.74 | 2603.00 | revenu courant |
       | C5 | 2025 | 95000 | 0.96 | 912.00 | revenu courant |
+      | H0 | 2025 | 95000 | 7.15 | 6792.50 | revenu courant |
       | H1 | 2025 | 95000 | 3.53 | 3353.50 | revenu courant |
       | H2 | 2025 | 95000 | 0.74 | 703.00 | revenu courant |
       | H3 | 2025 | 95000 | 0.00 | 0.00 | revenu courant |
@@ -77,6 +79,7 @@ Fonctionnalité: Taux et impôt des barèmes de perception A, B, C et H
       | C3 | 2026 | 95000 | 4.77 | 4531.50 | revenu courant |
       | C4 | 2026 | 95000 | 2.62 | 2489.00 | revenu courant |
       | C5 | 2026 | 95000 | 0.87 | 826.50 | revenu courant |
+      | H0 | 2026 | 95000 | 6.97 | 6621.50 | revenu courant |
       | H1 | 2026 | 95000 | 3.36 | 3192.00 | revenu courant |
       | H2 | 2026 | 95000 | 0.61 | 579.50 | revenu courant |
       | H3 | 2026 | 95000 | 0.00 | 0.00 | revenu courant |
@@ -212,6 +215,13 @@ Fonctionnalité: Taux et impôt des barèmes de perception A, B, C et H
       | C5 | 2024 | 906599 | 31.98 | 289930.35 | haut de tranche médiane |
       | C5 | 2024 | 98106600 | 42.19 | 41391174.50 | bas de dernière tranche |
       | C5 | 2024 | 99999999 | 42.19 | 42189999.55 | plafond de saisie |
+      | H0 | 2024 | 0 | 0.00 | 0.00 | revenu nul |
+      | H0 | 2024 | 44999 | 0.00 | 0.00 | dernier franc sans impôt |
+      | H0 | 2024 | 45000 | 0.06 | 27.00 | premier franc imposé |
+      | H0 | 2024 | 829800 | 33.15 | 275078.70 | bas de tranche médiane |
+      | H0 | 2024 | 832199 | 33.15 | 275873.95 | haut de tranche médiane |
+      | H0 | 2024 | 98106600 | 42.20 | 41400985.20 | bas de dernière tranche |
+      | H0 | 2024 | 99999999 | 42.20 | 42199999.55 | plafond de saisie |
       | H1 | 2024 | 0 | 0.00 | 0.00 | revenu nul |
       | H1 | 2024 | 70199 | 0.00 | 0.00 | dernier franc sans impôt |
       | H1 | 2024 | 70200 | 0.10 | 70.20 | premier franc imposé |
@@ -371,6 +381,13 @@ Fonctionnalité: Taux et impôt des barèmes de perception A, B, C et H
       | C5 | 2025 | 911399 | 30.15 | 274786.75 | haut de tranche médiane |
       | C5 | 2025 | 98106600 | 40.52 | 39752794.30 | bas de dernière tranche |
       | C5 | 2025 | 99999999 | 40.52 | 40519999.55 | plafond de saisie |
+      | H0 | 2025 | 0 | 0.00 | 0.00 | revenu nul |
+      | H0 | 2025 | 45599 | 0.00 | 0.00 | dernier franc sans impôt |
+      | H0 | 2025 | 45600 | 0.06 | 27.35 | premier franc imposé |
+      | H0 | 2025 | 832200 | 31.30 | 260478.60 | bas de tranche médiane |
+      | H0 | 2025 | 834599 | 31.30 | 261229.45 | haut de tranche médiane |
+      | H0 | 2025 | 98106600 | 40.54 | 39772415.60 | bas de dernière tranche |
+      | H0 | 2025 | 99999999 | 40.54 | 40539999.55 | plafond de saisie |
       | H1 | 2025 | 0 | 0.00 | 0.00 | revenu nul |
       | H1 | 2025 | 70799 | 0.00 | 0.00 | dernier franc sans impôt |
       | H1 | 2025 | 70800 | 0.03 | 21.20 | premier franc imposé |
@@ -532,6 +549,13 @@ Fonctionnalité: Taux et impôt des barèmes de perception A, B, C et H
       | C5 | 2026 | 913799 | 29.91 | 273317.25 | haut de tranche médiane |
       | C5 | 2026 | 98106600 | 40.48 | 39713551.65 | bas de dernière tranche |
       | C5 | 2026 | 99999999 | 40.48 | 40479999.55 | plafond de saisie |
+      | H0 | 2026 | 0 | 0.00 | 0.00 | revenu nul |
+      | H0 | 2026 | 46199 | 0.00 | 0.00 | dernier franc sans impôt |
+      | H0 | 2026 | 46200 | 0.06 | 27.70 | premier franc imposé |
+      | H0 | 2026 | 832200 | 31.04 | 258314.85 | bas de tranche médiane |
+      | H0 | 2026 | 834599 | 31.04 | 259059.50 | haut de tranche médiane |
+      | H0 | 2026 | 98106600 | 40.50 | 39733173.00 | bas de dernière tranche |
+      | H0 | 2026 | 99999999 | 40.50 | 40499999.55 | plafond de saisie |
       | H1 | 2026 | 0 | 0.00 | 0.00 | revenu nul |
       | H1 | 2026 | 71999 | 0.00 | 0.00 | dernier franc sans impôt |
       | H1 | 2026 | 72000 | 0.08 | 57.60 | premier franc imposé |

@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs';
 import { chargerPerception, chargerRectification, impotEnCentimes, tauxPourRevenuAnnuel, type Tranche } from '../tests/domaine/baremes.ts';
 
 const ANNEES = [2024, 2025, 2026];
-const PERCEPTION = [...['A', 'B', 'C'].flatMap((f) => [0, 1, 2, 3, 4, 5].map((n) => `${f}${n}`)), ...[1, 2, 3, 4, 5].map((n) => `H${n}`)];
+const PERCEPTION = [...['A', 'B', 'C'].flatMap((f) => [0, 1, 2, 3, 4, 5].map((n) => `${f}${n}`)), ...[0, 1, 2, 3, 4, 5].map((n) => `H${n}`)];
 const REVENU_MAX = 99_999_999;
 
 const annuel = (t: Tranche) => Math.ceil((t.seuilCentimes * 12) / 100);

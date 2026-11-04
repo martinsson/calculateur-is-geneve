@@ -8,6 +8,7 @@
     "test:api": "cucumber-js --profile api",
     "test:ui": "cucumber-js --profile ui",
     "test:exhaustif": "cucumber-js --profile exhaustif",
+    "test:proprietes": "cucumber-js --profile proprietes",
     "test": "npm run test:api && npm run test:ui",
     "typecheck": "tsc --noEmit",
     "generer:exemples": "tsx tools/generer-exemples.ts"

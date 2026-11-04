@@ -15,13 +15,13 @@ export default { ...commun };
 
 export const api = {
   ...commun,
-  tags: `not @ui-seulement and not @exhaustif and ${horsCible}`,
+  tags: `not @ui-seulement and not @exhaustif and not @proprietes and ${horsCible}`,
   worldParameters: { pilote: 'api' },
 };
 
 export const ui = {
   ...commun,
-  tags: `not @api-seulement and not @exhaustif and ${horsCible}`,
+  tags: `not @api-seulement and not @exhaustif and not @proprietes and ${horsCible}`,
   worldParameters: { pilote: 'ui' },
   parallel: 4,
 };
@@ -29,5 +29,11 @@ export const ui = {
 export const exhaustif = {
   ...commun,
   tags: `@exhaustif and ${horsCible}`,
+  worldParameters: { pilote: 'api' },
+};
+
+export const proprietes = {
+  ...commun,
+  tags: '@proprietes',
   worldParameters: { pilote: 'api' },
 };
