@@ -17,10 +17,6 @@ Fonctionnalité: Saisie du formulaire
       Et le champ "revenu conjoint" est absent
       Et le champ "pour le taux" est absent
 
-    Scénario: La racine de l'application redirige vers l'étape 1
-      Quand j'ouvre directement l'étape 1
-      Alors je suis à l'étape 1
-
     Scénario: Le choix d'une année active la liste des barèmes
       Soit la calculette est ouverte
       Quand je choisis l'année 2026
@@ -35,6 +31,16 @@ Fonctionnalité: Saisie du formulaire
       Soit la calculette est ouverte
       Alors la page affiche "Les barèmes C0 à C5 sont des barèmes de perception, utilisés par les employeurs"
       Et la page affiche "Les barèmes Cr0 à Cr5 sont des barèmes de rectification, utilisés uniquement par l'Administration fiscale cantonale."
+
+    Scénario: Le texte d'aide explique quand cocher « Pour le taux »
+      Soit l'année 2026 et le barème "Cr0" sont choisis
+      Alors la page affiche "Cochez la case Pour le taux si vous êtes dans la situation suivante :"
+      Et la page affiche "Vous êtes non résident dans le canton de Genève (frontalier) et votre conjoint travaille :"
+      Et la page affiche "à l'étranger"
+      Et la page affiche "dans un autre canton que Genève"
+      Et la page affiche "ou vous êtes résident à Genève et votre conjoint travaille à l'étranger."
+      Et la page affiche "En effet, dans ces cas, les revenus de votre conjoint ne seront pris en compte que pour la détermination du taux d'imposition."
+      Et la page affiche "Par conséquent, si vous et votre conjoint travaillez tous les deux à Genève, ne cochez pas la case Pour le taux."
 
   Règle: Les champs du couple n'apparaissent que pour un barème de rectification
 
@@ -66,6 +72,27 @@ Fonctionnalité: Saisie du formulaire
       Soit l'année 2026 et le barème "Cr1" sont choisis
       Quand je choisis le barème "C1"
       Alors le champ "revenu conjoint" est absent
+
+    Scénario: Changer de barème conserve le revenu du contribuable
+      Soit l'année 2026 et le barème "C0" sont choisis
+      Quand je tape "60000" dans le champ "revenu contribuable"
+      Et je quitte le champ "revenu contribuable"
+      Et je choisis le barème "Cr0"
+      Alors le champ "revenu contribuable" contient "60'000"
+
+    @anomalie
+    Scénario: A-21 Quitter puis retrouver la rectification vide le revenu du conjoint affiché, mais laisse la case cochée
+      Soit l'année 2026 et le barème "Cr0" sont choisis
+      Quand je tape "60000" dans le champ "revenu contribuable"
+      Et je tape "40000" dans le champ "revenu conjoint"
+      Et je coche "pour le taux"
+      Et je choisis le barème "C0"
+      Et je choisis le barème "Cr0"
+      Alors le champ "revenu conjoint" contient ""
+      Et la case "pour le taux" est cochée
+      Quand je lance le calcul
+      Alors 1 message "Ce champ est obligatoire" est affiché
+      Et je suis à l'étape 1
 
   Règle: Les champs obligatoires sont contrôlés à la validation
 
@@ -101,6 +128,36 @@ Fonctionnalité: Saisie du formulaire
       Quand je tape "50000" dans le champ "revenu contribuable"
       Et je valide avec la touche Entrée dans le champ "revenu contribuable"
       Alors je suis à l'étape 2
+
+    Scénario: Quitter un champ vide n'affiche pas d'erreur avant la première validation
+      Soit l'année 2026 et le barème "A0" sont choisis
+      Quand je place le focus sur le champ "revenu contribuable"
+      Et je quitte le champ "revenu contribuable"
+      Alors le message "Ce champ est obligatoire" n'est pas affiché
+      Et le champ "revenu contribuable" n'est pas marqué invalide
+
+    Scénario: Après une validation, le message suit la saisie
+      Soit l'année 2026 et le barème "A0" sont choisis
+      Quand je lance le calcul
+      Alors 1 message "Ce champ est obligatoire" est affiché
+      Quand je tape "1" dans le champ "revenu contribuable"
+      Alors aucun message "Ce champ est obligatoire" n'est affiché
+      Quand j'efface le dernier caractère
+      Alors 1 message "Ce champ est obligatoire" est affiché
+
+    Scénario: Choisir l'année retire son message sans attendre une nouvelle validation
+      Soit la calculette est ouverte
+      Quand je lance le calcul
+      Alors 3 messages "Ce champ est obligatoire" sont affichés
+      Quand je choisis l'année 2026
+      Alors 2 messages "Ce champ est obligatoire" sont affichés
+
+    Scénario: La validation ramène au premier champ en erreur
+      Soit l'écran mesure 1280 pixels de large et 400 de haut
+      Et la calculette est ouverte
+      Quand je fais défiler la page jusqu'en bas
+      Et je lance le calcul
+      Alors le champ "année" est visible dans la fenêtre
 
   Règle: La saisie d'un revenu n'accepte que des chiffres, 8 au maximum
 
@@ -147,6 +204,60 @@ Fonctionnalité: Saisie du formulaire
       Et je quitte le champ "revenu conjoint"
       Alors le champ "revenu conjoint" contient "12'345"
 
+    Scénario: Revenir au champ par Tab retire le séparateur et place le curseur à la fin
+      Soit l'année 2026 et le barème "A0" sont choisis
+      Quand je tape "12345" dans le champ "revenu contribuable"
+      Et j'appuie sur la touche "Tab"
+      Alors le champ "revenu contribuable" contient "12'345"
+      Quand j'appuie sur la touche "Maj+Tab"
+      Alors le champ "revenu contribuable" contient "12345"
+      Quand je tape au clavier "9"
+      Alors le champ "revenu contribuable" contient "123459"
+
+    Scénario: Une lettre tapée au milieu est refusée sans déplacer le curseur
+      Soit l'année 2026 et le barème "A0" sont choisis
+      Quand je tape "12345" dans le champ "revenu contribuable"
+      Et je déplace le curseur de 2 caractères vers la gauche
+      Et je tape au clavier "x"
+      Alors le champ "revenu contribuable" contient "12345"
+      Quand je tape au clavier "9"
+      Alors le champ "revenu contribuable" contient "123945"
+      Quand j'efface le dernier caractère
+      Alors le champ "revenu contribuable" contient "12345"
+
+    Plan du scénario: Coller <collé> donne <valeur>
+      Soit l'année 2026 et le barème "A0" sont choisis
+      Quand je colle "<collé>" dans le champ "revenu contribuable"
+      Alors le champ "revenu contribuable" contient "<valeur>"
+
+      Exemples:
+        | collé     | valeur   |
+        | 12345     | 12345    |
+        | 123456789 | 12345678 |
+
+    @anomalie
+    Plan du scénario: A-20 Coller <collé> est refusé sans aucun message
+      Soit l'année 2026 et le barème "A0" sont choisis
+      Quand je colle "<collé>" dans le champ "revenu contribuable"
+      Alors le champ "revenu contribuable" contient ""
+      Et le message "Ce champ est obligatoire" n'est pas affiché
+
+      Exemples:
+        | collé   |
+        | 12'345  |
+        | 12 345  |
+        | 12.50   |
+        | abc     |
+
+    @anomalie
+    Scénario: A-20 Les zéros de tête disparaissent à l'affichage, puis réapparaissent
+      Soit l'année 2026 et le barème "A0" sont choisis
+      Quand je tape "00012345" dans le champ "revenu contribuable"
+      Et je quitte le champ "revenu contribuable"
+      Alors le champ "revenu contribuable" contient "12'345"
+      Quand je clique dans le champ "revenu contribuable"
+      Alors le champ "revenu contribuable" contient "00012345"
+
     Scénario: Un revenu formaté est calculé sur sa valeur numérique
       Soit l'année 2026 et le barème "A0" sont choisis
       Et j'observe les appels au calcul
@@ -188,6 +299,26 @@ Fonctionnalité: Saisie du formulaire
         les revenus bruts d’activité lucrative dépendante ou indépendante
         les revenus bruts acquis en compensation (chômage, maladie,accident, etc.)
         """
+
+    Scénario: L'infobulle apparaît au focus, pas au survol, et disparaît en quittant le champ
+      Soit l'année 2026 et le barème "A0" sont choisis
+      Quand je survole le champ "revenu contribuable"
+      Alors l'infobulle n'est pas affichée
+      Quand je place le focus sur le champ "revenu contribuable"
+      Alors l'infobulle est affichée
+      Quand je quitte le champ "revenu contribuable"
+      Alors l'infobulle n'est pas affichée
+
+    Plan du scénario: Sur un écran large de <largeur> pixels, l'infobulle s'affiche <position> du champ
+      Soit l'écran mesure <largeur> pixels de large et 900 de haut
+      Et l'année 2026 et le barème "A0" sont choisis
+      Quand je place le focus sur le champ "revenu contribuable"
+      Alors l'infobulle s'affiche <position> du champ "revenu contribuable"
+
+      Exemples:
+        | largeur | position   |
+        | 800     | en dessous |
+        | 1280    | à droite   |
 
   Règle: Le taux de change dépend de l'année du calcul et de la date du jour
 

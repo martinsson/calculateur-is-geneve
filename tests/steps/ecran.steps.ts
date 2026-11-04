@@ -1,13 +1,9 @@
 import assert from 'node:assert/strict';
 import { Given, Then, When, type DataTable } from '@cucumber/cucumber';
-import { CHAMPS } from '../drivers/piloteUi.ts';
+import { CHAMP_PAR_NOM as CHAMP } from '../drivers/piloteUi.ts';
 import type { Route } from 'playwright';
 import type { Monde } from '../support/monde.ts';
 
-const CHAMP: Record<string, string> = {
-  'année': CHAMPS.annee, 'barème': CHAMPS.bareme, 'revenu contribuable': CHAMPS.revenuContribuable,
-  'revenu conjoint': CHAMPS.revenuConjoint, 'pour le taux': CHAMPS.pourLeTaux,
-};
 const champ = (m: Monde, nom: string) => m.ui.champ(CHAMP[nom]);
 const texte = (s: string) => s.replace(/\s+/g, ' ').trim();
 
@@ -33,10 +29,18 @@ When('je clique sur {string}', async function (this: Monde, bouton: string) { aw
 When('je recharge la page', async function (this: Monde) { await this.ui.page.reload(); });
 When('j\'ouvre directement l\'étape {int}', async function (this: Monde, n: number) { await this.ui.page.goto(this.ui.urlEtape(n)); });
 
+async function calculerPerception(m: Monde, bareme: string, annee: number, revenu: number | string) {
+  await m.ui.remplir({ annee, bareme, revenuContribuable: revenu as number });
+  await m.ui.calculer();
+  await m.ui.attendreResultat();
+}
+
 When('je calcule le barème {string} en {int} pour {int} CHF', async function (this: Monde, bareme: string, annee: number, revenu: number) {
-  await this.ui.remplir({ annee, bareme, revenuContribuable: revenu });
-  await this.ui.calculer();
-  await this.ui.attendreResultat();
+  await calculerPerception(this, bareme, annee, revenu);
+});
+
+When('je calcule le barème {string} en {int} pour {string} CHF', async function (this: Monde, bareme: string, annee: number, revenu: string) {
+  await calculerPerception(this, bareme, annee, revenu);
 });
 
 When('je calcule la rectification {string} en {int} pour {int} CHF et {int} CHF', async function (this: Monde, bareme: string, annee: number, revenu: number, conjoint: number) {
@@ -59,12 +63,17 @@ Then('le champ {string} est activé', async function (this: Monde, nom: string) 
     return el && !el.disabled;
   }, CHAMP[nom]);
 });
+Then('la case {string} est cochée', async function (this: Monde, nom: string) { assert.equal(await champ(this, nom).isChecked(), true); });
 Then('la case {string} est décochée', async function (this: Monde, nom: string) { assert.equal(await champ(this, nom).isChecked(), false); });
 
 Then('{int} message(s) {string} est/sont affiché(s)', async function (this: Monde, nombre: number, message: string) {
   const messages = this.ui.page.locator('.text-danger', { hasText: message });
   await messages.nth(nombre - 1).waitFor();
   assert.equal(await messages.count(), nombre);
+});
+
+Then('aucun message {string} n\'est affiché', async function (this: Monde, message: string) {
+  await this.ui.page.locator('.text-danger', { hasText: message }).first().waitFor({ state: 'detached' });
 });
 
 Then('le message {string} n\'est pas affiché', async function (this: Monde, message: string) {
@@ -103,6 +112,7 @@ Then('les étapes affichées sont {string} avec {string} active', async function
 
 Then('les données en entrée sont :', async function (this: Monde, table: DataTable) {
   const legende = this.ui.page.locator('table', { hasText: 'Données en entrée' });
+  await legende.waitFor();
   const lignes = await legende.locator('tbody tr').evaluateAll((trs) =>
     trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => (td as HTMLElement).innerText.trim())));
   assert.deepStrictEqual(lignes, table.raw());

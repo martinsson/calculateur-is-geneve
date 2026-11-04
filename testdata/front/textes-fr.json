@@ -1,0 +1,73 @@
+{
+  "Calculette": {
+    "titre": "Calculette de l'impôt à la source",
+    "progressBar": {
+      "etape1": "Saisie des données",
+      "etape2": "Résultat"
+    },
+    "titreFormulaire": "2. Calcul de l'Impôt à la source selon barème",
+    "infoFormulaire": "<p> Ce formulaire permet de calculer votre montant d'impôt à la source conformément aux instructions\npubliées sur la <a href=\"http://ge.ch/impots/iso-17\" target=\"_blank\">page des barèmes</a>.</p>\n\nIl intègre les barèmes de rectification. Rappelons que :\n<ul>\n<li>Les barèmes C0 à C5 sont des barèmes de perception, utilisés par les employeurs\n </li>\n<li>Les barèmes Cr0 à Cr5 sont des barèmes de rectification, utilisés uniquement par\nl'Administration fiscale cantonale.\n</li>\n</ul>",
+    "champs": {
+      "periodeFiscale": "Année fiscale",
+      "bareme": "Barème",
+      "revenuContribuable": "Revenu annuel contribuable (en CHF)",
+      "revenuCHF": "Revenus acquis en Suisse (en CHF )",
+      "revenuEUR": "Revenus acquis hors de Suisse (en Euros)",
+      "revenuConjoint": "Revenu annuel conjoint (en CHF)",
+      "taux": "Pour le taux"
+    },
+    "result": {
+      "revenuContribuable": "Revenu Contribuable",
+      "tauxPrelevementCont": "Taux prélèvement Contribuable",
+      "montantPrelevementCont": "Montant prélèvement Contribuable",
+      "revenuConjoint": "Revenu Conjoint",
+      "tauxPrelevementConj": "Taux prélèvement Conjoint",
+      "montantPrelevementConj": "Montant prélèvement Conjoint",
+      "totalPrelevementCouple": "Total prélèvement Couple (en CHF)",
+      "revenuUtilisePourLeTaux": "Revenu utilisé pour déterminer le taux",
+      "revenuImpose": "Revenu imposé",
+      "taux": "Taux",
+      "montantImpot": "Montant impôt (en CHF)",
+      "resultatPrelevement": "Résultat prélèvement barème {bareme} en {periodeFiscale} par l'employeur (selon <a href='{url}' target='_blank'>barème de prélèvement</a>)",
+      "resultatRectif": "Résultat rectification barème {bareme} en {periodeFiscale} par l'AFC (selon <a href={url} target='_blank'>barème de rectification</a>)",
+      "bilan": "Bilan : remboursement par l'AFC ou somme restant due par le contribuable",
+      "donneesEntree": "Données en entrée",
+      "resultat": "Résultat",
+      "remboursement": "Remboursement par l'AFC",
+      "sommeContribuable": "Somme restant due par le contribuable (en CHF)",
+      "sommeReclame": "Après rectification, il vous serait réclamé {montantImpot} - {montantPrelevementCouple} = {montant} CHF",
+      "sommeReclame2": "Après rectification, il vous serait réclamé (en CHF)",
+      "sommeRembourse": "Après rectification, il vous serait remboursé (en CHF)",
+      "info": "Ces résultats sont fournis à titre d'information selon les éléments saisis et n'engagent en aucune façon l'administration fiscale.",
+      "provisionnerCompte": "<p>Vous êtes dans ce cas ?</p><p> Anticipez en provisionnant votre compte : il suffit de <a href={url} target='_blank'>demander des bulletins de versement au service du recouvrement</a>.</p>",
+      "provisionnerCompteAjuste": "<p>Vous pouvez anticiper la rectification de 2 façons:</p><ul> <li> En déterminant un éventuel barème ajusté à la hausse pour le conjoint</li><li>Et si c'est insuffisant, en provisionnant votre compte : il suffit de <a href={url} target='_blank'>demander des bulletins de versement au service du recouvrement</a>.</li></ul>",
+      "remplirFormulairePrelevement": "<p>Ce calcul ne tient pas compte d'un éventuel barème ajusté. </p><p>Vous pouvez remplir le <a href='{url}' target='_blank'>formulaire de prélèvement</a> et vous aurez une simulation qui tient compte du barème ajusté.</p>"
+    },
+    "tooltip": {
+      "titre": {
+        "revenuContribuable": "Revenu Contribuable",
+        "revenuConjoint": "Revenu Conjoint"
+      },
+      "contenu": {
+        "revenuContribuable": "<p>Indiquer les revenus bruts perçus par le contribuable en francs suisses.</p><p> Les revenus à prendre en considération sont :</p><ul><li>les revenus bruts d’activité lucrative dépendante ou indépendante</li><li>les revenus bruts acquis en compensation (chômage, maladie,accident, etc.)</li><li>les allocations familiales touchées en Suisse</li></ul>",
+        "revenuConjoint": "<p>Indiquer les revenus bruts perçus par le conjoint (en francs suisses.Avec, le cas échéant, taux de change 1 Euro = {tauxChange} CHF).</p><p> Les revenus à prendre en considération sont</p><ul><li>les revenus bruts d’activité lucrative dépendante ou indépendante</li><li>les revenus bruts acquis en compensation (chômage, maladie,accident, etc.)</li></ul>  "
+      }
+    },
+    "etape1": {
+      "titre": "1. Saisie des données",
+      "info": "Ce formulaire permet de calculer votre montant d'impôt à la source conformément aux instructions publiées sur la <a href='{url}' target='_blank'>page des barèmes</a>.<p>Il intègre les barèmes de rectification.</p><p>Rappelons que : </p> <ol> <li>Les barèmes C0 à C5 sont des barèmes de perception, utilisés par les employeurs</li><li>Les barèmes Cr0 à Cr5 sont des barèmes de rectification, utilisés uniquement par l'Administration fiscale cantonale.</li></ol> <p>&nbsp;</p>",
+      "infoBaremes": " <ol><li>Les barèmes C0 à C5 sont des barèmes de perception, utilisés par les employeurs</li><li>Les barèmes Cr0 à Cr5 sont des barèmes de rectification, utilisés uniquement par l'Administration fiscale cantonale.</li></ol>"
+    },
+    "buttons": {
+      "calculer": "Calculer",
+      "autreSimulation": " Autre simulation"
+    },
+    "pourLeTaux": " <p>Cochez la case <strong>Pour le taux</strong> si vous êtes dans la situation suivante : </p> <blockquote><ul><li>Vous êtes non résident dans le canton de Genève (frontalier) et votre conjoint travaille :<ul><li>à l'étranger</li><li>dans un autre canton que Genève</li></ul></li><li>ou vous êtes résident à Genève et votre conjoint travaille à l'étranger.</li></ul></blockquote><p>En effet, dans ces cas, les revenus de votre conjoint ne seront pris en compte que pour la détermination du taux d'imposition. </p><p>Par conséquent, si vous et votre conjoint travaillez tous les deux à Genève, ne cochez pas la case <strong>Pour le taux</strong>.</p>"
+  },
+  "general": {
+    "enSavoirPlus": "Plus d'informations",
+    "valeur": "Valeur",
+    "resultat": "Résultat",
+    "donneesEntree": "Données en entrée"
+  }
+}

@@ -24,15 +24,27 @@ export const CHAMPS = {
   pourLeTaux: 'Pour le taux',
 };
 
+/** Noms des champs dans les scénarios, vers leur libellé à l'écran. */
+export const CHAMP_PAR_NOM: Record<string, string> = {
+  année: CHAMPS.annee, barème: CHAMPS.bareme, 'revenu contribuable': CHAMPS.revenuContribuable,
+  'revenu conjoint': CHAMPS.revenuConjoint, 'pour le taux': CHAMPS.pourLeTaux,
+};
+
 export class PiloteUi implements Calculette {
   readonly page: Page;
 
   /** Cours de change reçus par le front : mémorisés pour qu'une réponse rapide ne soit jamais manquée. */
   readonly coursRecus: string[] = [];
 
+  /** Listes de barèmes reçues, pour la même raison. */
+  readonly listesRecues: string[] = [];
+
   private constructor(page: Page) {
     this.page = page;
-    page.on('response', (r) => { if (r.url().includes('/titre/coursAnnuel/')) this.coursRecus.push(r.url()); });
+    page.on('response', (r) => {
+      if (r.url().includes('/titre/coursAnnuel/')) this.coursRecus.push(r.url());
+      if (r.url().includes('/bareme/list/')) this.listesRecues.push(r.url());
+    });
   }
 
   static async creer(navigateur: Browser): Promise<PiloteUi> {
@@ -56,6 +68,13 @@ export class PiloteUi implements Calculette {
     const chemin = `/titre/coursAnnuel/${annee}/EUR`;
     if (this.coursRecus.some((u) => u.includes(chemin))) return;
     await this.page.waitForResponse((r) => r.url().includes(chemin));
+  }
+
+  /** Attend que la liste de l'année soit reçue et affichée : l'écran remplace toutes les options à ce moment-là. */
+  async attendreListeBaremes(annee: number): Promise<void> {
+    const chemin = `/bareme/list/${annee}`;
+    if (!this.listesRecues.some((u) => u.endsWith(chemin))) await this.page.waitForResponse((r) => r.url().endsWith(chemin));
+    await this.page.evaluate(() => new Promise((suite) => requestAnimationFrame(suite)));
   }
 
   async choisirAnnee(annee: number): Promise<void> { await this.champ(CHAMPS.annee).selectOption(String(annee)); }

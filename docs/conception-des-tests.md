@@ -54,6 +54,14 @@ Exceptions : `contrats/` et les anomalies sont des caractérisations du comporte
 - Saisie : lettres, signes, séparateurs, longueur, formatage.
 - Taux de change : veille et lendemain de changement d'année, avec horloge simulée.
 
+## Ergonomie et accessibilité
+
+`features/13` (clavier), `features/14` (adresses, historique, attente) et `features/15` (accessibilité, téléphone) décrivent ce que voit et fait l'utilisateur. Ils ne citent ni identifiant HTML ni classe de style : on retrouve les éléments par leur libellé ou leur rôle, pour pouvoir les rejouer sur la réécriture, même si elle remplace les listes natives. Sans tag, un scénario décrit une propriété à conserver. Avec `@anomalie`, il fige un défaut à corriger.
+
+L'audit d'accessibilité compare la liste complète des règles violées. Une nouvelle violation ou une correction le fait donc échouer. Le collage insère le texte par les mêmes événements qu'un vrai collage, vérifié une fois contre le presse-papiers réel, car celui-ci serait partagé entre scénarios parallèles.
+
+`docs/front-existant.md` recense les constantes, les noms et le code mort relevés dans le front.
+
 ## Simulateur
 
 `page.route` simule le backend pour ce que le service réel ne permet pas de provoquer : pannes et soldes précis. On remplace la frontière réseau, pas le code du front.
@@ -62,14 +70,14 @@ Limite : ce simulateur n'est pas tenu par un contrat partagé avec le vrai backe
 
 ## Politesse envers le service public
 
-`CALCULETTE_DELAI_MS` (250 ms par défaut) espace les appels REST. `CALCULETTE_PAS_EXHAUSTIF` (100 par défaut) n'interroge qu'une tranche sur N. Sur la réécriture : délai 0, pas 1.
+Le service a coupé des connexions avec 4 navigateurs simultanés : le profil écran en lance 2. `CALCULETTE_DELAI_MS` (250 ms par défaut) espace les appels REST. `CALCULETTE_PAS_EXHAUSTIF` (100 par défaut) n'interroge qu'une tranche sur N. Sur la réécriture : délai 0, pas 1, et autant de navigateurs que nécessaire.
 
 ## Limites connues
 
 - Le balayage du service public est un échantillon.
 - Le fichier `01` et la liste des années dépendent du calendrier : à mettre à jour à l'ouverture de 2027.
 - Les textes d'aide ne sont vérifiés que par extraits.
-- Les rendus visuels, l'accessibilité et les navigateurs autres que Chromium ne sont pas couverts.
+- Les rendus visuels et les navigateurs autres que Chromium ne sont pas couverts. L'accessibilité est couverte par les attributs et un audit automatique, pas par un vrai lecteur d'écran (voir `front-existant.md`).
 
 ## Dernière exécution sur le service public (4 novembre 2026)
 

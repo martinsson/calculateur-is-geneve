@@ -24,7 +24,8 @@ export const ui = {
   ...commun,
   tags: `not @sans-ecran and not @exhaustif and not @proprietes and ${horsCible}`,
   worldParameters: { pilote: 'ui' },
-  parallel: 4,
+  // Le service public a coupé des connexions à 4 navigateurs simultanés.
+  parallel: 2,
 };
 
 export const exhaustif = {

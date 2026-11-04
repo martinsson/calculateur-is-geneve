@@ -23,3 +23,12 @@ Fonctionnalité: Comportement de l'écran quand le backend échoue
     Soit le backend répond 500 à la liste des années
     Quand j'ouvre directement l'étape 1
     Alors la page affiche "Something wrong. Client default error message"
+
+  @anomalie
+  Scénario: A-26 L'échec du taux de change affiche un message technique dans l'infobulle
+    Soit la calculette est ouverte
+    Et le backend répond 500 au taux de change
+    Quand je choisis l'année 2026
+    Et je choisis le barème "Cr0"
+    Et je place le focus sur le champ "revenu conjoint"
+    Alors l'infobulle contient "TitreRestApi:getTauxChange() erreur status:500"

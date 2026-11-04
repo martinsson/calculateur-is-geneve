@@ -18,6 +18,19 @@ Fonctionnalité: Écran de résultat
         | Revenu annuel contribuable (en CHF) | 80'000 |
       Et la page affiche "Ces résultats sont fournis à titre d'information selon les éléments saisis et n'engagent en aucune façon l'administration fiscale."
 
+    Plan du scénario: Affichage de <revenu> CHF sur le barème <barème>
+      Quand je calcule le barème "<barème>" en 2026 pour <revenu> CHF
+      Alors le tableau de résultat affiche :
+        | Revenu imposé          | <revenu affiché> |
+        | Taux                   | <taux>           |
+        | Montant impôt (en CHF) | <impôt>          |
+
+      Exemples: milliers séparés par une apostrophe, taux à deux décimales sauf 0 %, impôt au franc
+        | barème | revenu   | revenu affiché | taux   | impôt     |
+        | A0     | 0        | 0              | 0%     | 0         |
+        | A0     | 12345    | 12'345         | 0%     | 0         |
+        | A0     | 12345678 | 12'345'678     | 40.11% | 4'951'851 |
+
   Règle: Barème de rectification
 
     Scénario: Présentation du résultat

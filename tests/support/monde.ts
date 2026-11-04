@@ -18,6 +18,9 @@ export class Monde extends World<{ pilote: 'api' | 'ui' | 'reference' }> {
   erreur?: unknown;
   liste?: unknown[];
   requetes: { url: string; corps: unknown }[] = [];
+  libererCalcul?: () => void;
+  demandesDeJeton = 0;
+  entetes: string[] = [];
 
   constructor(options: IWorldOptions) { super(options); }
 
@@ -40,5 +43,8 @@ Before(async function (this: Monde) {
   }
 });
 
-After(async function (this: Monde) { await this.calculette.fermer(); });
+After(async function (this: Monde) {
+  this.libererCalcul?.();
+  await this.calculette.fermer();
+});
 AfterAll(async function () { await navigateur?.close(); });
