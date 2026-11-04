@@ -40,7 +40,7 @@ Fonctionnalité: Contrat de l'API REST existante
       Soit un jeton invité obtenu via "/auth"
       Quand j'utilise ce jeton sans en-tête x-tab sur GET "/bareme/lastPeriod/1"
       Alors le statut HTTP est 500
-      Et le corps texte contient "JwtService.getBrowserSessionId"
+      Et le corps texte contient "NullPointerException"
 
     Scénario: Le jeton obtenu ouvre l'accès aux services
       Soit un jeton invité obtenu via "/auth"

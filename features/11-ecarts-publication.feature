@@ -36,3 +36,12 @@ Fonctionnalité: Écarts du service existant par rapport aux publications offici
       | A2     | 456600  | 29.41  | 29.40 | 134240.4 |
       | A4     | 491400  | 27.79  | 27.78 | 136510.9 |
       | B2     | 1948200 | 37.42  | 37.41 | 728821.6 |
+      | A4     | 79200   | 0.16   | 0.15  | 118.8    |
+
+  @sans-ecran
+  Scénario: A-15 B5 2023, même écart hors des années proposées à l'écran (26.85 % publiés)
+    Quand je simule le barème "B5" en 2023 avec un revenu de 645000 CHF
+    Alors le résultat est :
+      | revenu imposé | 645000 |
+      | taux          | 26.84  |
+      | impôt         | 173118 |

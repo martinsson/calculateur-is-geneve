@@ -35,6 +35,10 @@ Les scénarios décrivent le métier. Seul le pilote connaît le canal. `pilote.
 | `@ecart-publication` | Valeur officielle dont le service existant s'écarte : exigée seulement avec `CALCULETTE_CIBLE=reecriture` |
 | `@service-existant` | Caractérise un écart du service existant : ignoré avec `CALCULETTE_CIBLE=reecriture` |
 
+## Campagne par propriétés
+
+`features/12-proprietes.feature` génère environ 1000 cas ciblés (frontières, troncature, couples, centimes, extrêmes) à partir d'une graine, et les compare à ce que les publications impliquent. Tous les cas sont joués. Chaque écart est ensuite réduit au cas le plus simple qui échoue encore, comme le font les bibliothèques de property-based testing. Résultats : `validation-baremes.md`.
+
 ## Oracle
 
 Les attendus de calcul ne sont **pas** recopiés du service testé. Ils viennent des publications officielles : fichiers ASCII de perception et PDF de rectification, convertis dans `testdata/baremes/` (provenance dans `LISEZMOI.md`). `tools/generer-exemples.ts` en dérive `features/02` et `features/03`.
@@ -71,8 +75,11 @@ Limite : ce simulateur n'est pas tenu par un contrat partagé avec le vrai backe
 
 | Suite | Résultat |
 |---|---|
-| `test:ui` | 165 scénarios sur 165 |
-| `test:api` | 798 scénarios sur 798 |
+| `test:reference` | 753 scénarios sur 753, sans réseau |
+| `test:ui` | 174 scénarios sur 174 |
+| `test:api` | 753 scénarios sur 753 |
+| `test:contrats` | 76 scénarios ; un seul a échoué au premier passage (test trop fragile, corrigé puis rejoué) |
+| `test:proprietes`, deux graines | 2000 cas, voir `validation-baremes.md` |
 | `test:exhaustif`, pas de 100 | 87 scénarios sur 87, dont 10 rejoués après correction (coupures réseau, écarts ajoutés à la liste connue) |
 
 Les 7 exemples `@ecart-publication` sont exclus de ces résultats. Ils n'ont encore jamais été vus au vert, faute de cible conforme aux publications.
