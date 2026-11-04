@@ -40,7 +40,7 @@ Fonctionnalité: Écran de résultat
     # Sur l'API, un solde négatif est un remboursement et un solde positif une somme due.
     Plan du scénario: Solde API de <solde> CHF : <libellé>
       Soit le backend calcule un solde de rectification de <solde> CHF
-      Quand je calcule la rectification "Cr0" en 2026 pour 100000 CHF et 0 CHF
+      Quand je simule la rectification "Cr0" en 2026 avec des revenus de 100000 CHF et 0 CHF pour le conjoint
       Alors le résultat est :
         | taux contribuable        | 10     |
         | prélèvement contribuable | 10000  |

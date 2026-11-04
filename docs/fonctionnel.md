@@ -82,4 +82,5 @@ Si l'année choisie est antérieure à l'année courante, le front prend le cour
 3. « Pour le taux » : l'impôt doit-il être tronqué à 5 centimes comme partout ailleurs ?
 4. Année N+1 dans la légende de rectification : à confirmer.
 5. Les années 2018-2023 restent accessibles par l'API mais pas par l'écran : à conserver ?
-6. Les services du formulaire de prélèvement (`/is/pdfAnnonce`, `/is/determinerBaremeAjuste`, `/bareme/determinerBareme`) sont-ils dans le périmètre ? Ils n'ont pas été testés.
+6. Quelle version des barèmes 2024 fait foi ? Le service s'écarte par endroits du fichier officiel téléchargé (A-14, A-15).
+7. Les services du formulaire de prélèvement (`/is/pdfAnnonce`, `/is/determinerBaremeAjuste`, `/bareme/determinerBareme`) sont-ils dans le périmètre ? Ils n'ont pas été testés.

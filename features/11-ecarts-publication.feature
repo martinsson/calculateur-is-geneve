@@ -19,12 +19,19 @@ Fonctionnalité: Écarts du service existant par rapport aux publications offici
       | Cr0    | 62399  | 0.004  | 249.55 |
       | Cr1    | 79199  | 0.0012 | 95.0   |
 
-  Scénario: A-15 H1 2024, tranche de 73'350 CHF par mois
+  Plan du scénario: A-15 <barème> 2024, taux inférieur de 0.01 point à la publication (<publié> %)
     Quand j'envoie à "/is/calculImpotSalarie" le corps :
       """
-      {"annee":2024,"codeBareme":"H1","revenuContribuable":880200,"revenuGlobal":880200}
+      {"annee":2024,"codeBareme":"<barème>","revenuContribuable":<revenu>,"revenuGlobal":<revenu>}
       """
     Alors le corps JSON contient :
       """
-      {"tauxContribuable":0.3282,"impotDuGlobal":288881.6}
+      {"tauxContribuable":<taux>,"impotDuGlobal":<impôt>}
       """
+
+    Exemples:
+      | barème | revenu  | publié | taux   | impôt    |
+      | H1     | 880200  | 32.83  | 0.3282 | 288881.6 |
+      | A2     | 456600  | 29.41  | 0.294  | 134240.4 |
+      | A4     | 491400  | 27.79  | 0.2778 | 136510.9 |
+      | B2     | 1948200 | 37.42  | 0.3741 | 728821.6 |

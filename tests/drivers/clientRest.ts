@@ -24,7 +24,7 @@ export class ClientRest {
     const entetes: Record<string, string> = { Accept: 'application/json, application/octet-stream, application/pdf', ...enTetesEnPlus };
     if (jeton) entetes['x-jwt-ael'] = jeton;
     if (corps !== undefined) entetes['Content-Type'] = 'application/json';
-    const reponse = await fetch(config.urlApi + chemin, {
+    const reponse = await fetchAvecReprise(config.urlApi + chemin, {
       method: methode, headers: entetes, body: corps === undefined ? undefined : JSON.stringify(corps),
     });
     const texte = await reponse.text();
@@ -43,6 +43,17 @@ export class ClientRest {
     const { corps } = await this.brut('GET', '/auth', undefined, '');
     this.jeton = (corps as { jwtToken: string }).jwtToken;
     return this.jeton;
+  }
+}
+
+/** Une coupure réseau ne dit rien du service testé. Un statut HTTP, lui, n'est jamais rejoué. */
+async function fetchAvecReprise(url: string, options: RequestInit, reprises = 4): Promise<Response> {
+  try {
+    return await fetch(url, options);
+  } catch (erreur) {
+    if (reprises === 0) throw erreur;
+    await attendre(5_000);
+    return fetchAvecReprise(url, options, reprises - 1);
   }
 }
 

@@ -16,7 +16,6 @@ export class Monde extends World<{ pilote: 'api' | 'ui' }> {
   reponse?: Reponse;
   liste?: unknown[];
   requetes: { url: string; corps: unknown }[] = [];
-  requetesCours: string[] = [];
 
   constructor(options: IWorldOptions) { super(options); }
 

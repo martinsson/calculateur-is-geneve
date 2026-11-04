@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { Given, Then, When, type DataTable } from '@cucumber/cucumber';
 import { CHAMPS } from '../drivers/piloteUi.ts';
+import type { Route } from 'playwright';
 import type { Monde } from '../support/monde.ts';
 
 const CHAMP: Record<string, string> = {
   'année': CHAMPS.annee, 'barème': CHAMPS.bareme, 'revenu contribuable': CHAMPS.revenuContribuable,
   'revenu conjoint': CHAMPS.revenuConjoint, 'pour le taux': CHAMPS.pourLeTaux,
 };
-const champ = (m: Monde, nom: string) => m.ui.page.getByLabel(CHAMP[nom], { exact: true });
+const champ = (m: Monde, nom: string) => m.ui.champ(CHAMP[nom]);
 const texte = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 Given('la calculette est ouverte', async function (this: Monde) { await this.ui.ouvrir(); });
@@ -71,7 +72,8 @@ Then('le message {string} n\'est pas affiché', async function (this: Monde, mes
 });
 
 Then('la page affiche {string}', async function (this: Monde, attendu: string) {
-  await this.ui.page.getByText(attendu, { exact: false }).first().waitFor();
+  // innerText plutôt que getByText : A-04 affiche son message dans un <select>, jamais « visible » pour Playwright.
+  await this.ui.page.waitForFunction((t) => document.body.innerText.replace(/\s+/g, ' ').includes(t), attendu);
 });
 
 Then('la page n\'affiche pas {string}', async function (this: Monde, attendu: string) {
@@ -112,7 +114,8 @@ Then('les légendes des tableaux sont :', async function (this: Monde, table: Da
 });
 
 Then('le lien {string} pointe vers {string}', async function (this: Monde, nom: string, url: string) {
-  assert.equal(await this.ui.page.getByRole('link', { name: nom, exact: true }).first().getAttribute('href'), url);
+  const lien = this.ui.page.locator('a').filter({ hasText: new RegExp(`^\\s*${nom}\\s*$`) }).first();
+  assert.equal(await lien.getAttribute('href'), url);
 });
 
 Then('le titre de l\'onglet est {string}', async function (this: Monde, titre: string) {
@@ -131,22 +134,25 @@ Given('j\'observe les appels au calcul', async function (this: Monde) {
 });
 
 Then('l\'année de taux de change demandée est {int}', async function (this: Monde, annee: number) {
-  assert.ok(this.requetesCours.some((u) => u.includes(`/titre/coursAnnuel/${annee}/EUR`)), this.requetesCours.join(','));
+  assert.deepStrictEqual(this.ui.coursRecus.map((u) => u.split('/titre/coursAnnuel/')[1]), [`${annee}/EUR`]);
 });
 
 Given('la date du jour est le {string}', async function (this: Monde, date: string) {
   await this.ui.page.clock.setFixedTime(new Date(date));
 });
 
-Given('j\'observe les appels au taux de change', async function (this: Monde) {
-  this.ui.page.on('request', (r) => { if (r.url().includes('/titre/coursAnnuel/')) this.requetesCours.push(r.url()); });
-});
-
 When('j\'attends le taux de change de {int}', async function (this: Monde, annee: number) {
-  await this.ui.page.waitForResponse((r) => r.url().includes(`/titre/coursAnnuel/${annee}/EUR`));
+  await this.ui.attendreCours(annee);
 });
 
 // --- Simulateur de backend : pour les situations impossibles à provoquer sur le service réel.
+Given('le backend répond sans jeton aux listes et au taux de change', async function (this: Monde) {
+  const json = (r: Route, corps: unknown) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(corps) });
+  await this.ui.page.route('**/bareme/lastPeriod/**', (r) => json(r, [2024, 2025, 2026]));
+  await this.ui.page.route('**/bareme/list/**', (r) => json(r, [{ id: 1, code: 'A0' }]));
+  await this.ui.page.route('**/titre/coursAnnuel/**', (r) => json(r, { valeurMoyen: 1, valeurCloture: 1 }));
+});
+
 Given('le backend répond {int} au calcul', async function (this: Monde, statut: number) {
   await this.ui.page.route('**/is/calculImpotSalarie', (r) => r.fulfill({ status: statut, contentType: 'application/json', body: '{"error":"simulé","description":"simulé"}' }));
 });

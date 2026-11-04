@@ -27,7 +27,13 @@ export const CHAMPS = {
 export class PiloteUi implements Calculette {
   readonly page: Page;
 
-  private constructor(page: Page) { this.page = page; }
+  /** Cours de change reçus par le front : mémorisés pour qu'une réponse rapide ne soit jamais manquée. */
+  readonly coursRecus: string[] = [];
+
+  private constructor(page: Page) {
+    this.page = page;
+    page.on('response', (r) => { if (r.url().includes('/titre/coursAnnuel/')) this.coursRecus.push(r.url()); });
+  }
 
   static async creer(navigateur: Browser): Promise<PiloteUi> {
     const contexte = await navigateur.newContext({ viewport: { width: 1280, height: 1000 }, locale: 'fr-CH' });
@@ -41,7 +47,16 @@ export class PiloteUi implements Calculette {
     await this.page.getByLabel(CHAMPS.annee).locator('option').first().waitFor({ state: 'attached' });
   }
 
-  private champ(libelle: string) { return this.page.getByLabel(libelle, { exact: true }); }
+  /** La case porte un aria-labelledby vers un long texte qui remplace son libellé : on la cible par son rôle. */
+  champ(libelle: string) {
+    return libelle === CHAMPS.pourLeTaux ? this.page.getByRole('checkbox') : this.page.getByLabel(libelle, { exact: true });
+  }
+
+  async attendreCours(annee: number): Promise<void> {
+    const chemin = `/titre/coursAnnuel/${annee}/EUR`;
+    if (this.coursRecus.some((u) => u.includes(chemin))) return;
+    await this.page.waitForResponse((r) => r.url().includes(chemin));
+  }
 
   async choisirAnnee(annee: number): Promise<void> { await this.champ(CHAMPS.annee).selectOption(String(annee)); }
   async choisirBareme(code: string): Promise<void> { await this.champ(CHAMPS.bareme).selectOption(code); }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { Then } from '@cucumber/cucumber';
 import { chargerPerception, chargerRectification, impotEnCentimes, type Tranche } from '../domaine/baremes.ts';
 import { config } from '../support/config.ts';
@@ -6,6 +7,11 @@ import type { Monde } from '../support/monde.ts';
 
 const DIX_MINUTES = { timeout: 600_000 };
 const annuel = (t: Tranche) => Math.ceil((t.seuilCentimes * 12) / 100);
+
+/** Écarts déjà constatés (A-14, A-15), tolérés sur l'existant seulement : tout nouvel écart fait échouer le balayage. */
+const ECARTS_CONNUS = new Set(readFileSync(new URL('../../testdata/baremes/ecarts-service-existant.csv', import.meta.url), 'utf8').trim().split('\n').slice(1));
+const nouveauxEcarts = (ecarts: Ecart[], annee: number, bareme: string) =>
+  process.env.CALCULETTE_CIBLE === 'reecriture' ? ecarts : ecarts.filter((e) => !ECARTS_CONNUS.has(`${annee},${bareme},${e.revenu}`));
 
 type Ecart = { revenu: number; attendu: [number, number]; obtenu: [unknown, unknown] };
 
@@ -27,10 +33,10 @@ async function balayer(tranches: Tranche[], simuler: (revenu: number) => Promise
 
 Then('chaque tranche de perception du barème {string} en {int} correspond à la publication officielle', DIX_MINUTES, async function (this: Monde, bareme: string, annee: number) {
   const ecarts = await balayer(chargerPerception(annee).get(bareme)!, (revenu) => this.calculette.simuler({ annee, bareme, revenuContribuable: revenu }));
-  assert.deepStrictEqual(ecarts, []);
+  assert.deepStrictEqual(nouveauxEcarts(ecarts, annee, bareme), []);
 });
 
 Then('chaque tranche de rectification du barème {string} en {int} correspond à la publication officielle', DIX_MINUTES, async function (this: Monde, bareme: string, annee: number) {
   const ecarts = await balayer(chargerRectification(annee).get(bareme)!, (revenu) => this.calculette.simuler({ annee, bareme, revenuContribuable: revenu, revenuConjoint: 0 }));
-  assert.deepStrictEqual(ecarts, []);
+  assert.deepStrictEqual(nouveauxEcarts(ecarts, annee, bareme), []);
 });

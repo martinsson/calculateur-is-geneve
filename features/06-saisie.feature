@@ -192,8 +192,7 @@ Fonctionnalité: Saisie du formulaire
   Règle: Le taux de change dépend de l'année du calcul et de la date du jour
 
     Plan du scénario: Le <aujourdhui>, l'année <année> utilise le taux de <taux>
-      Soit j'observe les appels au taux de change
-      Et la date du jour est le "<aujourdhui>"
+      Soit la date du jour est le "<aujourdhui>"
       Et la calculette est ouverte
       Quand je choisis l'année <année>
       Et j'attends le taux de change de <taux>
@@ -205,7 +204,15 @@ Fonctionnalité: Saisie du formulaire
         | 2026-11-04 | 2026  | 2025 |
         | 2026-01-01 | 2025  | 2025 |
         | 2025-12-31 | 2025  | 2024 |
-        | 2027-01-01 | 2026  | 2026 |
+
+    # Horloge en avance sur le serveur : le front jugerait le vrai jeton expiré, d'où le simulateur.
+    Scénario: Le 2027-01-01, l'année 2026 utilise le taux de 2026
+      Soit le backend répond sans jeton aux listes et au taux de change
+      Et la date du jour est le "2027-01-01"
+      Et la calculette est ouverte
+      Quand je choisis l'année 2026
+      Et j'attends le taux de change de 2026
+      Alors l'année de taux de change demandée est 2026
 
   Règle: Le pied et l'en-tête renvoient vers les services de l'État
 
