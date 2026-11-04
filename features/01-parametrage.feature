@@ -16,3 +16,15 @@ Fonctionnalité: Années et barèmes proposés
       | 2024  |
       | 2025  |
       | 2026  |
+
+  @sans-ecran
+  Plan du scénario: Un calcul est refusé : <cas>
+    Quand je tente de simuler le barème "<barème>" en <année> avec un revenu de 80000 CHF
+    Alors le calcul est refusé
+
+    Exemples:
+      | cas              | barème | année |
+      | barème inconnu   | ZZ     | 2026  |
+      | casse différente | a0     | 2026  |
+      | année ancienne   | A0     | 1999  |
+      | année future     | A0     | 2030  |

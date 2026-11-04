@@ -8,6 +8,18 @@ Un seul jeu de scénarios Gherkin, deux pilotes derrière un même port (`tests/
 
 - `PiloteApi` appelle le REST ;
 - `PiloteUi` pilote le navigateur avec Playwright.
+- `CalculetteReference` calcule en mémoire depuis les barèmes publiés, sans réseau. `npm run test:reference` joue ainsi toutes les règles métier non liées à l'écran : un pilote qui instancie directement un service de la réécriture se branchera de la même façon.
+
+## Deux dossiers, deux natures
+
+| Dossier | Contenu | Vocabulaire |
+|---|---|---|
+| `features/` | Règles métier, partagées par tous les pilotes | Celui de l'utilisateur. Ni HTTP, ni JSON, ni nom de champ technique |
+| `contrats/` | Comportement des adaptateurs existants : API REST, câblage front vers backend | HTTP et JSON assumés. À conserver seulement si la réécriture garde cette API |
+
+Une règle qu'on ne peut pas formuler avec le port `Calculette` n'est pas une règle métier, ou bien le port est incomplet. Dans ce cas, on complète le port : c'est ce qui a été fait pour le refus d'un calcul (`CalculRefuse`).
+
+Les codes de barème restent dans les scénarios, car ce sont les valeurs saisies et publiées. Ils sont traduits par la colonne `situation` et par `glossaire.md`. Les colonnes portent des noms complets, jamais d'abréviations.
 
 Les scénarios décrivent le métier. Seul le pilote connaît le canal. `pilote.restituerMontant` adapte l'attendu à la précision du canal, car l'écran n'affiche que des francs.
 
@@ -15,9 +27,9 @@ Les scénarios décrivent le métier. Seul le pilote connaît le canal. `pilote.
 
 | Tag | Sens |
 |---|---|
-| (aucun) | Vrai sur les deux canaux |
+| (aucun) | Vrai sur tous les pilotes |
 | `@ui-seulement` | Saisie, navigation, restitution |
-| `@api-seulement` | Contrat REST, valeurs impossibles à saisir ou à afficher |
+| `@sans-ecran` | Règle métier avec des valeurs impossibles à saisir ou à afficher à l'écran |
 | `@exhaustif` | Balayage des tranches |
 | `@anomalie` | Comportement actuel discutable, voir `anomalies.md` |
 | `@ecart-publication` | Valeur officielle dont le service existant s'écarte : exigée seulement avec `CALCULETTE_CIBLE=reecriture` |
@@ -27,7 +39,7 @@ Les scénarios décrivent le métier. Seul le pilote connaît le canal. `pilote.
 
 Les attendus de calcul ne sont **pas** recopiés du service testé. Ils viennent des publications officielles : fichiers ASCII de perception et PDF de rectification, convertis dans `testdata/baremes/` (provenance dans `LISEZMOI.md`). `tools/generer-exemples.ts` en dérive `features/02` et `features/03`.
 
-Exceptions : H0 n'est pas publié, et le contrat d'API (`09`) comme les anomalies sont des caractérisations du comportement observé.
+Exceptions : `contrats/` et les anomalies sont des caractérisations du comportement observé.
 
 ## Partitions et valeurs limites
 

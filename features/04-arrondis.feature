@@ -16,7 +16,7 @@ Fonctionnalité: Arrondi de l'impôt
       | 30000  | 0.10 | 30.00   | montant rond inchangé                   |
       | 60000  | 7.62 | 4572.00 | montant rond inchangé, taux à 2 décimales |
 
-  @api-seulement
+  @sans-ecran
   Scénario: Le plafond montre la troncature et non l'arrondi au plus proche
     Quand je simule le barème "A0" en 2026 avec un revenu de 99999999 CHF
     Alors le résultat est :

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { Then, When, type DataTable } from '@cucumber/cucumber';
-import { CLES_MONTANT, type Resultat } from '../drivers/port.ts';
+import { CalculRefuse, CLES_MONTANT, type Resultat } from '../drivers/port.ts';
 import type { Monde } from '../support/monde.ts';
 
 /** Traduit les libellés du tableau en objet attendu, à la précision du canal testé. */
@@ -24,6 +24,14 @@ When('je simule la rectification {string} en {int} avec des revenus de {int} CHF
 
 When('je simule la rectification {string} en {int} « pour le taux » avec des revenus de {int} CHF et {int} CHF pour le conjoint', async function (this: Monde, bareme: string, annee: number, revenu: number, conjoint: number) {
   this.resultat = await this.calculette.simuler({ annee, bareme, revenuContribuable: revenu, revenuConjoint: conjoint, pourLeTaux: true });
+});
+
+When('je tente de simuler le barème {string} en {int} avec un revenu de {int} CHF', async function (this: Monde, bareme: string, annee: number, revenu: number) {
+  this.erreur = await this.calculette.simuler({ annee, bareme, revenuContribuable: revenu }).then(() => undefined, (e: unknown) => e);
+});
+
+Then('le calcul est refusé', function (this: Monde) {
+  assert.ok(this.erreur instanceof CalculRefuse, `Refus attendu, obtenu : ${String(this.erreur)}`);
 });
 
 Then('le résultat est :', function (this: Monde, table: DataTable) {

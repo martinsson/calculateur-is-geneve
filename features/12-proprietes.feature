@@ -1,5 +1,5 @@
 # language: fr
-@api-seulement
+@sans-ecran
 Fonctionnalité: Les barèmes publiés décrivent-ils le comportement du service ?
   Environ 1000 cas ciblés sur ce que les exemples fixes représentent mal, sur toutes les années de l'API.
   Attendu calculé à partir des seules publications officielles et des règles. Tous les cas sont joués,

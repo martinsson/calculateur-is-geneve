@@ -8,8 +8,11 @@ Préparation de la réécriture de <https://ge.ch/afcael2pub/calculette/>. Le d�
 npm ci
 npx playwright install chromium
 npm run typecheck
-npm run test:api        # scénarios via REST
-npm run test:ui         # scénarios via Playwright
+npm run test:reference  # règles métier en mémoire, sans réseau
+npm run test:api        # règles métier via REST
+npm run test:ui         # règles métier via Playwright
+npm run test:contrats   # détails propres aux adaptateurs existants (contrats/)
+npm run test:proprietes # environ 1000 cas ciblés, réduits en cas d'écart, via REST
 npm run test:exhaustif  # balayage des tranches via REST, long
 ```
 

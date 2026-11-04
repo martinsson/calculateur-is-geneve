@@ -154,10 +154,10 @@ Fonctionnalité: Saisie du formulaire
       Et je quitte le champ "revenu contribuable"
       Et je lance le calcul
       Alors je suis à l'étape 2
-      Et la question de calcul a été envoyée avec :
-        """
-        {"annee":2026,"codeBareme":"A0","revenuContribuable":"80000","revenuGlobal":"80000","isPourLeTaux":false}
-        """
+      Et le calcul a été demandé pour :
+        | année               | 2026  |
+        | barème              | A0    |
+        | revenu contribuable | 80000 |
 
   Règle: Les infobulles expliquent les revenus à déclarer
 

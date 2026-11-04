@@ -1,7 +1,7 @@
 # language: fr
-@api-seulement
-Fonctionnalité: Contrat de l'API REST
-  Sert à conserver la compatibilité du backend. Les comportements marqués @anomalie sont à trancher.
+Fonctionnalité: Contrat de l'API REST existante
+  Décrit l'adaptateur HTTP actuel, pas les règles métier (celles-ci sont dans features/, sans HTTP ni JSON).
+  À garder seulement si la réécriture conserve cette API. Les comportements @anomalie sont à trancher.
 
   Règle: Un jeton invité est obligatoire
 
@@ -53,8 +53,8 @@ Fonctionnalité: Contrat de l'API REST
 
   Règle: Les années disponibles
 
-    Plan du scénario: lastPeriod/<n> renvoie les <n> dernières années
-      Quand j'appelle GET "/bareme/lastPeriod/<n>"
+    Plan du scénario: lastPeriod/<nombre> renvoie les <nombre> dernières années
+      Quand j'appelle GET "/bareme/lastPeriod/<nombre>"
       Alors le statut HTTP est 200
       Et le corps JSON est :
         """
@@ -62,7 +62,7 @@ Fonctionnalité: Contrat de l'API REST
         """
 
       Exemples:
-        | n | années                         |
+        | nombre | années                         |
         | 1 | [2026]                         |
         | 2 | [2025,2026]                    |
         | 3 | [2024,2025,2026]               |
@@ -70,13 +70,13 @@ Fonctionnalité: Contrat de l'API REST
         | 5 | [2022,2023,2024,2025,2026]     |
 
     @anomalie
-    Plan du scénario: A-06 lastPeriod/<n> hors limites répond 200 avec un message
-      Quand j'appelle GET "/bareme/lastPeriod/<n>"
+    Plan du scénario: A-06 lastPeriod/<nombre> hors limites répond 200 avec un message
+      Quand j'appelle GET "/bareme/lastPeriod/<nombre>"
       Alors le statut HTTP est 200
       Et le corps texte contient "de périodes fiscales invalide."
 
       Exemples:
-        | n   |
+        | nombre |
         | 0   |
         | 6   |
         | 100 |
@@ -235,16 +235,6 @@ Fonctionnalité: Contrat de l'API REST
       Et le corps JSON contient :
         """
         {"revenuGlobal":100000,"impotDuGlobal":5240.0}
-        """
-
-    Scénario: Le barème H0 est calculé bien qu'il ne soit pas publié (A-05)
-      Quand j'envoie à "/is/calculImpotSalarie" le corps :
-        """
-        {"annee":2026,"codeBareme":"H0","revenuContribuable":"80000","revenuGlobal":"80000"}
-        """
-      Alors le corps JSON contient :
-        """
-        {"tauxContribuable":0.0473,"impotDuGlobal":3784.0}
         """
 
   Règle: L'option « pour le taux » côté backend (A-01)

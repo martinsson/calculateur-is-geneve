@@ -7,9 +7,11 @@
   "scripts": {
     "test:api": "cucumber-js --profile api",
     "test:ui": "cucumber-js --profile ui",
+    "test:reference": "cucumber-js --profile reference",
+    "test:contrats": "cucumber-js --profile contratRest && cucumber-js --profile contratFront",
     "test:exhaustif": "cucumber-js --profile exhaustif",
     "test:proprietes": "cucumber-js --profile proprietes",
-    "test": "npm run test:api && npm run test:ui",
+    "test": "npm run test:reference && npm run test:api && npm run test:ui && npm run test:contrats",
     "typecheck": "tsc --noEmit",
     "generer:exemples": "tsx tools/generer-exemples.ts"
   },

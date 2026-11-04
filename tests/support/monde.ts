@@ -1,5 +1,6 @@
 import { After, AfterAll, Before, setDefaultTimeout, setWorldConstructor, World, type IWorldOptions } from '@cucumber/cucumber';
 import { chromium, type Browser } from 'playwright';
+import { CalculetteReference } from '../drivers/calculetteReference.ts';
 import { ClientRest, type Reponse } from '../drivers/clientRest.ts';
 import { PiloteApi } from '../drivers/piloteApi.ts';
 import { PiloteUi } from '../drivers/piloteUi.ts';
@@ -9,11 +10,12 @@ setDefaultTimeout(30_000);
 
 let navigateur: Browser | undefined;
 
-export class Monde extends World<{ pilote: 'api' | 'ui' }> {
+export class Monde extends World<{ pilote: 'api' | 'ui' | 'reference' }> {
   calculette!: Calculette;
   rest = new ClientRest();
   resultat?: Resultat;
   reponse?: Reponse;
+  erreur?: unknown;
   liste?: unknown[];
   requetes: { url: string; corps: unknown }[] = [];
 
@@ -31,6 +33,8 @@ Before(async function (this: Monde) {
   if (this.parameters.pilote === 'ui') {
     navigateur ??= await chromium.launch();
     this.calculette = await PiloteUi.creer(navigateur);
+  } else if (this.parameters.pilote === 'reference') {
+    this.calculette = new CalculetteReference();
   } else {
     this.calculette = new PiloteApi();
   }

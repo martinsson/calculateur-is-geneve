@@ -1,5 +1,5 @@
 # language: fr
-@exhaustif @api-seulement
+@exhaustif @sans-ecran
 Fonctionnalité: Balayage de toutes les tranches contre les publications officielles
   Sur le service public, on ne vérifie qu'une tranche sur CALCULETTE_PAS_EXHAUSTIF (100 par défaut) pour ne pas le surcharger.
   Sur la réécriture, régler ce pas à 1 : toutes les tranches sont alors vérifiées.

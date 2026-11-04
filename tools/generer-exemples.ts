@@ -3,6 +3,7 @@
  * (testdata/baremes), jamais de l'application testée. Relancer après ajout d'une année.
  */
 import { writeFileSync } from 'node:fs';
+import { situation } from '../tests/domaine/situations.ts';
 import { chargerPerception, chargerRectification, impotEnCentimes, tauxPourRevenuAnnuel, type Tranche } from '../tests/domaine/baremes.ts';
 
 const ANNEES = [2024, 2025, 2026];
@@ -35,7 +36,7 @@ function revenusLimites(tranches: Tranche[]): [string, number][] {
 const ECARTS_PUBLICATION = [/\| H1 \| 2024 \| (880200|882599) \|/, /\| Cr[0-4] \| 2024 \|.*couple sous le seuil/];
 const estEcart = (l: string) => ECARTS_PUBLICATION.some((e) => e.test(l));
 const blocEcarts = (entete: string, lignes: string[]) => lignes.length === 0 ? '' : `
-    @api-seulement @ecart-publication
+    @sans-ecran @ecart-publication
     Exemples: écarts entre le service existant et la publication officielle
 ${entete}
 ${lignes.join('\n')}
@@ -45,7 +46,7 @@ const ligne = (cellules: (string | number)[]) => `      | ${cellules.join(' | ')
 
 function exemplePerception(annee: number, code: string, cas: string, revenu: number, tranches: Tranche[]) {
   const taux = tauxPourRevenuAnnuel(tranches, revenu);
-  return ligne([code, annee, revenu, pct(taux), chf(impotEnCentimes(revenu, taux)), cas]);
+  return ligne([code, annee, revenu, pct(taux), chf(impotEnCentimes(revenu, taux)), cas, situation(code)]);
 }
 
 function fichierPerception(): string {
@@ -59,14 +60,14 @@ function fichierPerception(): string {
       for (const [cas, revenu] of revenusLimites(tranches)) limites.push(exemplePerception(annee, code, cas, revenu, tranches));
     }
   }
-  const entete = ligne(['barème', 'année', 'revenu', 'taux', 'impôt', 'cas']);
+  const entete = ligne(['barème', 'année', 'revenu', 'taux', 'impôt', 'cas', 'situation']);
   return `# language: fr
 # FICHIER GÉNÉRÉ par tools/generer-exemples.ts : ne pas modifier à la main.
-Fonctionnalité: Taux et impôt des barèmes de perception A, B, C et H
+Fonctionnalité: Taux et impôt prélevés sur le salaire (barèmes A, B, C et H, voir docs/glossaire.md)
   Oracle : fichiers ASCII officiels de l'AFC. Le revenu annuel est ramené au mois pour trouver
   la tranche, et l'impôt (revenu × taux) est tronqué au multiple de 5 centimes inférieur.
 
-  Plan du scénario: <barème> <année> - <cas>
+  Plan du scénario: <barème> <année> - <situation> - <cas>
     Quand je simule le barème "<barème>" en <année> avec un revenu de <revenu> CHF
     Alors le résultat est :
       | revenu imposé | <revenu> |
@@ -77,7 +78,7 @@ Fonctionnalité: Taux et impôt des barèmes de perception A, B, C et H
 ${entete}
 ${partages.join('\n')}
 
-    @api-seulement
+    @sans-ecran
     Exemples: valeurs limites de chaque barème
 ${entete}
 ${limites.filter((l) => !estEcart(l)).join('\n')}
@@ -92,7 +93,7 @@ function exempleRectification(annee: number, n: number, cas: string, a: number, 
   const [pA, pB, pG] = [impotEnCentimes(a, tA), impotEnCentimes(b, tB), impotEnCentimes(a + b, tG)];
   const solde = pG - pA - pB;
   return ligne([`Cr${n}`, annee, a, b, pct(tA), chf(pA), pct(tB), chf(pB), chf(pA + pB), a + b, pct(tG), chf(pG),
-    solde < 0 ? chf(-solde) : 'non', solde >= 0 ? chf(solde) : 'non', cas]);
+    solde < 0 ? chf(-solde) : 'non', solde >= 0 ? chf(solde) : 'non', cas, situation(`Cr${n}`)]);
 }
 
 function couples(annee: number, n: number): [string, number, number][] {
@@ -123,55 +124,55 @@ function fichierRectification(): string {
       for (const [cas, a, b] of couples(annee, n)) limites.push(exempleRectification(annee, n, cas, a, b));
     }
   }
-  const entete = ligne(['barème', 'année', 'revenu', 'conjoint', 'tA', 'pA', 'tB', 'pB', 'total', 'global', 'tG', 'impôt', 'rembourse', 'du', 'cas']);
+  const entete = ligne(['barème', 'année', 'revenu', 'conjoint', 'taux contribuable', 'prélèvement contribuable', 'taux conjoint', 'prélèvement conjoint', 'total couple', 'revenu cumulé', 'taux du couple', 'impôt', 'remboursement', 'restant dû', 'cas', 'situation']);
   return `# language: fr
 # FICHIER GÉNÉRÉ par tools/generer-exemples.ts : ne pas modifier à la main.
-Fonctionnalité: Rectification d'un couple selon les barèmes Cr0 à Cr5
+Fonctionnalité: Rectification de l'impôt d'un couple à deux revenus (barèmes Cr0 à Cr5, le chiffre compte les enfants)
   Oracle : barèmes C (prélèvement de chaque conjoint) et barèmes Cr (revenu cumulé) publiés par l'AFC.
   Le bilan compare l'impôt rectifié à ce que les employeurs ont prélevé.
 
-  Plan du scénario: <barème> <année> - <cas> - remboursement
+  Plan du scénario: <barème> <année> - <situation> - <cas> - remboursement
     Quand je simule la rectification "<barème>" en <année> avec des revenus de <revenu> CHF et <conjoint> CHF pour le conjoint
     Alors le résultat est :
-      | taux contribuable        | <tA>        |
-      | prélèvement contribuable | <pA>        |
-      | taux conjoint            | <tB>        |
-      | prélèvement conjoint     | <pB>        |
-      | total couple             | <total>     |
-      | revenu pour le taux      | <global>    |
-      | revenu imposé            | <global>    |
-      | taux                     | <tG>        |
+      | taux contribuable        | <taux contribuable> |
+      | prélèvement contribuable | <prélèvement contribuable> |
+      | taux conjoint            | <taux conjoint> |
+      | prélèvement conjoint     | <prélèvement conjoint> |
+      | total couple             | <total couple> |
+      | revenu pour le taux      | <revenu cumulé> |
+      | revenu imposé            | <revenu cumulé> |
+      | taux                     | <taux du couple> |
       | impôt                    | <impôt>     |
-      | remboursement            | <rembourse> |
+      | remboursement            | <remboursement> |
 
     Exemples: couple courant
 ${entete}
 ${partages.filter((l) => !DU.test(l)).join('\n')}
 
-    @api-seulement
+    @sans-ecran
     Exemples: situations limites
 ${entete}
 ${limites.filter((l) => !DU.test(l) && !estEcart(l)).join('\n')}
 ${blocEcarts(entete, limites.filter((l) => !DU.test(l) && estEcart(l)))}
-  Plan du scénario: <barème> <année> - <cas> - somme restant due
+  Plan du scénario: <barème> <année> - <situation> - <cas> - somme restant due
     Quand je simule la rectification "<barème>" en <année> avec des revenus de <revenu> CHF et <conjoint> CHF pour le conjoint
     Alors le résultat est :
-      | taux contribuable        | <tA>     |
-      | prélèvement contribuable | <pA>     |
-      | taux conjoint            | <tB>     |
-      | prélèvement conjoint     | <pB>     |
-      | total couple             | <total>  |
-      | revenu pour le taux      | <global> |
-      | revenu imposé            | <global> |
-      | taux                     | <tG>     |
+      | taux contribuable        | <taux contribuable> |
+      | prélèvement contribuable | <prélèvement contribuable> |
+      | taux conjoint            | <taux conjoint> |
+      | prélèvement conjoint     | <prélèvement conjoint> |
+      | total couple             | <total couple> |
+      | revenu pour le taux      | <revenu cumulé> |
+      | revenu imposé            | <revenu cumulé> |
+      | taux                     | <taux du couple> |
       | impôt                    | <impôt>  |
-      | restant dû               | <du>     |
+      | restant dû               | <restant dû> |
 
     Exemples: couple courant
 ${entete}
 ${partages.filter((l) => DU.test(l)).join('\n')}
 
-    @api-seulement
+    @sans-ecran
     Exemples: situations limites
 ${entete}
 ${limites.filter((l) => DU.test(l) && !estEcart(l)).join('\n')}

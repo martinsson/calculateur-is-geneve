@@ -127,6 +127,14 @@ Then('la question de calcul a été envoyée avec :', function (this: Monde, att
   assert.deepStrictEqual(derniere?.corps, JSON.parse(attendu));
 });
 
+const CHAMPS_DE_LA_DEMANDE: Record<string, string> = { année: 'annee', barème: 'codeBareme', 'revenu contribuable': 'revenuContribuable', 'revenu conjoint': 'revenuConjoint' };
+
+Then('le calcul a été demandé pour :', function (this: Monde, table: DataTable) {
+  const corps = this.requetes.at(-1)?.corps as Record<string, unknown>;
+  const demande = Object.fromEntries(Object.keys(table.rowsHash()).map((champ) => [champ, String(corps[CHAMPS_DE_LA_DEMANDE[champ]])]));
+  assert.deepStrictEqual(demande, table.rowsHash());
+});
+
 Given('j\'observe les appels au calcul', async function (this: Monde) {
   this.ui.page.on('request', (r) => {
     if (r.method() === 'POST' && r.url().includes('/is/calculImpotSalarie')) this.requetes.push({ url: r.url(), corps: r.postDataJSON() });

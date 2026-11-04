@@ -1,5 +1,5 @@
 import { ClientRest } from './clientRest.ts';
-import type { Calculette, Demande, Resultat } from './port.ts';
+import { CalculRefuse, type Calculette, type Demande, type Resultat } from './port.ts';
 
 type ReponseImpot = {
   revenuGlobal: number | null; tauxContribuable: number | null; tauxConjoint: number | null; tauxGlobal: number | null;
@@ -30,6 +30,7 @@ export class PiloteApi implements Calculette {
       ...(rectification ? { revenuConjoint: d.revenuConjoint ?? 0 } : {}),
       revenuGlobal,
     });
+    if (reponse.statut === 400) throw new CalculRefuse(reponse.texte);
     if (reponse.statut !== 200) throw new Error(`Calcul refusé (${reponse.statut}) : ${reponse.texte}`);
     const r = reponse.corps as ReponseImpot;
     return rectification ? versRectification(r, revenuGlobal) : versPerception(r, d.revenuContribuable);

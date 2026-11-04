@@ -15,6 +15,9 @@ export const CLES_MONTANT = [
   'total couple', 'revenu pour le taux', 'remboursement', 'restant dû',
 ];
 
+/** Le calcul n'existe pas pour cette demande (barème ou année inconnus). Toute autre erreur est une panne. */
+export class CalculRefuse extends Error {}
+
 /** Le port : les scénarios partagés ne connaissent que cette interface. */
 export interface Calculette {
   anneesDisponibles(): Promise<number[]>;
