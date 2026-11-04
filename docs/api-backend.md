@@ -1,6 +1,6 @@
 # API backend déduite des appels
 
-Base : `https://ge.ch/afcael2pub/backend/rest`. Backend Java/Spring. Le contrat exécutable est `contrats/rest-existant.feature`.
+Base : `https://ge.ch/afcael2pub/backend/rest`. Backend Java/Spring. Le contrat exécutable est `contrats/rest-existant.feature`. Il reste en place tant que l'API existante sert de référence, et pourra être retiré sans difficulté ensuite.
 
 ## Authentification
 
