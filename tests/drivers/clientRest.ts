@@ -5,6 +5,9 @@ export type Reponse = { statut: number; corps: unknown; texte: string; entetes: 
 
 let prochainAppelPossible = 0;
 
+/** Identifiant d'onglet : le front l'envoie toujours et le backend le lit pour chaque requête. */
+const ID_ONGLET = String(Date.now());
+
 async function respecterDelai(): Promise<void> {
   const maintenant = Date.now();
   const attente = Math.max(0, prochainAppelPossible - maintenant);
@@ -16,9 +19,9 @@ async function respecterDelai(): Promise<void> {
 export class ClientRest {
   private jeton: string | undefined;
 
-  async brut(methode: string, chemin: string, corps?: unknown, jeton = this.jeton): Promise<Reponse> {
+  async brut(methode: string, chemin: string, corps?: unknown, jeton = this.jeton, enTetesEnPlus: Record<string, string> = { 'x-tab': ID_ONGLET }): Promise<Reponse> {
     await respecterDelai();
-    const entetes: Record<string, string> = { Accept: 'application/json, application/octet-stream, application/pdf' };
+    const entetes: Record<string, string> = { Accept: 'application/json, application/octet-stream, application/pdf', ...enTetesEnPlus };
     if (jeton) entetes['x-jwt-ael'] = jeton;
     if (corps !== undefined) entetes['Content-Type'] = 'application/json';
     const reponse = await fetch(config.urlApi + chemin, {

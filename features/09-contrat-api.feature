@@ -27,10 +27,20 @@ Fonctionnalité: Contrat de l'API REST
       Alors le statut HTTP est 200
       Et le jeton reçu est un jeton invité valable 20 minutes
 
-    Scénario: /auth/refreshUser délivre aussi un jeton
+    Scénario: /auth/refreshUser sans jeton ne délivre aucun jeton
       Quand j'appelle sans jeton GET "/auth/refreshUser"
       Alors le statut HTTP est 200
-      Et le jeton reçu est un jeton invité valable 20 minutes
+      Et le corps JSON est :
+        """
+        {"jwtToken":null,"groupes":["PUBLIC"]}
+        """
+
+    @anomalie
+    Scénario: A-07 Un jeton valide sans l'en-tête x-tab provoque une erreur 500
+      Soit un jeton invité obtenu via "/auth"
+      Quand j'utilise ce jeton sans en-tête x-tab sur GET "/bareme/lastPeriod/1"
+      Alors le statut HTTP est 500
+      Et le corps texte contient "JwtService.getBrowserSessionId"
 
     Scénario: Le jeton obtenu ouvre l'accès aux services
       Soit un jeton invité obtenu via "/auth"

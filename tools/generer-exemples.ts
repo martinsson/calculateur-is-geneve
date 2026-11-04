@@ -28,6 +28,19 @@ function revenusLimites(tranches: Tranche[]): [string, number][] {
   ];
 }
 
+/**
+ * Écarts constatés entre le service existant et les publications (A-14, A-15).
+ * L'attendu reste la valeur officielle : ces exemples sont exclus sur l'existant et exigés sur la réécriture.
+ */
+const ECARTS_PUBLICATION = [/\| H1 \| 2024 \| (880200|882599) \|/, /\| Cr[0-4] \| 2024 \|.*couple sous le seuil/];
+const estEcart = (l: string) => ECARTS_PUBLICATION.some((e) => e.test(l));
+const blocEcarts = (entete: string, lignes: string[]) => lignes.length === 0 ? '' : `
+    @api-seulement @ecart-publication
+    Exemples: écarts entre le service existant et la publication officielle
+${entete}
+${lignes.join('\n')}
+`;
+
 const ligne = (cellules: (string | number)[]) => `      | ${cellules.join(' | ')} |`;
 
 function exemplePerception(annee: number, code: string, cas: string, revenu: number, tranches: Tranche[]) {
@@ -67,8 +80,8 @@ ${partages.join('\n')}
     @api-seulement
     Exemples: valeurs limites de chaque barème
 ${entete}
-${limites.join('\n')}
-`;
+${limites.filter((l) => !estEcart(l)).join('\n')}
+${blocEcarts(entete, limites.filter(estEcart))}`;
 }
 
 /** Le prélèvement suit le barème C du même rang ; la rectification, le barème Cr sur le revenu cumulé. */
@@ -138,8 +151,8 @@ ${partages.filter((l) => !DU.test(l)).join('\n')}
     @api-seulement
     Exemples: situations limites
 ${entete}
-${limites.filter((l) => !DU.test(l)).join('\n')}
-
+${limites.filter((l) => !DU.test(l) && !estEcart(l)).join('\n')}
+${blocEcarts(entete, limites.filter((l) => !DU.test(l) && estEcart(l)))}
   Plan du scénario: <barème> <année> - <cas> - somme restant due
     Quand je simule la rectification "<barème>" en <année> avec des revenus de <revenu> CHF et <conjoint> CHF pour le conjoint
     Alors le résultat est :
@@ -161,8 +174,8 @@ ${partages.filter((l) => DU.test(l)).join('\n')}
     @api-seulement
     Exemples: situations limites
 ${entete}
-${limites.filter((l) => DU.test(l)).join('\n')}
-`;
+${limites.filter((l) => DU.test(l) && !estEcart(l)).join('\n')}
+${blocEcarts(entete, limites.filter((l) => DU.test(l) && estEcart(l)))}`;
 }
 
 writeFileSync(new URL('../features/02-perception.feature', import.meta.url), fichierPerception());

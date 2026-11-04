@@ -1,27 +1,36 @@
 import assert from 'node:assert/strict';
 import { Then } from '@cucumber/cucumber';
-import { chargerPerception, chargerRectification, impotEnCentimes } from '../domaine/baremes.ts';
+import { chargerPerception, chargerRectification, impotEnCentimes, type Tranche } from '../domaine/baremes.ts';
 import { config } from '../support/config.ts';
 import type { Monde } from '../support/monde.ts';
 
 const DIX_MINUTES = { timeout: 600_000 };
+const annuel = (t: Tranche) => Math.ceil((t.seuilCentimes * 12) / 100);
+
+type Ecart = { revenu: number; attendu: [number, number]; obtenu: [unknown, unknown] };
+
+/** Bas et haut de chaque tranche échantillonnée. Tous les écarts sont listés, le premier n'arrête pas le balayage. */
+async function balayer(tranches: Tranche[], simuler: (revenu: number) => Promise<Record<string, unknown>>): Promise<Ecart[]> {
+  const ecarts: Ecart[] = [];
+  for (let i = 0; i < tranches.length; i += config.pasExhaustif) {
+    const { tauxCentiemes } = tranches[i];
+    const bas = annuel(tranches[i]);
+    const revenus = tranches[i + 1] ? [bas, annuel(tranches[i + 1]) - 1] : [bas];
+    for (const revenu of revenus) {
+      const obtenu = await simuler(revenu);
+      const attendu: [number, number] = [tauxCentiemes / 100, impotEnCentimes(revenu, tauxCentiemes) / 100];
+      if (obtenu.taux !== attendu[0] || obtenu['impôt'] !== attendu[1]) ecarts.push({ revenu, attendu, obtenu: [obtenu.taux, obtenu['impôt']] });
+    }
+  }
+  return ecarts;
+}
 
 Then('chaque tranche de perception du barème {string} en {int} correspond à la publication officielle', DIX_MINUTES, async function (this: Monde, bareme: string, annee: number) {
-  const tranches = chargerPerception(annee).get(bareme)!;
-  for (let i = 0; i < tranches.length; i += config.pasExhaustif) {
-    const { seuilCentimes, tauxCentiemes } = tranches[i];
-    const revenu = Math.ceil((seuilCentimes * 12) / 100);
-    const obtenu = await this.calculette.simuler({ annee, bareme, revenuContribuable: revenu });
-    assert.deepStrictEqual(obtenu, { 'revenu imposé': revenu, taux: tauxCentiemes / 100, impôt: impotEnCentimes(revenu, tauxCentiemes) / 100 });
-  }
+  const ecarts = await balayer(chargerPerception(annee).get(bareme)!, (revenu) => this.calculette.simuler({ annee, bareme, revenuContribuable: revenu }));
+  assert.deepStrictEqual(ecarts, []);
 });
 
 Then('chaque tranche de rectification du barème {string} en {int} correspond à la publication officielle', DIX_MINUTES, async function (this: Monde, bareme: string, annee: number) {
-  const tranches = chargerRectification(annee).get(bareme)!;
-  for (let i = 0; i < tranches.length; i += config.pasExhaustif) {
-    const { seuilCentimes, tauxCentiemes } = tranches[i];
-    const revenu = Math.ceil((seuilCentimes * 12) / 100);
-    const obtenu = await this.calculette.simuler({ annee, bareme, revenuContribuable: revenu, revenuConjoint: 0 });
-    assert.deepStrictEqual([obtenu.taux, obtenu['impôt']], [tauxCentiemes / 100, impotEnCentimes(revenu, tauxCentiemes) / 100]);
-  }
+  const ecarts = await balayer(chargerRectification(annee).get(bareme)!, (revenu) => this.calculette.simuler({ annee, bareme, revenuContribuable: revenu, revenuConjoint: 0 }));
+  assert.deepStrictEqual(ecarts, []);
 });

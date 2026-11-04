@@ -28,20 +28,15 @@ Fonctionnalité: Rectification d'un couple selon les barèmes Cr0 à Cr5
     @api-seulement
     Exemples: situations limites
       | barème | année | revenu | conjoint | tA | pA | tB | pB | total | global | tG | impôt | rembourse | du | cas |
-      | Cr0 | 2024 | 30600 | 30599 | 0.18 | 55.05 | 0.00 | 0.00 | 55.05 | 61199 | 0.00 | 0.00 | 55.05 | non | couple sous le seuil du barème |
       | Cr0 | 2024 | 80000 | 0 | 12.14 | 9712.00 | 0.00 | 0.00 | 9712.00 | 80000 | 3.14 | 2512.00 | 7200.00 | non | conjoint sans revenu |
       | Cr0 | 2024 | 0 | 80000 | 0.00 | 0.00 | 12.14 | 9712.00 | 9712.00 | 80000 | 3.14 | 2512.00 | 7200.00 | non | contribuable sans revenu |
-      | Cr1 | 2024 | 39600 | 39599 | 0.12 | 47.50 | 0.00 | 0.00 | 47.50 | 79199 | 0.00 | 0.00 | 47.50 | non | couple sous le seuil du barème |
       | Cr1 | 2024 | 80000 | 0 | 9.15 | 7320.00 | 0.00 | 0.00 | 7320.00 | 80000 | 0.12 | 96.00 | 7224.00 | non | conjoint sans revenu |
       | Cr1 | 2024 | 0 | 80000 | 0.00 | 0.00 | 9.15 | 7320.00 | 7320.00 | 80000 | 0.12 | 96.00 | 7224.00 | non | contribuable sans revenu |
-      | Cr2 | 2024 | 48600 | 48599 | 0.09 | 43.70 | 0.00 | 0.00 | 43.70 | 97199 | 0.00 | 0.00 | 43.70 | non | couple sous le seuil du barème |
       | Cr2 | 2024 | 80000 | 0 | 6.26 | 5008.00 | 0.00 | 0.00 | 5008.00 | 80000 | 0.00 | 0.00 | 5008.00 | non | conjoint sans revenu |
       | Cr2 | 2024 | 0 | 80000 | 0.00 | 0.00 | 6.26 | 5008.00 | 5008.00 | 80000 | 0.00 | 0.00 | 5008.00 | non | contribuable sans revenu |
-      | Cr3 | 2024 | 57600 | 57599 | 0.06 | 34.55 | 0.00 | 0.00 | 34.55 | 115199 | 0.00 | 0.00 | 34.55 | non | couple sous le seuil du barème |
       | Cr3 | 2024 | 80000 | 0 | 3.57 | 2856.00 | 0.00 | 0.00 | 2856.00 | 80000 | 0.00 | 0.00 | 2856.00 | non | conjoint sans revenu |
       | Cr3 | 2024 | 0 | 80000 | 0.00 | 0.00 | 3.57 | 2856.00 | 2856.00 | 80000 | 0.00 | 0.00 | 2856.00 | non | contribuable sans revenu |
       | Cr3 | 2024 | 120000 | 45000 | 8.87 | 10644.00 | 0.00 | 0.00 | 10644.00 | 165000 | 5.82 | 9603.00 | 1041.00 | non | revenus inégaux |
-      | Cr4 | 2024 | 66600 | 66599 | 0.04 | 26.60 | 0.00 | 0.00 | 26.60 | 133199 | 0.00 | 0.00 | 26.60 | non | couple sous le seuil du barème |
       | Cr4 | 2024 | 80000 | 0 | 1.48 | 1184.00 | 0.00 | 0.00 | 1184.00 | 80000 | 0.00 | 0.00 | 1184.00 | non | conjoint sans revenu |
       | Cr4 | 2024 | 0 | 80000 | 0.00 | 0.00 | 1.48 | 1184.00 | 1184.00 | 80000 | 0.00 | 0.00 | 1184.00 | non | contribuable sans revenu |
       | Cr4 | 2024 | 120000 | 45000 | 6.50 | 7800.00 | 0.00 | 0.00 | 7800.00 | 165000 | 3.37 | 5560.50 | 2239.50 | non | revenus inégaux |
@@ -83,6 +78,15 @@ Fonctionnalité: Rectification d'un couple selon les barèmes Cr0 à Cr5
       | Cr4 | 2026 | 0 | 80000 | 0.00 | 0.00 | 1.10 | 880.00 | 880.00 | 80000 | 0.00 | 0.00 | 880.00 | non | contribuable sans revenu |
       | Cr4 | 2026 | 120000 | 45000 | 5.48 | 6576.00 | 0.00 | 0.00 | 6576.00 | 165000 | 2.56 | 4224.00 | 2352.00 | non | revenus inégaux |
       | Cr5 | 2026 | 120000 | 45000 | 3.39 | 4068.00 | 0.00 | 0.00 | 4068.00 | 165000 | 0.81 | 1336.50 | 2731.50 | non | revenus inégaux |
+
+    @api-seulement @ecart-publication
+    Exemples: écarts entre le service existant et la publication officielle
+      | barème | année | revenu | conjoint | tA | pA | tB | pB | total | global | tG | impôt | rembourse | du | cas |
+      | Cr0 | 2024 | 30600 | 30599 | 0.18 | 55.05 | 0.00 | 0.00 | 55.05 | 61199 | 0.00 | 0.00 | 55.05 | non | couple sous le seuil du barème |
+      | Cr1 | 2024 | 39600 | 39599 | 0.12 | 47.50 | 0.00 | 0.00 | 47.50 | 79199 | 0.00 | 0.00 | 47.50 | non | couple sous le seuil du barème |
+      | Cr2 | 2024 | 48600 | 48599 | 0.09 | 43.70 | 0.00 | 0.00 | 43.70 | 97199 | 0.00 | 0.00 | 43.70 | non | couple sous le seuil du barème |
+      | Cr3 | 2024 | 57600 | 57599 | 0.06 | 34.55 | 0.00 | 0.00 | 34.55 | 115199 | 0.00 | 0.00 | 34.55 | non | couple sous le seuil du barème |
+      | Cr4 | 2024 | 66600 | 66599 | 0.04 | 26.60 | 0.00 | 0.00 | 26.60 | 133199 | 0.00 | 0.00 | 26.60 | non | couple sous le seuil du barème |
 
   Plan du scénario: <barème> <année> - <cas> - somme restant due
     Quand je simule la rectification "<barème>" en <année> avec des revenus de <revenu> CHF et <conjoint> CHF pour le conjoint

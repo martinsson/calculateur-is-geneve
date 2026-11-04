@@ -215,8 +215,6 @@ Fonctionnalité: Taux et impôt des barèmes de perception A, B, C et H
       | H1 | 2024 | 0 | 0.00 | 0.00 | revenu nul |
       | H1 | 2024 | 70199 | 0.00 | 0.00 | dernier franc sans impôt |
       | H1 | 2024 | 70200 | 0.10 | 70.20 | premier franc imposé |
-      | H1 | 2024 | 880200 | 32.83 | 288969.65 | bas de tranche médiane |
-      | H1 | 2024 | 882599 | 32.83 | 289757.25 | haut de tranche médiane |
       | H1 | 2024 | 98106600 | 42.20 | 41400985.20 | bas de dernière tranche |
       | H1 | 2024 | 99999999 | 42.20 | 42199999.55 | plafond de saisie |
       | H2 | 2024 | 0 | 0.00 | 0.00 | revenu nul |
@@ -569,3 +567,9 @@ Fonctionnalité: Taux et impôt des barèmes de perception A, B, C et H
       | H5 | 2026 | 1031399 | 29.75 | 306841.20 | haut de tranche médiane |
       | H5 | 2026 | 98106600 | 40.47 | 39703741.00 | bas de dernière tranche |
       | H5 | 2026 | 99999999 | 40.47 | 40469999.55 | plafond de saisie |
+
+    @api-seulement @ecart-publication
+    Exemples: écarts entre le service existant et la publication officielle
+      | barème | année | revenu | taux | impôt | cas |
+      | H1 | 2024 | 880200 | 32.83 | 288969.65 | bas de tranche médiane |
+      | H1 | 2024 | 882599 | 32.83 | 289757.25 | haut de tranche médiane |

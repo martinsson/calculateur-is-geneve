@@ -1,4 +1,8 @@
 // Un seul jeu de scénarios, deux pilotes. Le tag décide quels scénarios s'appliquent à quel pilote.
+// CALCULETTE_CIBLE=reecriture : exige les valeurs officielles là où le service existant s'en écarte (A-14, A-15).
+const surReecriture = process.env.CALCULETTE_CIBLE === 'reecriture';
+const horsCible = surReecriture ? 'not @service-existant' : 'not @ecart-publication';
+
 const commun = {
   import: ['tests/**/*.ts'],
   paths: ['features/**/*.feature'],
@@ -11,19 +15,19 @@ export default { ...commun };
 
 export const api = {
   ...commun,
-  tags: 'not @ui-seulement and not @exhaustif',
+  tags: `not @ui-seulement and not @exhaustif and ${horsCible}`,
   worldParameters: { pilote: 'api' },
 };
 
 export const ui = {
   ...commun,
-  tags: 'not @api-seulement and not @exhaustif',
+  tags: `not @api-seulement and not @exhaustif and ${horsCible}`,
   worldParameters: { pilote: 'ui' },
   parallel: 4,
 };
 
 export const exhaustif = {
   ...commun,
-  tags: '@exhaustif',
+  tags: `@exhaustif and ${horsCible}`,
   worldParameters: { pilote: 'api' },
 };

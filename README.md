@@ -1,0 +1,37 @@
+# Calculateur d'impôt à la source de Genève : tests et connaissance fonctionnelle
+
+Préparation de la réécriture de <https://ge.ch/afcael2pub/calculette/>. Le dépôt contient une suite Gherkin qui vise indifféremment l'API ou l'écran, l'application existante ou la réécriture.
+
+## Démarrage
+
+```sh
+npm ci
+npx playwright install chromium
+npm run typecheck
+npm run test:api        # scénarios via REST
+npm run test:ui         # scénarios via Playwright
+npm run test:exhaustif  # balayage des tranches via REST, long
+```
+
+## Viser la nouvelle base de code
+
+```sh
+CALCULETTE_URL_API=http://localhost:8080/rest \
+CALCULETTE_URL_FRONT=http://localhost:3000/ \
+CALCULETTE_CIBLE=reecriture CALCULETTE_DELAI_MS=0 CALCULETTE_PAS_EXHAUSTIF=1 npm test
+```
+
+Avec `CALCULETTE_DELAI_MS=0` et `CALCULETTE_PAS_EXHAUSTIF=1`, le balayage couvre toutes les tranches. Ne pas utiliser ces valeurs sur le service public.
+
+## Organisation
+
+| Chemin | Contenu |
+|---|---|
+| `features/` | Scénarios. `02` et `03` sont générés (`npm run generer:exemples`), ne pas les éditer à la main. |
+| `tests/drivers/` | Le port et ses deux pilotes |
+| `tests/steps/`, `tests/support/` | Étapes, monde Cucumber |
+| `testdata/baremes/` | Barèmes officiels convertis en CSV |
+| `tools/` | Extraction des barèmes et génération des exemples |
+| `docs/` | Connaissance fonctionnelle, API, front, anomalies, conception des tests |
+
+Commencer par `docs/fonctionnel.md`, puis `docs/anomalies.md`.

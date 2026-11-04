@@ -82,3 +82,8 @@ When('j\'utilise ce jeton sur {word} {string}', async function (this: Monde, met
   const { jwtToken } = this.reponse!.corps as { jwtToken: string };
   this.reponse = await this.rest.brut(methode, chemin, undefined, jwtToken);
 });
+
+When('j\'utilise ce jeton sans en-tête x-tab sur {word} {string}', async function (this: Monde, methode: string, chemin: string) {
+  const { jwtToken } = this.reponse!.corps as { jwtToken: string };
+  this.reponse = await this.rest.brut(methode, chemin, undefined, jwtToken, {});
+});
