@@ -1,5 +1,5 @@
 import sys,re
-sys.path.insert(0,sys.argv[1]); from ascii import parse as pa; from crparse import parse as pc
+sys.path.insert(0,sys.argv[1]); from extraire_ascii import parse as pa; from extraire_rectification_pdf import parse as pc
 Z=sys.argv[2]; O=sys.argv[3]
 src={2024:'tar24/tar24GE.txt',2025:'tar25/tar25ge.txt',2026:'tar26/tar26ge.txt'}
 for y,p in src.items():
