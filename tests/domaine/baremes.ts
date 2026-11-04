@@ -20,9 +20,13 @@ export const chargerRectification = (annee: number): Table => charger(`rectifica
 
 const enCentimes = (chf: number) => Math.round(chf * 100);
 
-/** Le revenu annuel est ramené au mois (revenu / 12) pour trouver la tranche. Calcul entier : aucune erreur de flottant. */
+/**
+ * Le revenu annuel est ramené au mois pour trouver la tranche, après arrondi au franc supérieur : les publications
+ * bornent les tranches en francs entiers et ne disent rien des centimes. Règle constatée sur le service (API seule,
+ * l'écran n'envoie que des francs), voir docs/validation-baremes.md. Calcul entier : aucune erreur de flottant.
+ */
 export function trancheDuRevenu(tranches: Tranche[], revenuAnnuel: number): Tranche | undefined {
-  const annuelCentimes = enCentimes(revenuAnnuel);
+  const annuelCentimes = Math.ceil(enCentimes(revenuAnnuel) / 100) * 100;
   let trouvee: Tranche | undefined;
   for (const t of tranches) {
     if (t.seuilCentimes * 12 > annuelCentimes) break;

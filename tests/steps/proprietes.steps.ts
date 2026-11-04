@@ -3,7 +3,8 @@ import { appendFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { Given, Then, When } from '@cucumber/cucumber';
 import { CalculetteReference } from '../drivers/calculetteReference.ts';
 import type { Demande, Resultat } from '../drivers/port.ts';
-import { Budget, lancer, type Bilan } from '../proprietes/campagne.ts';
+import { tranchesDe } from '../domaine/oracle.ts';
+import { Budget, lancer, type Bilan, type Echec } from '../proprietes/campagne.ts';
 import { config } from '../support/config.ts';
 import type { Monde } from '../support/monde.ts';
 
@@ -15,7 +16,16 @@ const dejaVues = new Set<string>();
 
 /** Écarts déjà signalés en issues : tolérés sur l'existant seulement, tout nouvel écart fait échouer la campagne. */
 const CONNUS = new Set(readFileSync(new URL('../../testdata/baremes/ecarts-campagne-service-existant.csv', import.meta.url), 'utf8').trim().split('\n').slice(1).map((l) => l.split(',').slice(0, 3).join(',')));
-const nouveaux = (b: Bilan) => (process.env.CALCULETTE_CIBLE === 'reecriture' ? b.echecs : b.echecs.filter((e) => !CONNUS.has(e.signature)));
+
+/** A-14 touche toutes les tranches concernées, donc une règle plutôt qu'une liste : Cr0-Cr4 2024, dernier franc d'une tranche. */
+function estDernierFrancCr2024({ initial: d }: Echec): boolean {
+  if (d.annee !== 2024 || !/^Cr[0-4]$/.test(d.bareme)) return false;
+  const cumul = d.revenuContribuable + (d.revenuConjoint ?? 0);
+  const suivante = tranchesDe(d.annee, d.bareme).find((t) => t.seuilCentimes * 12 > cumul * 100);
+  return suivante?.seuilCentimes === ((cumul + 1) * 100) / 12;
+}
+
+const nouveaux = (b: Bilan) => (process.env.CALCULETTE_CIBLE === 'reecriture' ? b.echecs : b.echecs.filter((e) => !CONNUS.has(e.signature) && !estDernierFrancCr2024(e)));
 
 /** Graine dérivée de la catégorie : ajouter une catégorie ne change pas les cas des autres. */
 const graineDe = (categorie: string) => [...categorie].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, config.graine);
