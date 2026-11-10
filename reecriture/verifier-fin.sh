@@ -39,6 +39,15 @@ suite() { # <profil> : un profil de la suite contre l'application locale
     CALCULETTE_GRAINE=$graine npm run "test:$1" ${filtre[@]+"${filtre[@]}"})
 }
 
+# Un rapport de revue de fin est commité à la racine (REECRITURE.md, « Revue de fin »).
+# shellcheck disable=SC2329 # appelée par etape
+revue_de_fin() {
+  local rapports
+  rapports=$(git ls-files -- 'revue-fin-*.md')
+  echo "rapports de revue de fin commités : ${rapports:-aucun}"
+  [ -n "$rapports" ]
+}
+
 # Chaque anomalie corrigée a, hors de spec/, un scénario dont le titre commence par son identifiant.
 # shellcheck disable=SC2329 # appelée par etape
 anomalies_corrigees() {
@@ -78,8 +87,11 @@ gherkin_du_domaine() {
 etape verify ./verify
 etape "npm ci" sh -c 'cd spec && npm ci'
 etape "gherkin du domaine" gherkin_du_domaine
-etape "couverture globale" spec/reecriture/couverture.sh .
+# Mesurée et rapportée, pas exigée dans cette phase (REECRITURE.md) : le résultat ne compte pas.
+spec/reecriture/couverture.sh . >>"$journal.detail" 2>&1 || true
+echo "couverture globale     pour information :" | tee -a "$journal"
 grep -E '^(tous les tests|scénarios Gherkin) ' "$journal.detail" | tail -2 | sed 's/^/  /' | tee -a "$journal"
+etape "revue de fin" revue_de_fin
 [ -n "$corrigees" ] && etape "anomalies corrigées" anomalies_corrigees
 [ $ecran = oui ] && etape playwright sh -c 'cd spec && npx playwright install chromium'
 if etape demarrer ./demarrer; then

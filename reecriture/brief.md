@@ -64,7 +64,7 @@ Si `EXPERIENCE.md` indique un code de départ repris d'une autre expérience, `b
 Les principes du template s'appliquent : `backend/docs/principes/tests.md`.
 
 - **Couverture du domaine à 99 %**, en lignes et en branches. Le build l'impose (JaCoCo dans `backend/core/pom.xml`), à un seuil relevé par le développeur dans le deuxième commit de l'expérience. On ne retire aucune classe de la mesure.
-- **Couverture globale du backend à 99 %**, en lignes et en branches, tous tests confondus (JUnit et scénarios Gherkin), sur `core`, `infra` et `ui` réunis, code généré exclu. JaCoCo mesure module par module ; `spec/reecriture/couverture.sh` fusionne les mesures et `verifier-fin.sh` exige ce seuil. Le script donne aussi la part couverte par les seuls scénarios Gherkin.
+- **Couverture globale du backend**, en lignes et en branches, tous tests confondus, sur `core`, `infra` et `ui` réunis, code généré exclu. JaCoCo mesure module par module ; `spec/reecriture/couverture.sh` fusionne les mesures. Dans cette phase, `verifier-fin.sh` la mesure et la rapporte sans l'exiger : on la traitera quand les réécritures seront réunies dans un seul backend. Le script donne aussi la part couverte par les seuls scénarios Gherkin.
 - **La spécification jouée contre le backend.** Cucumber-JVM, à l'emplacement prévu par le template (`ui/bdd`), joue `spec/features` sans copie avec l'expression de tags du profil `reference` de `spec/cucumber.mjs`, c'est-à-dire toutes les règles métier hors écran. Les scénarios appellent le backend sans HTTP, comme dans le template. Le rapport JUnit est écrit dans `backend/ui/target/cucumber-spec.xml`. `verifier-fin.sh` exige que ce rapport compte au moins autant de scénarios que le profil `reference`, sans échec ni scénario ignoré.
 - **Les règles absentes de la spec** (points « attendu, mais non couvert », années 2018 à 2023, règles qu'on ajoute) reçoivent leurs propres scénarios Gherkin dans `backend/ui/src/test/resources/features/`, lisibles comme des règles métier.
 
@@ -117,10 +117,21 @@ Une ligne par décision :
 
 Quand on hésite à noter une décision, on la note. Le journal ne se réécrit pas : une décision revue donne une nouvelle ligne.
 
+## Revue de fin
+
+Quand le contrôle de fin passe, et avant `RAPPORT.md`, on fait relire l'ensemble du travail :
+- **Relecteur :** un sous-agent qui n'a pas écrit le code, si l'outil le permet, sinon l'agent principal en repartant de zéro. Il suit `backend/.agents/skills/revue/SKILL.md` et les principes de `backend/docs/principes/`.
+- **Périmètre :** tout le dépôt, `backend/`, `frontend/` s'il existe, `deploy/` et scripts racine, comparé au premier commit de l'expérience (`git rev-list --max-parents=0 HEAD`), pas seulement le dernier changement.
+- **Rapport :** copié à la racine sous le nom `revue-fin-<AAAA-MM-JJ>-<session>.md` et commité. On n'y modifie rien après coup.
+- **Suite donnée :** chaque constat bloquant ou important est corrigé, ou noté dans le journal avec la raison (`raccourci` ou `doute`). Après des corrections, on rejoue le contrôle de fin.
+
+`verifier-fin.sh` vérifie qu'un rapport de revue de fin est commité.
+
 ## Fin
 
-On ne déclare la réécriture terminée qu'après un passage de `spec/reecriture/verifier-fin.sh` avec le code 0, sur un arbre de travail entièrement commité. Puis on écrit `RAPPORT.md` à la racine :
+On ne déclare la réécriture terminée qu'après la revue de fin et un passage de `spec/reecriture/verifier-fin.sh` avec le code 0, sur un arbre de travail entièrement commité. Puis on écrit `RAPPORT.md` à la racine :
 - le résultat de ce dernier contrôle, avec le nombre de scénarios par profil ;
 - les points « attendu, mais non couvert », et comment chacun est vérifié ;
 - le nombre d'entrées par type, tous fichiers `decisions-discutables-*.log` réunis, et les cinq qui méritent le plus l'attention d'un relecteur ;
+- les constats de la revue de fin par sévérité, et pour chacun : corrigé, ou noté dans le journal ;
 - ce qui reste à faire.

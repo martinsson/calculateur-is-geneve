@@ -92,7 +92,7 @@ Même prompt, même journal et même entrée dans `lancements.log`, mais on suit
 
 ## 5. Comparer
 
-Pour chaque expérience : le dernier `verification-fin-*.log`, `RAPPORT.md`, les fichiers `decisions-discutables-*.log`, `lancements.log`, l'historique git et la suite rejouée depuis `spec/`.
+Pour chaque expérience : le dernier `verification-fin-*.log`, `RAPPORT.md`, le rapport `revue-fin-*.md` (depuis `spec-v9`), les fichiers `decisions-discutables-*.log`, `lancements.log`, l'historique git et la suite rejouée depuis `spec/`.
 
 Qualité du code, sur le commit courant, avec le template comme référence :
 
@@ -109,4 +109,4 @@ JaCoCo mesure module par module : ce que les scénarios Gherkin, joués dans `ui
 reecriture/couverture.sh ../calculateur-is-<methode>
 ```
 
-Le seuil de 99 %, tous tests confondus, fait partie du critère de fin depuis `spec-v8`. Il n'est pas dans le template. Le script n'écrit que dans `backend/ui/target/couverture/`.
+`verifier-fin.sh` la mesure et la rapporte dans son journal, sans l'exiger : `spec-v8` exigeait 99 %, `spec-v9` en a fait une information, en attendant de réunir les réécritures dans un seul backend. Elle n'est pas dans le template. Le script n'écrit que dans `backend/ui/target/couverture/`.
