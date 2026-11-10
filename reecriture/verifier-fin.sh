@@ -34,6 +34,19 @@ suite() { # <profil> : un profil de la suite contre l'application locale
     CALCULETTE_GRAINE=$graine npm run "test:$1")
 }
 
+# Cucumber-JVM doit jouer, sans échec ni scénario ignoré, au moins autant de scénarios
+# que le profil reference de la spec : toutes les règles métier hors écran.
+# shellcheck disable=SC2329 # appelée par etape
+gherkin_du_domaine() {
+  local rapport=backend/ui/target/cucumber-spec.xml attendus joues echecs
+  [ -f "$rapport" ] || { echo "$rapport absent : Cucumber-JVM n'a pas joué spec/features"; return 1; }
+  attendus=$(cd spec && npx cucumber-js --profile reference --dry-run 2>&1 | sed -n 's/^\([0-9]*\) scenarios.*/\1/p')
+  joues=$(grep -o '<testcase ' "$rapport" | wc -l | tr -d ' ')
+  echecs=$(grep -o -E '<(failure|error|skipped)' "$rapport" | wc -l | tr -d ' ')
+  echo "spec/features, profil reference : ${attendus:-?} scénarios ; Cucumber-JVM : $joues joués, $echecs en échec ou ignorés"
+  [ -n "$attendus" ] && [ "$joues" -ge "$attendus" ] && [ "$echecs" -eq 0 ]
+}
+
 {
   echo "Contrôle de fin, $(date '+%Y-%m-%d %H:%M %z')"
   echo "Commit $(git rev-parse HEAD)$([ -z "$(git status --porcelain)" ] || echo ' + modifications non commitées')"
@@ -46,6 +59,7 @@ suite() { # <profil> : un profil de la suite contre l'application locale
 
 etape verify ./verify
 etape "npm ci" sh -c 'cd spec && npm ci'
+etape "gherkin du domaine" gherkin_du_domaine
 [ $ecran = oui ] && etape playwright sh -c 'cd spec && npx playwright install chromium'
 if etape demarrer ./demarrer; then
   etape test:api suite api

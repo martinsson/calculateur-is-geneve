@@ -15,6 +15,7 @@ set -euo pipefail
 
 SPEC_URL=${SPEC_URL:-git@github.com:martinsson/calculateur-is-geneve.git}
 TEMPLATE_URL=${TEMPLATE_URL:-git@github.com:martinsson/filjava-app-template-backend.git}
+COUVERTURE=0.99
 
 die() { echo "erreur : $*" >&2; exit 1; }
 
@@ -95,10 +96,18 @@ Créé le $(date '+%Y-%m-%d %H:%M %z') par \`reecriture/creer-experience.sh\`. N
 | Maven | $(version mvn -v) |
 | Node | $(version node --version) |
 | Claude Code | $(version claude --version) |
+| Couverture du domaine | Lignes et branches à $COUVERTURE au lieu de 0.90 et 0.85 dans le template (commit suivant) |
 
 Modèle et session de chaque lancement : \`lancements.log\`.
 EOF
 
 git add -A
 git commit -q -m "Point de départ : spec $spec_ref, template ${template_sha:0:7}"
+
+# Seuils de couverture du domaine relevés, décision du développeur, dans un commit à part.
+pom=backend/core/pom.xml
+[ "$(grep -c -E '<minimum>0\.(90|85)</minimum>' "$pom")" = 2 ] \
+  || die "seuils JaCoCo attendus (0.90 et 0.85) introuvables dans $pom : le template a changé"
+sed -i.orig -E "s#<minimum>0\.(90|85)</minimum>#<minimum>$COUVERTURE</minimum>#" "$pom" && rm "$pom.orig"
+git commit -q -am "Couverture du domaine : lignes et branches à $COUVERTURE (décision du développeur)"
 echo "Expérience créée dans $(pwd). Lancement : voir spec/reecriture/LANCEMENT.md"
