@@ -35,6 +35,12 @@ done
 [[ "$template_ref" =~ ^[0-9a-f]{40}$ ]] || die "--template attend un commit complet de 40 caractères"
 [ ! -e "$dest" ] || die "$dest existe déjà"
 [ -f "$methode" ] || die "méthode introuvable : $methode"
+java_major=$(java -XshowSettings:properties -version 2>&1 | sed -n 's/^ *java.specification.version = //p')
+[ "$java_major" = 25 ] || die "JDK 25 attendu, trouvé « ${java_major:-aucun} » (sdk use java <25.x>)"
+case "${JAVA_HOME:-}" in
+  "${SDKMAN_DIR:-$HOME/.sdkman}"/candidates/java/*) sdkman_java=$(basename "$(cd "$JAVA_HOME" && pwd -P)") ;;
+  *) die "JAVA_HOME doit désigner un JDK installé par SDKMAN, pour écrire .sdkmanrc" ;;
+esac
 git ls-remote --exit-code --tags "$SPEC_URL" "refs/tags/$spec_ref" >/dev/null \
   || die "tag $spec_ref absent de $SPEC_URL (poussé ?)"
 
@@ -70,8 +76,7 @@ fi
 cp spec/reecriture/brief.md REECRITURE.md
 cp spec/reecriture/AGENTS-racine.md AGENTS.md
 cp "$methode" METHODE.md
-printf '%s\n' '# <date> | <type> | <sujet> | <fichiers> | <ce qui a été fait> | <pourquoi c'"'"'est discutable>' \
-  > decisions-discutables.log
+printf 'java=%s\n' "$sdkman_java" > .sdkmanrc
 printf '%s\n' node_modules/ target/ reports/ .DS_Store > .gitignore
 
 version() { "$@" 2>&1 | head -1 || echo absent; }
@@ -86,7 +91,7 @@ Créé le $(date '+%Y-%m-%d %H:%M %z') par \`reecriture/creer-experience.sh\`. N
 | Template backend | $TEMPLATE_URL, $template_sha |
 | Template front | $front_ligne |
 | Méthode | \`METHODE.md\`, sha256 $(shasum -a 256 METHODE.md | cut -d' ' -f1) |
-| Java | $(version java -version) |
+| Java | $(version java -version), SDKMAN \`$sdkman_java\` (\`.sdkmanrc\`) |
 | Maven | $(version mvn -v) |
 | Node | $(version node --version) |
 | Claude Code | $(version claude --version) |

@@ -15,4 +15,8 @@ Chaque sous-projet garde son harnais propre et utilisable seul. Le `./verify` ra
 
 ## Journal
 
-Le chemin `reviews/questionable-decisions.log` cité par `backend/AGENTS.md` désigne ici `decisions-discutables.log` à la racine. Ce fichier est versionné, et son format est décrit dans `REECRITURE.md`.
+Le chemin `reviews/questionable-decisions.log` cité par `backend/AGENTS.md` désigne ici le fichier de la session à la racine : `decisions-discutables-<AAAA-MM-JJ>-$CLAUDE_CODE_SESSION_ID.log`. Ce fichier est versionné. Son nom et son format sont décrits dans `REECRITURE.md`.
+
+## Java
+
+Le JDK est fixé par `.sdkmanrc` : lancer `sdk env` avant le premier `verify`.

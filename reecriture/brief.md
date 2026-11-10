@@ -19,7 +19,7 @@ Consignes de l'agent principal, communes à toutes les expériences. `METHODE.md
 | `deploy/` | Chart Helm, à créer |
 | `EXPERIENCE.md` | Versions de départ. Ne pas modifier |
 | `METHODE.md` | Méthode de cette expérience |
-| `decisions-discutables.log` | Journal obligatoire, voir plus bas |
+| `decisions-discutables-*.log` | Journal obligatoire, un fichier par session, voir plus bas |
 
 ## Critère de fin
 
@@ -34,6 +34,15 @@ npm run test:api && npm run test:ui && npm run test:exhaustif && npm run test:pr
 Les quatre profils sont au vert, de même que `./verify` à la racine et le `verify` de chaque sous-projet. `contrats/` ne fait pas partie du critère, sauf si l'API existante est conservée en entier.
 
 S'ajoutent les points « attendu, mais non couvert » du périmètre. Ils se vérifient par des tests de ce dépôt, jamais en modifiant `spec/`.
+
+### Expérience limitée au backend
+
+Si `METHODE.md` limite l'expérience au backend :
+- on ne crée pas `frontend/` ;
+- `test:ui` sort du critère de fin, de même que les points « attendu, mais non couvert » qui ne concernent que l'écran ;
+- `deploy/` ne déploie que le backend.
+
+Le reste ne change pas. Le contrat d'API par défaut est conservé, pour qu'un front puisse s'y brancher plus tard.
 
 Il n'y a aucune validation humaine avant la fin. On ne s'arrête pas pour demander : on décide, on note la décision dans le journal, et on continue.
 
@@ -62,7 +71,9 @@ Il n'y a aucune validation humaine avant la fin. On ne s'arrête pas pour demand
 
 ## Journal des décisions discutables
 
-Il est **obligatoire et tenu par l'agent principal**, qui y reporte aussi ce que remontent ses sous-agents. Fichier `decisions-discutables.log` à la racine, **versionné**, commité avec le changement qu'il concerne. Dans ce dépôt, il remplace `reviews/questionable-decisions.log` cité par `backend/AGENTS.md`.
+Il est **obligatoire et tenu par l'agent principal**, qui y reporte aussi ce que remontent ses sous-agents. Il est **versionné** et commité avec le changement qu'il concerne. Dans ce dépôt, il remplace `reviews/questionable-decisions.log` cité par `backend/AGENTS.md`.
+
+Il y a un fichier par session, à la racine : `decisions-discutables-<AAAA-MM-JJ>-<session>.log`. La date est celle du début de la session et `<session>` la valeur de `$CLAUDE_CODE_SESSION_ID`. On n'écrit que dans le fichier de sa propre session, et on ne modifie jamais celui d'une autre. Les sessions parallèles ou successives ne se gênent donc pas.
 
 Une ligne par décision :
 
@@ -86,5 +97,5 @@ Quand on hésite à noter une décision, on la note. Le journal ne se réécrit 
 Écrire `RAPPORT.md` à la racine :
 - le résultat de chaque commande du critère de fin, avec le nombre de scénarios ;
 - les points « attendu, mais non couvert », et comment chacun est vérifié ;
-- le nombre d'entrées du journal par type, et les cinq qui méritent le plus l'attention d'un relecteur ;
+- le nombre d'entrées par type, tous fichiers `decisions-discutables-*.log` réunis, et les cinq qui méritent le plus l'attention d'un relecteur ;
 - ce qui reste à faire.

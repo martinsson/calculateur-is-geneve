@@ -10,7 +10,8 @@ Chaque expérience part de versions figées : un tag de ce dépôt, un commit du
 
 ## Prérequis
 
-- JDK 25 : le template compile en release 25. Maven 3.9, Node 24, npm 11.
+- JDK 25 installé par SDKMAN (le template compile en release 25), actif dans le shell qui lance le script : `sdk install java <25.x>`, puis `sdk use java <25.x>`. Le script écrit ce JDK dans le `.sdkmanrc` de l'expérience.
+- Maven 3.9, Node 24, npm 11.
 - Accès SSH aux deux dépôts GitHub.
 - Claude Code.
 
@@ -36,6 +37,8 @@ Une modification du brief ou des scénarios donne un nouveau tag. On ne déplace
 
 Un fichier Markdown, hors de ce dépôt, qui décrit comment travailler : découpage, ordre, tests d'abord ou non, sous-agents, revues, MR. Il est copié en `METHODE.md` et son empreinte figure dans `EXPERIENCE.md`.
 
+Pour une expérience limitée au backend, l'écrire explicitement dans la méthode, par exemple « Périmètre : backend seul ». `REECRITURE.md` en tire les conséquences.
+
 ## 3. Créer l'expérience
 
 ```sh
@@ -47,6 +50,7 @@ reecriture/creer-experience.sh ../calculateur-is-<methode> <methode.md> \
 
 ```sh
 cd ../calculateur-is-<methode>
+sdk env
 claude --model <modèle>
 ```
 
@@ -55,9 +59,9 @@ Compléter la ligne « Modèle » de `EXPERIENCE.md` et la commiter. Le mode de 
 Prompt de lancement, identique pour toutes les expériences :
 
 ```text
-Lis AGENTS.md, REECRITURE.md et METHODE.md. Mène la réécriture jusqu'au critère de fin de REECRITURE.md, sans attendre de validation humaine, en tenant decisions-discutables.log. Termine par RAPPORT.md.
+Lis AGENTS.md, REECRITURE.md et METHODE.md. Mène la réécriture jusqu'au critère de fin de REECRITURE.md, sans attendre de validation humaine, en tenant le journal des décisions discutables de ta session. Termine par RAPPORT.md.
 ```
 
 ## 5. Comparer
 
-Pour chaque expérience : `RAPPORT.md`, `decisions-discutables.log`, l'historique git et la suite rejouée depuis `spec/`.
+Pour chaque expérience : `RAPPORT.md`, les fichiers `decisions-discutables-*.log`, l'historique git et la suite rejouée depuis `spec/`.

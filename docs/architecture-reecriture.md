@@ -93,5 +93,5 @@ frontend/AGENTS.md    celui du template Vue
 
 - Aucune validation humaine avant que l'ensemble soit livré et que l'agent ait passé ses vérifications.
 - Le découpage en MR successives est un choix de l'agent principal ou de la méthode testée.
-- L'agent principal tient un journal des décisions discutables (`decisions-discutables.log`), versionné à la racine de l'expérience. Il étend celui du template à toutes les décisions : règles appliquées sans conviction, points ouverts tranchés, scénarios douteux, écarts à ce document, raccourcis. Format et catégories : `reecriture/brief.md`.
+- L'agent principal tient un journal des décisions discutables (`decisions-discutables-<date>-<session>.log`), versionné à la racine de l'expérience, un fichier par session. Il étend celui du template à toutes les décisions : règles appliquées sans conviction, points ouverts tranchés, scénarios douteux, écarts à ce document, raccourcis. Format et catégories : `reecriture/brief.md`.
 - Lancement et reproductibilité : `reecriture/LANCEMENT.md`.
