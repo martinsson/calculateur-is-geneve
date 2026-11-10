@@ -62,7 +62,7 @@ Le script fait cinq choses :
 - il garde la transcription dans `sessions/<session>.jsonl`, ignoré par Git ;
 - à la fin de la session, il rejoue `verifier-fin.sh` de façon indépendante et commite le résultat (`verification-fin-*.log`).
 
-Pour reprendre une session interrompue : `claude --resume <session>`, puis `spec/reecriture/verifier-fin.sh`.
+Une session coupée par une erreur d'API (réseau, surcharge) est reprise automatiquement, jusqu'à 20 fois (`REPRISES_MAX`), avec une attente croissante entre deux reprises. Chaque reprise est notée dans `lancements.log`. Pour reprendre à la main une session arrêtée : `spec/reecriture/lancer.sh <modèle> --reprendre <session>`.
 
 ## 5. Comparer
 
