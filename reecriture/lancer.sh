@@ -65,7 +65,7 @@ verifier() { # rejoue le contrôle de fin et commite son journal ; code retour d
   local code
   spec/reecriture/verifier-fin.sh
   code=$?
-  git add verification-fin-*.log && git commit -q -m "Contrôle de fin, session $session" -- 'verification-fin-*.log'
+  git add -f verification-fin-*.log && git commit -q -m "Contrôle de fin, session $session" -- 'verification-fin-*.log'
   return $code
 }
 

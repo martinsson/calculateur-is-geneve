@@ -13,6 +13,11 @@ journal=verification-fin-$(date +%Y%m%d-%H%M%S).log
 graine=${CALCULETTE_GRAINE:-$((RANDOM * 32768 + RANDOM))}
 ecran=oui
 grep -qi 'backend seul' METHODE.md && ecran=non
+# Anomalies que le développeur a décidé de corriger (METHODE.md) : leurs scénarios de spec/,
+# qui figent le défaut, ne sont pas joués. Les titres commencent par l'identifiant.
+corrigees=$(sed -n 's/^Anomalies corrigées *: *//p' METHODE.md | grep -oE 'A-[0-9]+' | sort -u | paste -sd'|' - || true)
+filtre=()
+[ -n "$corrigees" ] && filtre=(-- --name "^(?!($corrigees)\\b)")
 echec=0
 
 etape() { # <nom> <commande…>
@@ -31,7 +36,19 @@ etape() { # <nom> <commande…>
 suite() { # <profil> : un profil de la suite contre l'application locale
   (cd spec && CALCULETTE_URL_API=http://localhost:8080/rest CALCULETTE_URL_FRONT=http://localhost:3000/ \
     CALCULETTE_CIBLE=reecriture CALCULETTE_DELAI_MS=0 CALCULETTE_PAS_EXHAUSTIF=1 \
-    CALCULETTE_GRAINE=$graine npm run "test:$1")
+    CALCULETTE_GRAINE=$graine npm run "test:$1" ${filtre[@]+"${filtre[@]}"})
+}
+
+# Chaque anomalie corrigée a, hors de spec/, un scénario dont le titre commence par son identifiant.
+# shellcheck disable=SC2329 # appelée par etape
+anomalies_corrigees() {
+  local id manquantes=""
+  for id in ${corrigees//|/ }; do
+    git ls-files -- '*.feature' ':!spec' | xargs grep -l -E "^ *(Scénario|Plan du scénario|Scenario|Scenario Outline): $id\\b" >/dev/null 2>&1 \
+      || manquantes="$manquantes $id"
+  done
+  echo "anomalies corrigées : ${corrigees//|/, } ; sans scénario du comportement corrigé :${manquantes:- aucune}"
+  [ -z "$manquantes" ]
 }
 
 # Cucumber-JVM doit jouer, sans échec ni scénario ignoré, au moins autant de scénarios
@@ -49,8 +66,9 @@ gherkin_du_domaine() {
 
 {
   echo "Contrôle de fin, $(date '+%Y-%m-%d %H:%M %z')"
-  echo "Commit $(git rev-parse HEAD)$([ -z "$(git status --porcelain)" ] || echo ' + modifications non commitées')"
+  echo "Commit $(git rev-parse HEAD)$([ -z "$(git status --porcelain -- . ':!verification-fin-*')" ] || echo ' + modifications non commitées')"
   echo "Spec $(git -C spec rev-parse HEAD), écran : $ecran, graine des propriétés : $graine"
+  [ -z "$corrigees" ] || echo "Anomalies corrigées, scénarios de spec/ non joués : ${corrigees//|/, }"
   echo
 } | tee "$journal"
 
@@ -60,6 +78,7 @@ gherkin_du_domaine() {
 etape verify ./verify
 etape "npm ci" sh -c 'cd spec && npm ci'
 etape "gherkin du domaine" gherkin_du_domaine
+[ -n "$corrigees" ] && etape "anomalies corrigées" anomalies_corrigees
 [ $ecran = oui ] && etape playwright sh -c 'cd spec && npx playwright install chromium'
 if etape demarrer ./demarrer; then
   etape test:api suite api

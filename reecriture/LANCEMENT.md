@@ -50,6 +50,17 @@ reecriture/creer-experience.sh ../calculateur-is-<methode> <methode.md> \
   --spec spec-v1 --template <commit complet> [--front <url> <ref>]
 ```
 
+Pour partir du code d'une autre expérience plutôt que du template, par exemple pour un front sur un backend déjà réécrit :
+
+```sh
+reecriture/creer-experience.sh ../calculateur-is-<methode> <methode.md> \
+  --spec spec-v1 --depuis <url de l'expérience> <commit complet>
+```
+
+`backend/`, `deploy/` et les scripts racine sont repris. La méthode, les journaux et le rapport de l'expérience d'origine ne le sont pas.
+
+Pour corriger des anomalies au lieu de les reproduire, la méthode le dit sur une ligne : `Anomalies corrigées : A-19, A-22`. `verifier-fin.sh` ne joue plus les scénarios de `spec/` correspondants, et exige pour chacune un scénario du comportement corrigé dans l'expérience (`REECRITURE.md`, « Anomalies corrigées »).
+
 ## 4. Lancer
 
 ```sh

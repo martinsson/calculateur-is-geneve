@@ -37,5 +37,5 @@ claude "$prompt" --session-id "$session" --model "$modele" --permission-mode "$m
 echo "Claude terminé. Contrôle de fin indépendant :"
 spec/reecriture/verifier-fin.sh
 code=$?
-git add verification-fin-*.log && git commit -q -m "Contrôle de fin, session $session" -- 'verification-fin-*.log'
+git add -f verification-fin-*.log && git commit -q -m "Contrôle de fin, session $session" -- 'verification-fin-*.log'
 exit $code

@@ -48,6 +48,17 @@ Si `METHODE.md` limite l'expérience au backend :
 
 Le reste ne change pas. Le contrat d'API par défaut est conservé, pour qu'un front puisse s'y brancher plus tard.
 
+### Expérience partant d'une autre expérience
+
+Si `EXPERIENCE.md` indique un code de départ repris d'une autre expérience, `backend/`, `deploy/` et les scripts racine en viennent : on ne les refait pas. On les fait évoluer autant que ce qu'on livre l'exige, et chaque changement du backend va dans le journal, en `ecart`. Ses règles, son outillage et sa couverture restent ceux de cette expérience.
+
+### Anomalies corrigées
+
+`METHODE.md` peut contenir une ligne `Anomalies corrigées : A-xx, A-yy…`. C'est une décision du développeur, qui remplace le défaut « on reproduit le comportement figé » pour ces anomalies seulement :
+- `verifier-fin.sh` ne joue plus les scénarios de `spec/` dont le titre commence par l'un de ces identifiants ;
+- chaque anomalie corrigée suit la colonne « Proposition » de `spec/docs/anomalies.md`. Quand la proposition laisse un choix, on le fait et on le note dans le journal (`defaut`) ;
+- chaque anomalie corrigée reçoit, hors de `spec/`, au moins un scénario Gherkin du comportement corrigé, dont le titre commence par son identifiant, par exemple `Scénario: A-22 Entrée répétée pendant l'attente n'envoie qu'un calcul`. Ces scénarios sont joués par le `./verify` racine. `verifier-fin.sh` vérifie qu'ils existent.
+
 ### Tests du backend
 
 Les principes du template s'appliquent : `backend/docs/principes/tests.md`.
@@ -71,7 +82,7 @@ Il n'y a aucune validation humaine avant la fin. On ne s'arrête pas pour demand
 
 | Point ouvert | Défaut |
 |---|---|
-| Anomalies (`@anomalie`) | La spécification décide : on reproduit le comportement figé |
+| Anomalies (`@anomalie`) | La spécification décide : on reproduit le comportement figé, sauf celles que `METHODE.md` déclare corrigées |
 | API REST | Mêmes chemins et même forme JSON que l'existant pour les quatre appels de la calculette, pour que le simulateur de l'écran (`page.route`) fonctionne. Erreurs client en 4xx, sans trace technique |
 | Jeton invité | Conservé comme l'existant, pour limiter les écarts dans cette phase : `/auth` et `/auth/refreshUser` délivrent un jeton invité, chaque appel porte `x-jwt-ael`, et une absence de jeton ou un jeton invalide donne un 406 (règle « Un jeton invité est obligatoire » de `spec/contrats/rest-existant.feature`). `x-tab` est accepté mais pas exigé. Secret de signature fourni par variable d'environnement |
 | « Pour le taux » | Calculé par le backend. Le résultat affiché reste celui qu'exige `05-pour-le-taux.feature` |
