@@ -11,6 +11,7 @@ Chaque expérience part de versions figées : un tag de ce dépôt, un commit du
 | `lancer-interactif.sh` | Même lancement en session interactive, puis le contrôle de fin |
 | `suivre.sh` | Affiche en clair la progression d'une session non interactive |
 | `verifier-fin.sh` | Contrôle de fin, indépendant de ce que l'agent affirme |
+| `analyser-qualite.sh` | Analyse SonarQube et CodeScene d'une expérience ou du template |
 
 ## Prérequis
 
@@ -91,3 +92,12 @@ Même prompt, même journal et même entrée dans `lancements.log`, mais on suit
 ## 5. Comparer
 
 Pour chaque expérience : le dernier `verification-fin-*.log`, `RAPPORT.md`, les fichiers `decisions-discutables-*.log`, `lancements.log`, l'historique git et la suite rejouée depuis `spec/`.
+
+Qualité du code, sur le commit courant, avec le template comme référence :
+
+```sh
+reecriture/analyser-qualite.sh ../filjava-app-template-backend
+reecriture/analyser-qualite.sh ../calculateur-is-<methode>
+```
+
+Le script construit le backend, envoie l'analyse à SonarQube (`SONAR_URL`, local par défaut, jeton dans `SONAR_TOKEN` ou le trousseau macOS) et à CodeScene (`CS_ONPREM_URL`, `CS_ACCESS_TOKEN`). Il crée le projet CodeScene s'il n'existe pas.
