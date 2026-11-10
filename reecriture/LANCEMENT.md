@@ -7,6 +7,8 @@ Chaque expérience part de versions figées : un tag de ce dépôt, un commit du
 | `brief.md` | Consignes communes, copiées en `REECRITURE.md` dans l'expérience |
 | `AGENTS-racine.md` | Copié en `AGENTS.md` à la racine de l'expérience |
 | `creer-experience.sh` | Crée le dépôt de l'expérience |
+| `lancer.sh` | Lance la session en mode non interactif, puis le contrôle de fin |
+| `verifier-fin.sh` | Contrôle de fin, indépendant de ce que l'agent affirme |
 
 ## Prérequis
 
@@ -50,18 +52,18 @@ reecriture/creer-experience.sh ../calculateur-is-<methode> <methode.md> \
 
 ```sh
 cd ../calculateur-is-<methode>
-sdk env
-claude --model <modèle>
+spec/reecriture/lancer.sh <modèle>
 ```
 
-Compléter la ligne « Modèle » de `EXPERIENCE.md` et la commiter. Le mode de permission est à choisir : sans validation humaine intermédiaire, il faut un mode qui ne bloque pas sur les demandes d'autorisation.
+Le script fait cinq choses :
+- il active le JDK de `.sdkmanrc` ;
+- il note la date, le modèle, l'identifiant de session et la version de Claude Code dans `lancements.log`, puis commite ce fichier ;
+- il lance `claude -p` avec un prompt identique pour toutes les expériences, en mode `bypassPermissions` et sans validation humaine ;
+- il garde la transcription dans `sessions/<session>.jsonl`, ignoré par Git ;
+- à la fin de la session, il rejoue `verifier-fin.sh` de façon indépendante et commite le résultat (`verification-fin-*.log`).
 
-Prompt de lancement, identique pour toutes les expériences :
-
-```text
-Lis AGENTS.md, REECRITURE.md et METHODE.md. Mène la réécriture jusqu'au critère de fin de REECRITURE.md, sans attendre de validation humaine, en tenant le journal des décisions discutables de ta session. Termine par RAPPORT.md.
-```
+Pour reprendre une session interrompue : `claude --resume <session>`, puis `spec/reecriture/verifier-fin.sh`.
 
 ## 5. Comparer
 
-Pour chaque expérience : `RAPPORT.md`, les fichiers `decisions-discutables-*.log`, l'historique git et la suite rejouée depuis `spec/`.
+Pour chaque expérience : le dernier `verification-fin-*.log`, `RAPPORT.md`, les fichiers `decisions-discutables-*.log`, `lancements.log`, l'historique git et la suite rejouée depuis `spec/`.

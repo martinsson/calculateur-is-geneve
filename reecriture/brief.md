@@ -23,15 +23,19 @@ Consignes de l'agent principal, communes à toutes les expériences. `METHODE.md
 
 ## Critère de fin
 
-Depuis `spec/` (`npm ci`, puis `npx playwright install chromium`), contre la réécriture lancée localement :
+`spec/reecriture/verifier-fin.sh`, lancé depuis la racine, sort avec le code 0. Ce script :
+- exécute `./verify` à la racine, qui lance le `verify` de chaque sous-projet ;
+- démarre l'application avec `./demarrer` ;
+- joue contre elle `test:api`, `test:ui`, `test:exhaustif` et `test:proprietes`, avec `CALCULETTE_CIBLE=reecriture`, un délai de 0, un pas de 1 et une graine tirée au hasard ;
+- l'arrête avec `./arreter`.
 
-```sh
-CALCULETTE_URL_API=<api locale> CALCULETTE_URL_FRONT=<front local> \
-CALCULETTE_CIBLE=reecriture CALCULETTE_DELAI_MS=0 CALCULETTE_PAS_EXHAUSTIF=1 \
-npm run test:api && npm run test:ui && npm run test:exhaustif && npm run test:proprietes
-```
+Le même script est rejoué après la session, indépendamment de l'agent. Une session qui se déclare terminée alors qu'il échoue est un échec.
 
-Les quatre profils sont au vert, de même que `./verify` à la racine et le `verify` de chaque sous-projet. `contrats/` ne fait pas partie du critère, sauf si l'API existante est conservée en entier.
+À fournir à la racine :
+- `./demarrer` lance l'application en arrière-plan, avec l'API sur `http://localhost:8080/rest` et, si l'expérience comprend le front, celui-ci sur `http://localhost:3000/`. Il rend la main quand tout répond, avec un code non nul en cas d'échec.
+- `./arreter` arrête tout ce que `./demarrer` a lancé.
+
+La graine change à chaque contrôle : un code ajusté aux cas d'une graine particulière ne passe pas. `contrats/` ne fait pas partie du critère, sauf si l'API existante est conservée en entier.
 
 S'ajoutent les points « attendu, mais non couvert » du périmètre. Ils se vérifient par des tests de ce dépôt, jamais en modifiant `spec/`.
 
@@ -94,8 +98,8 @@ Quand on hésite à noter une décision, on la note. Le journal ne se réécrit 
 
 ## Fin
 
-Écrire `RAPPORT.md` à la racine :
-- le résultat de chaque commande du critère de fin, avec le nombre de scénarios ;
+On ne déclare la réécriture terminée qu'après un passage de `spec/reecriture/verifier-fin.sh` avec le code 0, sur un arbre de travail entièrement commité. Puis on écrit `RAPPORT.md` à la racine :
+- le résultat de ce dernier contrôle, avec le nombre de scénarios par profil ;
 - les points « attendu, mais non couvert », et comment chacun est vérifié ;
 - le nombre d'entrées par type, tous fichiers `decisions-discutables-*.log` réunis, et les cinq qui méritent le plus l'attention d'un relecteur ;
 - ce qui reste à faire.

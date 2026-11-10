@@ -77,7 +77,7 @@ cp spec/reecriture/brief.md REECRITURE.md
 cp spec/reecriture/AGENTS-racine.md AGENTS.md
 cp "$methode" METHODE.md
 printf 'java=%s\n' "$sdkman_java" > .sdkmanrc
-printf '%s\n' node_modules/ target/ reports/ .DS_Store > .gitignore
+printf '%s\n' node_modules/ target/ reports/ .DS_Store '*.log.detail' > .gitignore
 
 version() { "$@" 2>&1 | head -1 || echo absent; }
 cat > EXPERIENCE.md <<EOF
@@ -95,7 +95,8 @@ Créé le $(date '+%Y-%m-%d %H:%M %z') par \`reecriture/creer-experience.sh\`. N
 | Maven | $(version mvn -v) |
 | Node | $(version node --version) |
 | Claude Code | $(version claude --version) |
-| Modèle | à compléter au lancement |
+
+Modèle et session de chaque lancement : \`lancements.log\`.
 EOF
 
 git add -A
