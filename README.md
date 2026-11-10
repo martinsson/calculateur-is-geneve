@@ -37,4 +37,4 @@ Avec `CALCULETTE_DELAI_MS=0` et `CALCULETTE_PAS_EXHAUSTIF=1`, le balayage couvre
 | `tools/` | Extraction des barèmes et génération des exemples |
 | `docs/` | Connaissance fonctionnelle, API, front, anomalies, conception des tests |
 
-Commencer par `docs/fonctionnel.md`, puis `docs/anomalies.md`.
+Commencer par `docs/fonctionnel.md`, puis `docs/anomalies.md`. La réécriture : `docs/perimetre-reecriture.md`, `docs/architecture-reecriture.md`, et `reecriture/LANCEMENT.md` pour lancer une expérience.

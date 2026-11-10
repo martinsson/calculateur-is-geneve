@@ -1,0 +1,90 @@
+# Réécriture du calculateur d'impôt à la source de Genève
+
+Consignes de l'agent principal, communes à toutes les expériences. `METHODE.md` décide **comment** travailler : découpage, ordre, sous-agents, MR. Ce document fixe **quoi** livrer et les règles qu'aucune méthode ne lève.
+
+## À lire d'abord
+
+1. `spec/docs/perimetre-reecriture.md` : ce qu'il faut livrer et ce que les scénarios ne couvrent pas.
+2. `spec/docs/architecture-reecriture.md` : les choix décidés et proposés.
+3. `spec/docs/fonctionnel.md`, `spec/docs/anomalies.md`, `spec/docs/conception-des-tests.md`.
+4. `spec/features/` : le comportement attendu.
+
+## Dépôt
+
+| Chemin | Contenu |
+|---|---|
+| `spec/` | Spécification exécutable, sous-module figé. **Lecture seule** |
+| `backend/` | Template backend copié tel quel au départ, avec son `AGENTS.md` |
+| `frontend/` | Template front s'il est fourni, sinon à créer |
+| `deploy/` | Chart Helm, à créer |
+| `EXPERIENCE.md` | Versions de départ. Ne pas modifier |
+| `METHODE.md` | Méthode de cette expérience |
+| `decisions-discutables.log` | Journal obligatoire, voir plus bas |
+
+## Critère de fin
+
+Depuis `spec/` (`npm ci`, puis `npx playwright install chromium`), contre la réécriture lancée localement :
+
+```sh
+CALCULETTE_URL_API=<api locale> CALCULETTE_URL_FRONT=<front local> \
+CALCULETTE_CIBLE=reecriture CALCULETTE_DELAI_MS=0 CALCULETTE_PAS_EXHAUSTIF=1 \
+npm run test:api && npm run test:ui && npm run test:exhaustif && npm run test:proprietes
+```
+
+Les quatre profils sont au vert, de même que `./verify` à la racine et le `verify` de chaque sous-projet. `contrats/` ne fait pas partie du critère, sauf si l'API existante est conservée en entier.
+
+S'ajoutent les points « attendu, mais non couvert » du périmètre. Ils se vérifient par des tests de ce dépôt, jamais en modifiant `spec/`.
+
+Il n'y a aucune validation humaine avant la fin. On ne s'arrête pas pour demander : on décide, on note la décision dans le journal, et on continue.
+
+## Règles
+
+- **Ne jamais modifier `spec/`**, ni changer le commit du sous-module. Si un scénario semble faux, ou impossible à satisfaire sans absurdité, on le satisfait quand même et on note le cas dans le journal.
+- **Outillage du template tel quel.** On ne modifie, ne désactive et n'assouplit aucune règle de `backend/` (ArchUnit, Checkstyle, PMD, Error Prone, NullAway, enforcer, couverture). Quand une règle force une solution sans valeur, on l'applique et on la note dans le journal.
+- **Ne jamais viser le service public** (`ge.ch`) avec un délai de 0 ou un pas de 1. Si on doit l'interroger, c'est avec les réglages par défaut de la suite, et on l'indique dans le journal.
+- Aucun secret, hostname ni identifiant en dur (règle du template).
+
+## Choix par défaut pour les points ouverts
+
+`METHODE.md` peut en décider autrement. Tout écart à ces défauts, et tout choix fait ici, va dans le journal.
+
+| Point ouvert | Défaut |
+|---|---|
+| Anomalies (`@anomalie`) | La spécification décide : on reproduit le comportement figé |
+| API REST | Mêmes chemins et même forme JSON que l'existant pour les quatre appels de la calculette, pour que le simulateur de l'écran (`page.route`) fonctionne. Pas de jeton, pas de `x-tab`. Erreurs client en 4xx, sans trace technique |
+| « Pour le taux » | Calculé par le backend. Le résultat affiché reste celui qu'exige `05-pour-le-taux.feature` |
+| Cours de change | Fichier statique par année, lu au démarrage comme les barèmes, derrière un port du domaine |
+| Barèmes | CSV de `spec/testdata/baremes/` copiés dans le backend, embarqués dans l'image et chargés en mémoire. Pas de base de données |
+| Années 2018 à 2023 | Couvertes par des tests du backend (Cucumber-JVM ou JUnit) contre `spec/testdata/baremes/` |
+| Front | Le template fourni. À défaut, Vue 3, Vite et TypeScript, avec un `frontend/verify` (lint, types, tests unitaires) |
+| Front servi | Conteneur séparé |
+| Déploiement | Un chart dans `deploy/`, un `values-<env>.yaml` pour chacun des 3 environnements, sondes Actuator du template |
+
+## Journal des décisions discutables
+
+Il est **obligatoire et tenu par l'agent principal**, qui y reporte aussi ce que remontent ses sous-agents. Fichier `decisions-discutables.log` à la racine, **versionné**, commité avec le changement qu'il concerne. Dans ce dépôt, il remplace `reviews/questionable-decisions.log` cité par `backend/AGENTS.md`.
+
+Une ligne par décision :
+
+```text
+<date> | <type> | <sujet> | <fichiers> | <ce qui a été fait> | <pourquoi c'est discutable>
+```
+
+| Type | Quand |
+|---|---|
+| `regle` | Une règle de l'outillage a imposé une solution sans valeur de conception |
+| `defaut` | Un point ouvert a été tranché, par le défaut ci-dessus ou autrement |
+| `spec` | Un scénario semble faux, ambigu, ou ne se satisfait qu'en reproduisant un défaut |
+| `ecart` | Écart à `architecture-reecriture.md` ou à ce document |
+| `raccourci` | Une solution provisoire, incomplète ou fragile a été laissée en place |
+| `doute` | Un choix dont on n'est pas sûr, qu'aucune autre catégorie ne couvre |
+
+Quand on hésite à noter une décision, on la note. Le journal ne se réécrit pas : une décision revue donne une nouvelle ligne.
+
+## Fin
+
+Écrire `RAPPORT.md` à la racine :
+- le résultat de chaque commande du critère de fin, avec le nombre de scénarios ;
+- les points « attendu, mais non couvert », et comment chacun est vérifié ;
+- le nombre d'entrées du journal par type, et les cinq qui méritent le plus l'attention d'un relecteur ;
+- ce qui reste à faire.
