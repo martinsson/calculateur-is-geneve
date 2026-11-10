@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Analyse de qualité d'une expérience (ou du template, pour la référence) par SonarQube et CodeScene.
 #
-#   reecriture/analyser-qualite.sh <dépôt> [nom]
+#   reecriture/analyser-qualite.sh <dépôt> [nom] [-Dpropriété=valeur…]
 #
 # <dépôt>  chemin du dépôt à analyser, sur le commit courant
 # [nom]    clé du projet SonarQube et nom du projet CodeScene, par défaut le nom du dossier
+# -D…      propriétés passées au scanner SonarQube, par exemple -Dsonar.scm.disabled=true
 #
 # SonarQube : serveur SONAR_URL (http://localhost:9000 par défaut), jeton SONAR_TOKEN, sinon lu dans
 # le trousseau macOS (service sonarqube-local, compte token). Le scanner tourne dans Docker.
@@ -16,8 +17,10 @@ die() { echo "erreur : $*" >&2; exit 1; }
 [ $# -ge 1 ] || { sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 depot=$(cd "$1" && pwd)
 nom=${2:-$(basename "$depot")}
+shift $(( $# >= 2 ? 2 : 1 ))
 SONAR_URL=${SONAR_URL:-http://localhost:9000}
 SONAR_TOKEN=${SONAR_TOKEN:-$(security find-generic-password -s sonarqube-local -a token -w 2>/dev/null || true)}
+export SONAR_TOKEN
 CODESCENE_DIR=${CODESCENE_DIR:-$HOME/clients/ocsin/codescene}
 [ -n "$SONAR_TOKEN" ] || die "SONAR_TOKEN absent"
 [ -n "${CS_ACCESS_TOKEN:-}" ] && [ -n "${CS_ONPREM_URL:-}" ] || die "CS_ACCESS_TOKEN et CS_ONPREM_URL attendus"
@@ -35,6 +38,7 @@ props=(
   -Dsonar.test.inclusions='**/src/test/**,**/*.spec.ts,**/*.test.ts'
   -Dsonar.test.exclusions='spec/**,**/node_modules/**'
   -Dsonar.scm.provider=git
+  -Dsonar.working.directory=/tmp/scannerwork
 )
 
 if [ -n "$back" ]; then
@@ -54,8 +58,13 @@ if [ -n "$back" ]; then
 fi
 
 echo "SonarQube : projet $nom"
-docker run --rm -e SONAR_TOKEN="$SONAR_TOKEN" -v "$depot:$depot" -v "$HOME/.m2:$HOME/.m2:ro" -w "$depot" \
-  sonarsource/sonar-scanner-cli:11 "${props[@]}" | grep -E 'ANALYSIS SUCCESSFUL|EXECUTION (SUCCESS|FAILURE)|ERROR' || true
+# L'analyseur Java écrit .sonar/ à la racine du dépôt : on le retire s'il n'y était pas avant.
+sonar_avant=$([ -e "$depot/.sonar" ] && echo oui || echo non)
+# Cache du scanner dans un volume et dossier de travail dans le conteneur : rien n'est écrit dans le dépôt.
+docker run --rm -e SONAR_TOKEN -v sonar-scanner-cache:/opt/sonar-scanner/.sonar \
+  -v "$depot:$depot" -v "$HOME/.m2:$HOME/.m2:ro" -w "$depot" \
+  sonarsource/sonar-scanner-cli:11 "${props[@]}" "$@" | grep -E 'ANALYSIS SUCCESSFUL|EXECUTION (SUCCESS|FAILURE)|ERROR' || true
+[ "$sonar_avant" = oui ] || rm -rf "$depot/.sonar"
 
 echo "CodeScene : projet $nom"
 cs() { curl -s -H "Authorization: Bearer $CS_ACCESS_TOKEN" -H 'Content-Type: application/json' "$@"; }
