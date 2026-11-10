@@ -8,6 +8,8 @@ Chaque expérience part de versions figées : un tag de ce dépôt, un commit du
 | `AGENTS-racine.md` | Copié en `AGENTS.md` à la racine de l'expérience |
 | `creer-experience.sh` | Crée le dépôt de l'expérience |
 | `lancer.sh` | Lance la session en mode non interactif et la relance jusqu'à ce que le contrôle de fin passe |
+| `lancer-interactif.sh` | Même lancement en session interactive, puis le contrôle de fin |
+| `suivre.sh` | Affiche en clair la progression d'une session non interactive |
 | `verifier-fin.sh` | Contrôle de fin, indépendant de ce que l'agent affirme |
 
 ## Prérequis
@@ -64,6 +66,16 @@ Le script :
 - note chaque exécution (date, modèle, session, motif, montant dépensé) dans `lancements.log` et commite chaque `verification-fin-*.log`. Il ne commite jamais le travail de l'agent.
 
 Pour reprendre à la main une session arrêtée : `spec/reecriture/lancer.sh <modèle> --reprendre <session>`.
+
+Pendant ce temps, dans un autre terminal, `spec/reecriture/suivre.sh` affiche la progression : messages de l'agent, outils appelés, tentatives de reconnexion. Sans lui, le terminal du lanceur reste muet, et quand l'API est injoignable, Claude Code réessaie de lui-même sans rien afficher.
+
+### En interactif
+
+```sh
+spec/reecriture/lancer-interactif.sh <modèle> [mode de permission]
+```
+
+Même prompt, même journal et même entrée dans `lancements.log`, mais on suit la session et on peut intervenir. Le mode par défaut est `bypassPermissions`. Toute intervention humaine fait de l'expérience une expérience différente : on la note dans `METHODE.md` ou dans le journal. À la sortie de Claude, `verifier-fin.sh` est rejoué.
 
 ## 5. Comparer
 
