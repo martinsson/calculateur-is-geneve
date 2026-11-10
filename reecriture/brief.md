@@ -64,6 +64,7 @@ Si `EXPERIENCE.md` indique un code de départ repris d'une autre expérience, `b
 Les principes du template s'appliquent : `backend/docs/principes/tests.md`.
 
 - **Couverture du domaine à 99 %**, en lignes et en branches. Le build l'impose (JaCoCo dans `backend/core/pom.xml`), à un seuil relevé par le développeur dans le deuxième commit de l'expérience. On ne retire aucune classe de la mesure.
+- **Couverture globale du backend à 99 %**, en lignes et en branches, tous tests confondus (JUnit et scénarios Gherkin), sur `core`, `infra` et `ui` réunis, code généré exclu. JaCoCo mesure module par module ; `spec/reecriture/couverture.sh` fusionne les mesures et `verifier-fin.sh` exige ce seuil. Le script donne aussi la part couverte par les seuls scénarios Gherkin.
 - **La spécification jouée contre le backend.** Cucumber-JVM, à l'emplacement prévu par le template (`ui/bdd`), joue `spec/features` sans copie avec l'expression de tags du profil `reference` de `spec/cucumber.mjs`, c'est-à-dire toutes les règles métier hors écran. Les scénarios appellent le backend sans HTTP, comme dans le template. Le rapport JUnit est écrit dans `backend/ui/target/cucumber-spec.xml`. `verifier-fin.sh` exige que ce rapport compte au moins autant de scénarios que le profil `reference`, sans échec ni scénario ignoré.
 - **Les règles absentes de la spec** (points « attendu, mais non couvert », années 2018 à 2023, règles qu'on ajoute) reçoivent leurs propres scénarios Gherkin dans `backend/ui/src/test/resources/features/`, lisibles comme des règles métier.
 

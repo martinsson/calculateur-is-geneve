@@ -78,6 +78,8 @@ gherkin_du_domaine() {
 etape verify ./verify
 etape "npm ci" sh -c 'cd spec && npm ci'
 etape "gherkin du domaine" gherkin_du_domaine
+etape "couverture globale" spec/reecriture/couverture.sh .
+grep -E '^(tous les tests|scénarios Gherkin) ' "$journal.detail" | tail -2 | sed 's/^/  /' | tee -a "$journal"
 [ -n "$corrigees" ] && etape "anomalies corrigées" anomalies_corrigees
 [ $ecran = oui ] && etape playwright sh -c 'cd spec && npx playwright install chromium'
 if etape demarrer ./demarrer; then

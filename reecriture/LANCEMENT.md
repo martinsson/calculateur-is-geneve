@@ -12,7 +12,7 @@ Chaque expérience part de versions figées : un tag de ce dépôt, un commit du
 | `suivre.sh` | Affiche en clair la progression d'une session non interactive |
 | `verifier-fin.sh` | Contrôle de fin, indépendant de ce que l'agent affirme |
 | `analyser-qualite.sh` | Analyse SonarQube et CodeScene d'une expérience ou du template |
-| `couverture-gherkin.sh` | Part du domaine et de l'infra couverte par les seuls scénarios Gherkin du backend |
+| `couverture.sh` | Couverture globale du backend (core, infra, ui réunis), tous tests et scénarios Gherkin seuls |
 
 ## Prérequis
 
@@ -103,10 +103,10 @@ reecriture/analyser-qualite.sh ../calculateur-is-<methode>
 
 Le script construit le backend, envoie l'analyse à SonarQube (`SONAR_URL`, local par défaut, jeton dans `SONAR_TOKEN` ou le trousseau macOS) et à CodeScene (`CS_ONPREM_URL`, `CS_ACCESS_TOKEN`). Il crée le projet CodeScene s'il n'existe pas. `outils/` est exclu : ce sont des générateurs de données de test, pas du code livré.
 
-La couverture que mesurent JaCoCo et Sonar est faite module par module : les scénarios Gherkin tournent dans `ui`, et ce qu'ils exercent dans `core` et `infra` n'y est pas compté. Le seuil de 99 % du domaine est donc atteint par les seuls tests unitaires de `core`. Pour savoir ce que couvrent les scénarios :
+JaCoCo mesure module par module : ce que les scénarios Gherkin, joués dans `ui`, exercent dans `core` et `infra` n'y est pas compté. `couverture.sh` fusionne les mesures des trois modules et donne une seule couverture, en lignes et en branches, avec tous les tests puis avec les seuls scénarios Gherkin :
 
 ```sh
-reecriture/couverture-gherkin.sh ../calculateur-is-<methode>
+reecriture/couverture.sh ../calculateur-is-<methode>
 ```
 
-Le script rejoue les seuls tests de `backend/ui/.../bdd` avec l'agent JaCoCo et donne les lignes et branches couvertes dans `core` et dans `infra`. C'est une mesure de comparaison, sans seuil, qui n'écrit que dans `backend/ui/target/`. Elle reste hors du template et hors du critère de fin.
+Le seuil de 99 %, tous tests confondus, fait partie du critère de fin depuis `spec-v8`. Il n'est pas dans le template. Le script n'écrit que dans `backend/ui/target/couverture/`.
