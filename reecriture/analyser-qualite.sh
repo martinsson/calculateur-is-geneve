@@ -33,7 +33,7 @@ props=(
   -Dsonar.projectKey="$nom" -Dsonar.projectName="$nom"
   -Dsonar.projectVersion="$(git -C "$depot" rev-parse --short HEAD)"
   -Dsonar.sources=.
-  -Dsonar.exclusions='spec/**,**/node_modules/**,**/target/**,**/dist/**,sessions/**,reports/**,**/src/test/**,**/*.spec.ts,**/*.test.ts'
+  -Dsonar.exclusions='spec/**,outils/**,**/node_modules/**,**/target/**,**/dist/**,sessions/**,reports/**,**/src/test/**,**/*.spec.ts,**/*.test.ts'
   -Dsonar.tests=.
   -Dsonar.test.inclusions='**/src/test/**,**/*.spec.ts,**/*.test.ts'
   -Dsonar.test.exclusions='spec/**,**/node_modules/**'
