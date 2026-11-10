@@ -7,7 +7,7 @@ Chaque expérience part de versions figées : un tag de ce dépôt, un commit du
 | `brief.md` | Consignes communes, copiées en `REECRITURE.md` dans l'expérience |
 | `AGENTS-racine.md` | Copié en `AGENTS.md` à la racine de l'expérience |
 | `creer-experience.sh` | Crée le dépôt de l'expérience |
-| `lancer.sh` | Lance la session en mode non interactif, puis le contrôle de fin |
+| `lancer.sh` | Lance la session en mode non interactif et la relance jusqu'à ce que le contrôle de fin passe |
 | `verifier-fin.sh` | Contrôle de fin, indépendant de ce que l'agent affirme |
 
 ## Prérequis
@@ -55,14 +55,15 @@ cd ../calculateur-is-<methode>
 spec/reecriture/lancer.sh <modèle>
 ```
 
-Le script fait cinq choses :
-- il active le JDK de `.sdkmanrc` ;
-- il note la date, le modèle, l'identifiant de session et la version de Claude Code dans `lancements.log`, puis commite ce fichier ;
-- il lance `claude -p` avec un prompt identique pour toutes les expériences, en mode `bypassPermissions` et sans validation humaine ;
-- il garde la transcription dans `sessions/<session>.jsonl`, ignoré par Git ;
-- à la fin de la session, il rejoue `verifier-fin.sh` de façon indépendante et commite le résultat (`verification-fin-*.log`).
+Le script :
+- active le JDK de `.sdkmanrc` ;
+- lance `claude -p` avec un prompt identique pour toutes les expériences, en mode `bypassPermissions`, sans validation humaine, et garde la transcription dans `sessions/<session>.jsonl`, ignoré par Git ;
+- reprend la session après une erreur d'API (réseau, surcharge), avec une attente croissante, jusqu'à 20 fois (`REPRISES_MAX`) ;
+- quand la session se termine normalement, rejoue `verifier-fin.sh` de façon indépendante. Si le contrôle échoue, il relance la même session avec la liste des étapes en échec, jusqu'à 10 fois (`RELANCES_MAX`). Un « j'ai fini » de l'agent ne suffit donc pas ;
+- plafonne la dépense totale de la session à 100 $ (`BUDGET_USD`), toutes exécutions confondues ;
+- note chaque exécution (date, modèle, session, motif, montant dépensé) dans `lancements.log` et commite chaque `verification-fin-*.log`. Il ne commite jamais le travail de l'agent.
 
-Une session coupée par une erreur d'API (réseau, surcharge) est reprise automatiquement, jusqu'à 20 fois (`REPRISES_MAX`), avec une attente croissante entre deux reprises. Chaque reprise est notée dans `lancements.log`. Pour reprendre à la main une session arrêtée : `spec/reecriture/lancer.sh <modèle> --reprendre <session>`.
+Pour reprendre à la main une session arrêtée : `spec/reecriture/lancer.sh <modèle> --reprendre <session>`.
 
 ## 5. Comparer
 

@@ -14,7 +14,6 @@ Les scénarios `@anomalie` figent le comportement actuel. Avant ou pendant l'imp
 |---|---|
 | Barèmes 2018 à 2023 | Les exemples générés et le balayage ne couvrent que 2024 à 2026. Les années antérieures ne sont vues que par l'échantillon de la campagne `12` |
 | « Pour le taux » porté dans le backend (A-01) | `05` est `@ui-seulement` : rien ne vérifie la règle au niveau du domaine ni de l'API |
-| Calcul anonyme : ni jeton, ni `x-tab`, ni empreinte | Non vérifié. `contrats/` vérifie le contraire |
 | Écran avec une autre API que l'existante | Le simulateur de l'écran (`page.route`) vise les adresses de l'API existante |
 | Textes d'aide | Vérifiés par extraits seulement |
 
@@ -37,6 +36,8 @@ Les scénarios `@anomalie` figent le comportement actuel. Avant ou pendant l'imp
 - Corrections de l'application existante.
 - Exécution en parallèle avec l'existant en production.
 - Méthode de réécriture et découpage en MR, propres à chaque expérience.
+
+Le jeton invité est conservé dans cette phase, pour limiter les écarts avec l'existant, même s'il ne protège rien. Son retrait est une décision à prendre plus tard. `x-tab` n'est plus exigé (A-07). L'empreinte du navigateur (A-27) reste une question pour le front.
 
 ## Décisions attendues
 

@@ -25,7 +25,7 @@ Sous-module git dans chaque expérience (`spec/`), épinglé sur un commit de ce
 
 Proposé :
 - Pas de base de données : on retire JPA d'`infra`. Un adaptateur d'`infra` lit les barèmes et implémente un port de `core`.
-- Pas d'authentification : la calculette est publique et anonyme. On retire le starter OAuth ou on ouvre les routes de calcul ; c'est à vérifier contre les règles ArchUnit du template, qui imposent l'utilisateur issu du contexte de sécurité.
+- Pas d'authentification d'utilisateur : la calculette est publique. Le jeton invité de l'existant (`/auth`, `x-jwt-ael`, 406 sans jeton) est toutefois conservé dans cette phase, pour limiter les écarts avec l'existant. Il ne protège rien, et son retrait sera une décision à part. Le starter OAuth du template est à confronter à ce jeton maison et aux règles ArchUnit, qui imposent l'utilisateur issu du contexte de sécurité.
 
 ## 4. Barèmes — proposé
 

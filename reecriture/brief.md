@@ -72,7 +72,8 @@ Il n'y a aucune validation humaine avant la fin. On ne s'arrête pas pour demand
 | Point ouvert | Défaut |
 |---|---|
 | Anomalies (`@anomalie`) | La spécification décide : on reproduit le comportement figé |
-| API REST | Mêmes chemins et même forme JSON que l'existant pour les quatre appels de la calculette, pour que le simulateur de l'écran (`page.route`) fonctionne. Pas de jeton, pas de `x-tab`. Erreurs client en 4xx, sans trace technique |
+| API REST | Mêmes chemins et même forme JSON que l'existant pour les quatre appels de la calculette, pour que le simulateur de l'écran (`page.route`) fonctionne. Erreurs client en 4xx, sans trace technique |
+| Jeton invité | Conservé comme l'existant, pour limiter les écarts dans cette phase : `/auth` et `/auth/refreshUser` délivrent un jeton invité, chaque appel porte `x-jwt-ael`, et une absence de jeton ou un jeton invalide donne un 406 (règle « Un jeton invité est obligatoire » de `spec/contrats/rest-existant.feature`). `x-tab` est accepté mais pas exigé. Secret de signature fourni par variable d'environnement |
 | « Pour le taux » | Calculé par le backend. Le résultat affiché reste celui qu'exige `05-pour-le-taux.feature` |
 | Cours de change | Fichier statique par année, lu au démarrage comme les barèmes, derrière un port du domaine |
 | Barèmes | CSV de `spec/testdata/baremes/` copiés dans le backend, embarqués dans l'image et chargés en mémoire. Pas de base de données |
