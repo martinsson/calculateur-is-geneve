@@ -658,5 +658,29 @@
   "sha256": "013c820a35143f5a4b6faaa5052aac67cfbcebfbf6de0ed8bdec883a8501b678",
   "modifie": null,
   "telecharge_le": "2026-11-04"
+ },
+ {
+  "fichier": "baremes-2027-perception-impot-source-45603.pdf",
+  "page": "https://www.ge.ch/document/baremes-2027-perception-impot-source",
+  "telechargement": "https://www.ge.ch/document/45603/telecharger",
+  "titre": "Barèmes 2027 de perception de l'impôt à la source",
+  "date_publication": "25 novembre 2026",
+  "nom_origine": "baremes-2027-perception-impot-source.pdf",
+  "octets": 1076510,
+  "sha256": "9CC1297AB4FC999B64F857BA28B03CDC9B66CEB5103194A603A2E14BD3FB8D8B",
+  "modifie": "Tue, 15 Dec 2026 16:33:41 GMT",
+  "telecharge_le": "2026-12-16"
+ },
+ {
+  "fichier": "baremes-2027-perception-impot-source-ascii-45604.zip",
+  "page": "https://www.ge.ch/document/baremes-2027-perception-impot-source-au-format-ascii",
+  "telechargement": "https://www.ge.ch/document/45604/telecharger",
+  "titre": "Barèmes 2027 de perception de l'impôt à la source au format ASCII",
+  "date_publication": "25 novembre 2026",
+  "nom_origine": "baremes-2027-perception-impot-source-ascii.zip",
+  "octets": 178984,
+  "sha256": "39ECA8B1F61F0A05AFFCB484DD8E7EE924FF00BB779E6BE1E1A2D42D818E080B",
+  "modifie": "Wed, 16 Dec 2026 02:17:45 GMT",
+  "telecharge_le": "2026-12-16"
  }
 ]

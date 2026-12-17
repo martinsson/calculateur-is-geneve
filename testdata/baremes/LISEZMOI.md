@@ -8,7 +8,9 @@ Oracle indépendant de l'application : ces fichiers ne viennent pas de la calcul
 | `perception-AAAA.csv` | H0 | PDF « Barèmes de rectification » : H0 n'est publié que là |
 | `rectification-AAAA.csv` | Cr0-Cr5 | PDF « Barème C de rectification » |
 
-Années : 2018 à 2026. Colonnes : `code`, `seuil_mensuel_centimes` (borne basse de la tranche), `taux_centiemes_pct` (1106 = 11,06 %).
+Années : 2018 à 2027. Colonnes : `code`, `seuil_mensuel_centimes` (borne basse de la tranche), `taux_centiemes_pct` (1106 = 11,06 %).
+
+**2027** : `perception-2027.csv` contient A, B, C, H1-H5 (ASCII officiel). H0 et Cr0-Cr5 sont en attente de la publication des barèmes de rectification 2027 par l'AFC.
 
 ## À savoir sur les sources
 

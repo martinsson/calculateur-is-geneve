@@ -13,7 +13,7 @@ from extraire_ascii import parse
 from extraire_baremes_pdf import lire
 
 SOURCES,SORTIE=sys.argv[1:3]
-ANNEES=range(2018,2027)
+ANNEES=range(2018,2028)
 CODES=[f+str(i) for f in 'ABC' for i in range(6)]+['H%d'%i for i in range(1,6)]
 ENTETE='code,seuil_mensuel_centimes,taux_centiemes_pct\n'
 
@@ -30,11 +30,16 @@ def ascii_(annee,dossier):
         n=[x for x in z.namelist() if x.lower().endswith('.txt')]; assert len(n)==1
         return parse(z.extract(n[0],os.path.join(dossier,str(annee))))
 
+def glob_opt(motif):
+    r=glob.glob(os.path.join(SOURCES,motif)); return r[0] if len(r)==1 else None
+
 with tempfile.TemporaryDirectory() as d:
     for a in ANNEES:
         T=ascii_(a,d)
-        H0=pdf(unique(f'baremes-rectification-impot-source-{a}-*.pdf'),d)['H0']
-        Cr=pdf(unique(f'bareme-c-rectification-impot-source-{a}-*.pdf'),d)
+        H0f=glob_opt(f'baremes-rectification-impot-source-{a}-*.pdf')
+        Crf=glob_opt(f'bareme-c-rectification-impot-source-{a}-*.pdf')
+        H0=pdf(H0f,d)['H0'] if H0f else []
+        Cr=pdf(Crf,d) if Crf else {}
         with open(f'{SORTIE}/perception-{a}.csv','w') as f:
             f.write(ENTETE)
             for c in CODES:
@@ -43,5 +48,5 @@ with tempfile.TemporaryDirectory() as d:
         with open(f'{SORTIE}/rectification-{a}.csv','w') as f:
             f.write(ENTETE)
             for i in range(6):
-                for s,t in Cr[f'Cr{i}']: f.write(f'Cr{i},{s},{t}\n')
-        print(a,'A0',len(T['A0']),'H0',len(H0),'Cr0',len(Cr['Cr0']))
+                for s,t in Cr.get(f'Cr{i}',[]): f.write(f'Cr{i},{s},{t}\n')
+        print(a,'A0',len(T['A0']),'H0',len(H0),'Cr0',len(Cr.get('Cr0',[])))
