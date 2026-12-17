@@ -20,7 +20,6 @@ Fonctionnalité: Rectification de l'impôt d'un couple à deux revenus (barèmes
 
     Exemples: couple courant
       | barème | année | revenu | conjoint | taux contribuable | prélèvement contribuable | taux conjoint | prélèvement conjoint | total couple | revenu cumulé | taux du couple | impôt | remboursement | restant dû | cas | situation |
-      | Cr5 | 2024 | 95000 | 60000 | 1.25 | 1187.50 | 0.00 | 0.00 | 1187.50 | 155000 | 0.37 | 573.50 | 614.00 | non | couple courant | rectification d'un couple à deux revenus, 5 enfants |
       | Cr5 | 2025 | 95000 | 60000 | 0.96 | 912.00 | 0.00 | 0.00 | 912.00 | 155000 | 0.12 | 186.00 | 726.00 | non | couple courant | rectification d'un couple à deux revenus, 5 enfants |
       | Cr4 | 2026 | 95000 | 60000 | 2.62 | 2489.00 | 0.00 | 0.00 | 2489.00 | 155000 | 1.50 | 2325.00 | 164.00 | non | couple courant | rectification d'un couple à deux revenus, 4 enfants |
       | Cr5 | 2026 | 95000 | 60000 | 0.87 | 826.50 | 0.00 | 0.00 | 826.50 | 155000 | 0.00 | 0.00 | 826.50 | non | couple courant | rectification d'un couple à deux revenus, 5 enfants |
@@ -28,19 +27,6 @@ Fonctionnalité: Rectification de l'impôt d'un couple à deux revenus (barèmes
     @sans-ecran
     Exemples: situations limites
       | barème | année | revenu | conjoint | taux contribuable | prélèvement contribuable | taux conjoint | prélèvement conjoint | total couple | revenu cumulé | taux du couple | impôt | remboursement | restant dû | cas | situation |
-      | Cr0 | 2024 | 80000 | 0 | 12.14 | 9712.00 | 0.00 | 0.00 | 9712.00 | 80000 | 3.14 | 2512.00 | 7200.00 | non | conjoint sans revenu | rectification d'un couple à deux revenus, sans enfant |
-      | Cr0 | 2024 | 0 | 80000 | 0.00 | 0.00 | 12.14 | 9712.00 | 9712.00 | 80000 | 3.14 | 2512.00 | 7200.00 | non | contribuable sans revenu | rectification d'un couple à deux revenus, sans enfant |
-      | Cr1 | 2024 | 80000 | 0 | 9.15 | 7320.00 | 0.00 | 0.00 | 7320.00 | 80000 | 0.12 | 96.00 | 7224.00 | non | conjoint sans revenu | rectification d'un couple à deux revenus, 1 enfant |
-      | Cr1 | 2024 | 0 | 80000 | 0.00 | 0.00 | 9.15 | 7320.00 | 7320.00 | 80000 | 0.12 | 96.00 | 7224.00 | non | contribuable sans revenu | rectification d'un couple à deux revenus, 1 enfant |
-      | Cr2 | 2024 | 80000 | 0 | 6.26 | 5008.00 | 0.00 | 0.00 | 5008.00 | 80000 | 0.00 | 0.00 | 5008.00 | non | conjoint sans revenu | rectification d'un couple à deux revenus, 2 enfants |
-      | Cr2 | 2024 | 0 | 80000 | 0.00 | 0.00 | 6.26 | 5008.00 | 5008.00 | 80000 | 0.00 | 0.00 | 5008.00 | non | contribuable sans revenu | rectification d'un couple à deux revenus, 2 enfants |
-      | Cr3 | 2024 | 80000 | 0 | 3.57 | 2856.00 | 0.00 | 0.00 | 2856.00 | 80000 | 0.00 | 0.00 | 2856.00 | non | conjoint sans revenu | rectification d'un couple à deux revenus, 3 enfants |
-      | Cr3 | 2024 | 0 | 80000 | 0.00 | 0.00 | 3.57 | 2856.00 | 2856.00 | 80000 | 0.00 | 0.00 | 2856.00 | non | contribuable sans revenu | rectification d'un couple à deux revenus, 3 enfants |
-      | Cr3 | 2024 | 120000 | 45000 | 8.87 | 10644.00 | 0.00 | 0.00 | 10644.00 | 165000 | 5.82 | 9603.00 | 1041.00 | non | revenus inégaux | rectification d'un couple à deux revenus, 3 enfants |
-      | Cr4 | 2024 | 80000 | 0 | 1.48 | 1184.00 | 0.00 | 0.00 | 1184.00 | 80000 | 0.00 | 0.00 | 1184.00 | non | conjoint sans revenu | rectification d'un couple à deux revenus, 4 enfants |
-      | Cr4 | 2024 | 0 | 80000 | 0.00 | 0.00 | 1.48 | 1184.00 | 1184.00 | 80000 | 0.00 | 0.00 | 1184.00 | non | contribuable sans revenu | rectification d'un couple à deux revenus, 4 enfants |
-      | Cr4 | 2024 | 120000 | 45000 | 6.50 | 7800.00 | 0.00 | 0.00 | 7800.00 | 165000 | 3.37 | 5560.50 | 2239.50 | non | revenus inégaux | rectification d'un couple à deux revenus, 4 enfants |
-      | Cr5 | 2024 | 120000 | 45000 | 4.15 | 4980.00 | 0.00 | 0.00 | 4980.00 | 165000 | 1.37 | 2260.50 | 2719.50 | non | revenus inégaux | rectification d'un couple à deux revenus, 5 enfants |
       | Cr0 | 2025 | 31200 | 31199 | 0.17 | 53.00 | 0.00 | 0.00 | 53.00 | 62399 | 0.00 | 0.00 | 53.00 | non | couple sous le seuil du barème | rectification d'un couple à deux revenus, sans enfant |
       | Cr0 | 2025 | 80000 | 0 | 10.76 | 8608.00 | 0.00 | 0.00 | 8608.00 | 80000 | 2.67 | 2136.00 | 6472.00 | non | conjoint sans revenu | rectification d'un couple à deux revenus, sans enfant |
       | Cr0 | 2025 | 0 | 80000 | 0.00 | 0.00 | 10.76 | 8608.00 | 8608.00 | 80000 | 2.67 | 2136.00 | 6472.00 | non | contribuable sans revenu | rectification d'un couple à deux revenus, sans enfant |
@@ -79,15 +65,6 @@ Fonctionnalité: Rectification de l'impôt d'un couple à deux revenus (barèmes
       | Cr4 | 2026 | 120000 | 45000 | 5.48 | 6576.00 | 0.00 | 0.00 | 6576.00 | 165000 | 2.56 | 4224.00 | 2352.00 | non | revenus inégaux | rectification d'un couple à deux revenus, 4 enfants |
       | Cr5 | 2026 | 120000 | 45000 | 3.39 | 4068.00 | 0.00 | 0.00 | 4068.00 | 165000 | 0.81 | 1336.50 | 2731.50 | non | revenus inégaux | rectification d'un couple à deux revenus, 5 enfants |
 
-    @sans-ecran @ecart-publication
-    Exemples: écarts entre le service existant et la publication officielle
-      | barème | année | revenu | conjoint | taux contribuable | prélèvement contribuable | taux conjoint | prélèvement conjoint | total couple | revenu cumulé | taux du couple | impôt | remboursement | restant dû | cas | situation |
-      | Cr0 | 2024 | 30600 | 30599 | 0.18 | 55.05 | 0.00 | 0.00 | 55.05 | 61199 | 0.00 | 0.00 | 55.05 | non | couple sous le seuil du barème | rectification d'un couple à deux revenus, sans enfant |
-      | Cr1 | 2024 | 39600 | 39599 | 0.12 | 47.50 | 0.00 | 0.00 | 47.50 | 79199 | 0.00 | 0.00 | 47.50 | non | couple sous le seuil du barème | rectification d'un couple à deux revenus, 1 enfant |
-      | Cr2 | 2024 | 48600 | 48599 | 0.09 | 43.70 | 0.00 | 0.00 | 43.70 | 97199 | 0.00 | 0.00 | 43.70 | non | couple sous le seuil du barème | rectification d'un couple à deux revenus, 2 enfants |
-      | Cr3 | 2024 | 57600 | 57599 | 0.06 | 34.55 | 0.00 | 0.00 | 34.55 | 115199 | 0.00 | 0.00 | 34.55 | non | couple sous le seuil du barème | rectification d'un couple à deux revenus, 3 enfants |
-      | Cr4 | 2024 | 66600 | 66599 | 0.04 | 26.60 | 0.00 | 0.00 | 26.60 | 133199 | 0.00 | 0.00 | 26.60 | non | couple sous le seuil du barème | rectification d'un couple à deux revenus, 4 enfants |
-
   Plan du scénario: <barème> <année> - <situation> - <cas> - somme restant due
     Quand je simule la rectification "<barème>" en <année> avec des revenus de <revenu> CHF et <conjoint> CHF pour le conjoint
     Alors le résultat est :
@@ -104,11 +81,6 @@ Fonctionnalité: Rectification de l'impôt d'un couple à deux revenus (barèmes
 
     Exemples: couple courant
       | barème | année | revenu | conjoint | taux contribuable | prélèvement contribuable | taux conjoint | prélèvement conjoint | total couple | revenu cumulé | taux du couple | impôt | remboursement | restant dû | cas | situation |
-      | Cr0 | 2024 | 95000 | 60000 | 13.65 | 12967.50 | 8.90 | 5340.00 | 18307.50 | 155000 | 12.78 | 19809.00 | non | 1501.50 | couple courant | rectification d'un couple à deux revenus, sans enfant |
-      | Cr1 | 2024 | 95000 | 60000 | 10.99 | 10440.50 | 5.50 | 3300.00 | 13740.50 | 155000 | 9.91 | 15360.50 | non | 1620.00 | couple courant | rectification d'un couple à deux revenus, 1 enfant |
-      | Cr2 | 2024 | 95000 | 60000 | 8.28 | 7866.00 | 2.62 | 1572.00 | 9438.00 | 155000 | 7.10 | 11005.00 | non | 1567.00 | couple courant | rectification d'un couple à deux revenus, 2 enfants |
-      | Cr3 | 2024 | 95000 | 60000 | 5.65 | 5367.50 | 0.53 | 318.00 | 5685.50 | 155000 | 4.41 | 6835.50 | non | 1150.00 | couple courant | rectification d'un couple à deux revenus, 3 enfants |
-      | Cr4 | 2024 | 95000 | 60000 | 3.23 | 3068.50 | 0.00 | 0.00 | 3068.50 | 155000 | 2.16 | 3348.00 | non | 279.50 | couple courant | rectification d'un couple à deux revenus, 4 enfants |
       | Cr0 | 2025 | 95000 | 60000 | 12.12 | 11514.00 | 7.81 | 4686.00 | 16200.00 | 155000 | 11.28 | 17484.00 | non | 1284.00 | couple courant | rectification d'un couple à deux revenus, sans enfant |
       | Cr1 | 2025 | 95000 | 60000 | 9.71 | 9224.50 | 4.77 | 2862.00 | 12086.50 | 155000 | 8.68 | 13454.00 | non | 1367.50 | couple courant | rectification d'un couple à deux revenus, 1 enfant |
       | Cr2 | 2025 | 95000 | 60000 | 7.27 | 6906.50 | 2.18 | 1308.00 | 8214.50 | 155000 | 6.13 | 9501.50 | non | 1287.00 | couple courant | rectification d'un couple à deux revenus, 2 enfants |
@@ -122,36 +94,6 @@ Fonctionnalité: Rectification de l'impôt d'un couple à deux revenus (barèmes
     @sans-ecran
     Exemples: situations limites
       | barème | année | revenu | conjoint | taux contribuable | prélèvement contribuable | taux conjoint | prélèvement conjoint | total couple | revenu cumulé | taux du couple | impôt | remboursement | restant dû | cas | situation |
-      | Cr0 | 2024 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 | 0.00 | 0.00 | non | 0.00 | revenus nuls | rectification d'un couple à deux revenus, sans enfant |
-      | Cr0 | 2024 | 30600 | 30600 | 0.18 | 55.05 | 0.18 | 55.05 | 110.10 | 61200 | 0.18 | 110.15 | non | 0.05 | couple au seuil du barème | rectification d'un couple à deux revenus, sans enfant |
-      | Cr0 | 2024 | 120000 | 45000 | 15.77 | 18924.00 | 4.86 | 2187.00 | 21111.00 | 165000 | 13.76 | 22704.00 | non | 1593.00 | revenus inégaux | rectification d'un couple à deux revenus, sans enfant |
-      | Cr0 | 2024 | 250000 | 250000 | 23.95 | 59875.00 | 23.95 | 59875.00 | 119750.00 | 500000 | 28.84 | 144200.00 | non | 24450.00 | revenus égaux élevés | rectification d'un couple à deux revenus, sans enfant |
-      | Cr0 | 2024 | 99999999 | 99999999 | 42.20 | 42199999.55 | 42.20 | 42199999.55 | 84399999.10 | 199999998 | 42.20 | 84399999.15 | non | 0.05 | plafond de saisie | rectification d'un couple à deux revenus, sans enfant |
-      | Cr1 | 2024 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 | 0.00 | 0.00 | non | 0.00 | revenus nuls | rectification d'un couple à deux revenus, 1 enfant |
-      | Cr1 | 2024 | 39600 | 39600 | 0.12 | 47.50 | 0.12 | 47.50 | 95.00 | 79200 | 0.12 | 95.00 | non | 0.00 | couple au seuil du barème | rectification d'un couple à deux revenus, 1 enfant |
-      | Cr1 | 2024 | 120000 | 45000 | 13.52 | 16224.00 | 1.55 | 697.50 | 16921.50 | 165000 | 11.12 | 18348.00 | non | 1426.50 | revenus inégaux | rectification d'un couple à deux revenus, 1 enfant |
-      | Cr1 | 2024 | 250000 | 250000 | 22.66 | 56650.00 | 22.66 | 56650.00 | 113300.00 | 500000 | 28.05 | 140250.00 | non | 26950.00 | revenus égaux élevés | rectification d'un couple à deux revenus, 1 enfant |
-      | Cr1 | 2024 | 99999999 | 99999999 | 42.20 | 42199999.55 | 42.20 | 42199999.55 | 84399999.10 | 199999998 | 42.20 | 84399999.15 | non | 0.05 | plafond de saisie | rectification d'un couple à deux revenus, 1 enfant |
-      | Cr2 | 2024 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 | 0.00 | 0.00 | non | 0.00 | revenus nuls | rectification d'un couple à deux revenus, 2 enfants |
-      | Cr2 | 2024 | 48600 | 48600 | 0.09 | 43.70 | 0.09 | 43.70 | 87.40 | 97200 | 0.09 | 87.45 | non | 0.05 | couple au seuil du barème | rectification d'un couple à deux revenus, 2 enfants |
-      | Cr2 | 2024 | 120000 | 45000 | 11.23 | 13476.00 | 0.00 | 0.00 | 13476.00 | 165000 | 8.44 | 13926.00 | non | 450.00 | revenus inégaux | rectification d'un couple à deux revenus, 2 enfants |
-      | Cr2 | 2024 | 250000 | 250000 | 21.37 | 53425.00 | 21.37 | 53425.00 | 106850.00 | 500000 | 27.26 | 136300.00 | non | 29450.00 | revenus égaux élevés | rectification d'un couple à deux revenus, 2 enfants |
-      | Cr2 | 2024 | 99999999 | 99999999 | 42.20 | 42199999.55 | 42.20 | 42199999.55 | 84399999.10 | 199999998 | 42.20 | 84399999.15 | non | 0.05 | plafond de saisie | rectification d'un couple à deux revenus, 2 enfants |
-      | Cr3 | 2024 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 | 0.00 | 0.00 | non | 0.00 | revenus nuls | rectification d'un couple à deux revenus, 3 enfants |
-      | Cr3 | 2024 | 57600 | 57600 | 0.06 | 34.55 | 0.06 | 34.55 | 69.10 | 115200 | 0.06 | 69.10 | non | 0.00 | couple au seuil du barème | rectification d'un couple à deux revenus, 3 enfants |
-      | Cr3 | 2024 | 250000 | 250000 | 20.06 | 50150.00 | 20.06 | 50150.00 | 100300.00 | 500000 | 26.47 | 132350.00 | non | 32050.00 | revenus égaux élevés | rectification d'un couple à deux revenus, 3 enfants |
-      | Cr3 | 2024 | 99999999 | 99999999 | 42.19 | 42189999.55 | 42.19 | 42189999.55 | 84379999.10 | 199999998 | 42.19 | 84379999.15 | non | 0.05 | plafond de saisie | rectification d'un couple à deux revenus, 3 enfants |
-      | Cr4 | 2024 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 | 0.00 | 0.00 | non | 0.00 | revenus nuls | rectification d'un couple à deux revenus, 4 enfants |
-      | Cr4 | 2024 | 66600 | 66600 | 0.04 | 26.60 | 0.04 | 26.60 | 53.20 | 133200 | 0.04 | 53.25 | non | 0.05 | couple au seuil du barème | rectification d'un couple à deux revenus, 4 enfants |
-      | Cr4 | 2024 | 250000 | 250000 | 18.71 | 46775.00 | 18.71 | 46775.00 | 93550.00 | 500000 | 25.68 | 128400.00 | non | 34850.00 | revenus égaux élevés | rectification d'un couple à deux revenus, 4 enfants |
-      | Cr4 | 2024 | 99999999 | 99999999 | 42.19 | 42189999.55 | 42.19 | 42189999.55 | 84379999.10 | 199999998 | 42.19 | 84379999.15 | non | 0.05 | plafond de saisie | rectification d'un couple à deux revenus, 4 enfants |
-      | Cr5 | 2024 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 | 0.00 | 0.00 | non | 0.00 | revenus nuls | rectification d'un couple à deux revenus, 5 enfants |
-      | Cr5 | 2024 | 75450 | 75449 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 150899 | 0.00 | 0.00 | non | 0.00 | couple sous le seuil du barème | rectification d'un couple à deux revenus, 5 enfants |
-      | Cr5 | 2024 | 75450 | 75450 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 150900 | 0.02 | 30.15 | non | 30.15 | couple au seuil du barème | rectification d'un couple à deux revenus, 5 enfants |
-      | Cr5 | 2024 | 80000 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 80000 | 0.00 | 0.00 | non | 0.00 | conjoint sans revenu | rectification d'un couple à deux revenus, 5 enfants |
-      | Cr5 | 2024 | 0 | 80000 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 80000 | 0.00 | 0.00 | non | 0.00 | contribuable sans revenu | rectification d'un couple à deux revenus, 5 enfants |
-      | Cr5 | 2024 | 250000 | 250000 | 17.34 | 43350.00 | 17.34 | 43350.00 | 86700.00 | 500000 | 24.89 | 124450.00 | non | 37750.00 | revenus égaux élevés | rectification d'un couple à deux revenus, 5 enfants |
-      | Cr5 | 2024 | 99999999 | 99999999 | 42.19 | 42189999.55 | 42.19 | 42189999.55 | 84379999.10 | 199999998 | 42.19 | 84379999.15 | non | 0.05 | plafond de saisie | rectification d'un couple à deux revenus, 5 enfants |
       | Cr0 | 2025 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0 | 0.00 | 0.00 | non | 0.00 | revenus nuls | rectification d'un couple à deux revenus, sans enfant |
       | Cr0 | 2025 | 31200 | 31200 | 0.17 | 53.00 | 0.17 | 53.00 | 106.00 | 62400 | 0.17 | 106.05 | non | 0.05 | couple au seuil du barème | rectification d'un couple à deux revenus, sans enfant |
       | Cr0 | 2025 | 120000 | 45000 | 14.05 | 16860.00 | 4.22 | 1899.00 | 18759.00 | 165000 | 12.17 | 20080.50 | non | 1321.50 | revenus inégaux | rectification d'un couple à deux revenus, sans enfant |

@@ -6,9 +6,13 @@ import { writeFileSync } from 'node:fs';
 import { situation } from '../tests/domaine/situations.ts';
 import { chargerPerception, chargerRectification, impotEnCentimes, tauxPourRevenuAnnuel, type Tranche } from '../tests/domaine/baremes.ts';
 
-const ANNEES = [2024, 2025, 2026];
+const ANNEES = [2025, 2026, 2027];
 const PERCEPTION = [...['A', 'B', 'C'].flatMap((f) => [0, 1, 2, 3, 4, 5].map((n) => `${f}${n}`)), ...[0, 1, 2, 3, 4, 5].map((n) => `H${n}`)];
 const REVENU_MAX = 99_999_999;
+
+/** Les années pour lesquelles les publications de rectification (Cr0-Cr5) et H0 sont disponibles.
+ *  À étendre dès que l'AFC publie les barèmes de rectification 2027. */
+const ANNEES_RECTIFICATION = [2025, 2026];
 
 const annuel = (t: Tranche) => Math.ceil((t.seuilCentimes * 12) / 100);
 const chf = (centimes: number) => (centimes / 100).toFixed(2);
@@ -55,7 +59,8 @@ function fichierPerception(): string {
   for (const annee of ANNEES) {
     const table = chargerPerception(annee);
     for (const code of PERCEPTION) {
-      const tranches = table.get(code)!;
+      const tranches = table.get(code);
+      if (!tranches) continue; // H0 2027 : en attente de la publication de rectification
       partages.push(exemplePerception(annee, code, 'revenu courant', 95000, tranches));
       for (const [cas, revenu] of revenusLimites(tranches)) limites.push(exemplePerception(annee, code, cas, revenu, tranches));
     }
@@ -118,7 +123,7 @@ const DU = /\| non \| [\d.]+ \|/;
 function fichierRectification(): string {
   const partages: string[] = [];
   const limites: string[] = [];
-  for (const annee of ANNEES) {
+  for (const annee of ANNEES_RECTIFICATION) {
     for (const n of [0, 1, 2, 3, 4, 5]) {
       partages.push(exempleRectification(annee, n, 'couple courant', 95000, 60000));
       for (const [cas, a, b] of couples(annee, n)) limites.push(exempleRectification(annee, n, cas, a, b));

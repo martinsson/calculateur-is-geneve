@@ -13,30 +13,6 @@ Fonctionnalité: Taux et impôt prélevés sur le salaire (barèmes A, B, C et H
 
     Exemples: chaque barème pour un revenu courant
       | barème | année | revenu | taux | impôt | cas | situation |
-      | A0 | 2024 | 95000 | 14.73 | 13993.50 | revenu courant | personne seule sans enfant |
-      | A1 | 2024 | 95000 | 10.32 | 9804.00 | revenu courant | personne seule versant une pension, 1 charge |
-      | A2 | 2024 | 95000 | 5.94 | 5643.00 | revenu courant | personne seule versant une pension, 2 charges |
-      | A3 | 2024 | 95000 | 2.14 | 2033.00 | revenu courant | personne seule versant une pension, 3 charges |
-      | A4 | 2024 | 95000 | 0.27 | 256.50 | revenu courant | personne seule versant une pension, 4 charges |
-      | A5 | 2024 | 95000 | 0.18 | 171.00 | revenu courant | personne seule versant une pension, 5 charges |
-      | B0 | 2024 | 95000 | 6.34 | 6023.00 | revenu courant | couple à un revenu, sans enfant |
-      | B1 | 2024 | 95000 | 2.61 | 2479.50 | revenu courant | couple à un revenu, 1 enfant |
-      | B2 | 2024 | 95000 | 0.01 | 9.50 | revenu courant | couple à un revenu, 2 enfants |
-      | B3 | 2024 | 95000 | 0.00 | 0.00 | revenu courant | couple à un revenu, 3 enfants |
-      | B4 | 2024 | 95000 | 0.00 | 0.00 | revenu courant | couple à un revenu, 4 enfants |
-      | B5 | 2024 | 95000 | 0.00 | 0.00 | revenu courant | couple à un revenu, 5 enfants |
-      | C0 | 2024 | 95000 | 13.65 | 12967.50 | revenu courant | couple à deux revenus, sans enfant |
-      | C1 | 2024 | 95000 | 10.99 | 10440.50 | revenu courant | couple à deux revenus, 1 enfant |
-      | C2 | 2024 | 95000 | 8.28 | 7866.00 | revenu courant | couple à deux revenus, 2 enfants |
-      | C3 | 2024 | 95000 | 5.65 | 5367.50 | revenu courant | couple à deux revenus, 3 enfants |
-      | C4 | 2024 | 95000 | 3.23 | 3068.50 | revenu courant | couple à deux revenus, 4 enfants |
-      | C5 | 2024 | 95000 | 1.25 | 1187.50 | revenu courant | couple à deux revenus, 5 enfants |
-      | H0 | 2024 | 95000 | 8.02 | 7619.00 | revenu courant | famille monoparentale, sans enfant |
-      | H1 | 2024 | 95000 | 4.08 | 3876.00 | revenu courant | famille monoparentale, 1 enfant |
-      | H2 | 2024 | 95000 | 0.97 | 921.50 | revenu courant | famille monoparentale, 2 enfants |
-      | H3 | 2024 | 95000 | 0.00 | 0.00 | revenu courant | famille monoparentale, 3 enfants |
-      | H4 | 2024 | 95000 | 0.00 | 0.00 | revenu courant | famille monoparentale, 4 enfants |
-      | H5 | 2024 | 95000 | 0.00 | 0.00 | revenu courant | famille monoparentale, 5 enfants |
       | A0 | 2025 | 95000 | 13.03 | 12378.50 | revenu courant | personne seule sans enfant |
       | A1 | 2025 | 95000 | 9.06 | 8607.00 | revenu courant | personne seule versant une pension, 1 charge |
       | A2 | 2025 | 95000 | 5.14 | 4883.00 | revenu courant | personne seule versant une pension, 2 charges |
@@ -85,176 +61,33 @@ Fonctionnalité: Taux et impôt prélevés sur le salaire (barèmes A, B, C et H
       | H3 | 2026 | 95000 | 0.00 | 0.00 | revenu courant | famille monoparentale, 3 enfants |
       | H4 | 2026 | 95000 | 0.00 | 0.00 | revenu courant | famille monoparentale, 4 enfants |
       | H5 | 2026 | 95000 | 0.00 | 0.00 | revenu courant | famille monoparentale, 5 enfants |
+      | A0 | 2027 | 95000 | 12.73 | 12093.50 | revenu courant | personne seule sans enfant |
+      | A1 | 2027 | 95000 | 8.71 | 8274.50 | revenu courant | personne seule versant une pension, 1 charge |
+      | A2 | 2027 | 95000 | 4.77 | 4531.50 | revenu courant | personne seule versant une pension, 2 charges |
+      | A3 | 2027 | 95000 | 1.43 | 1358.50 | revenu courant | personne seule versant une pension, 3 charges |
+      | A4 | 2027 | 95000 | 0.24 | 228.00 | revenu courant | personne seule versant une pension, 4 charges |
+      | A5 | 2027 | 95000 | 0.17 | 161.50 | revenu courant | personne seule versant une pension, 5 charges |
+      | B0 | 2027 | 95000 | 5.24 | 4978.00 | revenu courant | couple à un revenu, sans enfant |
+      | B1 | 2027 | 95000 | 1.83 | 1738.50 | revenu courant | couple à un revenu, 1 enfant |
+      | B2 | 2027 | 95000 | 0.00 | 0.00 | revenu courant | couple à un revenu, 2 enfants |
+      | B3 | 2027 | 95000 | 0.00 | 0.00 | revenu courant | couple à un revenu, 3 enfants |
+      | B4 | 2027 | 95000 | 0.00 | 0.00 | revenu courant | couple à un revenu, 4 enfants |
+      | B5 | 2027 | 95000 | 0.00 | 0.00 | revenu courant | couple à un revenu, 5 enfants |
+      | C0 | 2027 | 95000 | 11.91 | 11314.50 | revenu courant | couple à deux revenus, sans enfant |
+      | C1 | 2027 | 95000 | 9.48 | 9006.00 | revenu courant | couple à deux revenus, 1 enfant |
+      | C2 | 2027 | 95000 | 7.03 | 6678.50 | revenu courant | couple à deux revenus, 2 enfants |
+      | C3 | 2027 | 95000 | 4.67 | 4436.50 | revenu courant | couple à deux revenus, 3 enfants |
+      | C4 | 2027 | 95000 | 2.50 | 2375.00 | revenu courant | couple à deux revenus, 4 enfants |
+      | C5 | 2027 | 95000 | 0.77 | 731.50 | revenu courant | couple à deux revenus, 5 enfants |
+      | H1 | 2027 | 95000 | 3.24 | 3078.00 | revenu courant | famille monoparentale, 1 enfant |
+      | H2 | 2027 | 95000 | 0.51 | 484.50 | revenu courant | famille monoparentale, 2 enfants |
+      | H3 | 2027 | 95000 | 0.00 | 0.00 | revenu courant | famille monoparentale, 3 enfants |
+      | H4 | 2027 | 95000 | 0.00 | 0.00 | revenu courant | famille monoparentale, 4 enfants |
+      | H5 | 2027 | 95000 | 0.00 | 0.00 | revenu courant | famille monoparentale, 5 enfants |
 
     @sans-ecran
     Exemples: valeurs limites de chaque barème
       | barème | année | revenu | taux | impôt | cas | situation |
-      | A0 | 2024 | 0 | 0.00 | 0.00 | revenu nul | personne seule sans enfant |
-      | A0 | 2024 | 28799 | 0.00 | 0.00 | dernier franc sans impôt | personne seule sans enfant |
-      | A0 | 2024 | 28800 | 0.09 | 25.90 | premier franc imposé | personne seule sans enfant |
-      | A0 | 2024 | 798600 | 35.57 | 284062.00 | bas de tranche médiane | personne seule sans enfant |
-      | A0 | 2024 | 800999 | 35.57 | 284915.30 | haut de tranche médiane | personne seule sans enfant |
-      | A0 | 2024 | 98106600 | 42.23 | 41430417.15 | bas de dernière tranche | personne seule sans enfant |
-      | A0 | 2024 | 99999999 | 42.23 | 42229999.55 | plafond de saisie | personne seule sans enfant |
-      | A1 | 2024 | 0 | 0.00 | 0.00 | revenu nul | personne seule versant une pension, 1 charge |
-      | A1 | 2024 | 37799 | 0.00 | 0.00 | dernier franc sans impôt | personne seule versant une pension, 1 charge |
-      | A1 | 2024 | 37800 | 0.07 | 26.45 | premier franc imposé | personne seule versant une pension, 1 charge |
-      | A1 | 2024 | 815400 | 34.94 | 284900.75 | bas de tranche médiane | personne seule versant une pension, 1 charge |
-      | A1 | 2024 | 817799 | 34.94 | 285738.95 | haut de tranche médiane | personne seule versant une pension, 1 charge |
-      | A1 | 2024 | 98106600 | 42.22 | 41420606.50 | bas de dernière tranche | personne seule versant une pension, 1 charge |
-      | A1 | 2024 | 99999999 | 42.22 | 42219999.55 | plafond de saisie | personne seule versant une pension, 1 charge |
-      | A2 | 2024 | 0 | 0.00 | 0.00 | revenu nul | personne seule versant une pension, 2 charges |
-      | A2 | 2024 | 46799 | 0.00 | 0.00 | dernier franc sans impôt | personne seule versant une pension, 2 charges |
-      | A2 | 2024 | 46800 | 0.06 | 28.05 | premier franc imposé | personne seule versant une pension, 2 charges |
-      | A2 | 2024 | 834600 | 34.37 | 286852.00 | bas de tranche médiane | personne seule versant une pension, 2 charges |
-      | A2 | 2024 | 836999 | 34.37 | 287676.55 | haut de tranche médiane | personne seule versant une pension, 2 charges |
-      | A2 | 2024 | 98106600 | 42.22 | 41420606.50 | bas de dernière tranche | personne seule versant une pension, 2 charges |
-      | A2 | 2024 | 99999999 | 42.22 | 42219999.55 | plafond de saisie | personne seule versant une pension, 2 charges |
-      | A3 | 2024 | 0 | 0.00 | 0.00 | revenu nul | personne seule versant une pension, 3 charges |
-      | A3 | 2024 | 55799 | 0.00 | 0.00 | dernier franc sans impôt | personne seule versant une pension, 3 charges |
-      | A3 | 2024 | 55800 | 0.05 | 27.90 | premier franc imposé | personne seule versant une pension, 3 charges |
-      | A3 | 2024 | 851400 | 33.79 | 287688.05 | bas de tranche médiane | personne seule versant une pension, 3 charges |
-      | A3 | 2024 | 853799 | 33.79 | 288498.65 | haut de tranche médiane | personne seule versant une pension, 3 charges |
-      | A3 | 2024 | 98106600 | 42.21 | 41410795.85 | bas de dernière tranche | personne seule versant une pension, 3 charges |
-      | A3 | 2024 | 99999999 | 42.21 | 42209999.55 | plafond de saisie | personne seule versant une pension, 3 charges |
-      | A4 | 2024 | 0 | 0.00 | 0.00 | revenu nul | personne seule versant une pension, 4 charges |
-      | A4 | 2024 | 64199 | 0.00 | 0.00 | dernier franc sans impôt | personne seule versant une pension, 4 charges |
-      | A4 | 2024 | 64200 | 0.04 | 25.65 | premier franc imposé | personne seule versant une pension, 4 charges |
-      | A4 | 2024 | 868200 | 33.24 | 288589.65 | bas de tranche médiane | personne seule versant une pension, 4 charges |
-      | A4 | 2024 | 870599 | 33.24 | 289387.10 | haut de tranche médiane | personne seule versant une pension, 4 charges |
-      | A4 | 2024 | 98106600 | 42.20 | 41400985.20 | bas de dernière tranche | personne seule versant une pension, 4 charges |
-      | A4 | 2024 | 99999999 | 42.20 | 42199999.55 | plafond de saisie | personne seule versant une pension, 4 charges |
-      | A5 | 2024 | 0 | 0.00 | 0.00 | revenu nul | personne seule versant une pension, 5 charges |
-      | A5 | 2024 | 73199 | 0.00 | 0.00 | dernier franc sans impôt | personne seule versant une pension, 5 charges |
-      | A5 | 2024 | 73200 | 0.04 | 29.25 | premier franc imposé | personne seule versant une pension, 5 charges |
-      | A5 | 2024 | 887400 | 32.75 | 290623.50 | bas de tranche médiane | personne seule versant une pension, 5 charges |
-      | A5 | 2024 | 889799 | 32.75 | 291409.15 | haut de tranche médiane | personne seule versant une pension, 5 charges |
-      | A5 | 2024 | 98106600 | 42.20 | 41400985.20 | bas de dernière tranche | personne seule versant une pension, 5 charges |
-      | A5 | 2024 | 99999999 | 42.20 | 42199999.55 | plafond de saisie | personne seule versant une pension, 5 charges |
-      | B0 | 2024 | 0 | 0.00 | 0.00 | revenu nul | couple à un revenu, sans enfant |
-      | B0 | 2024 | 49799 | 0.00 | 0.00 | dernier franc sans impôt | couple à un revenu, sans enfant |
-      | B0 | 2024 | 49800 | 0.05 | 24.90 | premier franc imposé | couple à un revenu, sans enfant |
-      | B0 | 2024 | 839400 | 32.90 | 276162.60 | bas de tranche médiane | couple à un revenu, sans enfant |
-      | B0 | 2024 | 841799 | 32.90 | 276951.85 | haut de tranche médiane | couple à un revenu, sans enfant |
-      | B0 | 2024 | 98106600 | 42.20 | 41400985.20 | bas de dernière tranche | couple à un revenu, sans enfant |
-      | B0 | 2024 | 99999999 | 42.20 | 42199999.55 | plafond de saisie | couple à un revenu, sans enfant |
-      | B1 | 2024 | 0 | 0.00 | 0.00 | revenu nul | couple à un revenu, 1 enfant |
-      | B1 | 2024 | 77399 | 0.00 | 0.00 | dernier franc sans impôt | couple à un revenu, 1 enfant |
-      | B1 | 2024 | 77400 | 0.04 | 30.95 | premier franc imposé | couple à un revenu, 1 enfant |
-      | B1 | 2024 | 894600 | 32.68 | 292355.25 | bas de tranche médiane | couple à un revenu, 1 enfant |
-      | B1 | 2024 | 896999 | 32.68 | 293139.25 | haut de tranche médiane | couple à un revenu, 1 enfant |
-      | B1 | 2024 | 98106600 | 42.19 | 41391174.50 | bas de dernière tranche | couple à un revenu, 1 enfant |
-      | B1 | 2024 | 99999999 | 42.19 | 42189999.55 | plafond de saisie | couple à un revenu, 1 enfant |
-      | B2 | 2024 | 0 | 0.00 | 0.00 | revenu nul | couple à un revenu, 2 enfants |
-      | B2 | 2024 | 94799 | 0.00 | 0.00 | dernier franc sans impôt | couple à un revenu, 2 enfants |
-      | B2 | 2024 | 94800 | 0.01 | 9.45 | premier franc imposé | couple à un revenu, 2 enfants |
-      | B2 | 2024 | 930600 | 32.39 | 301421.30 | bas de tranche médiane | couple à un revenu, 2 enfants |
-      | B2 | 2024 | 932999 | 32.39 | 302198.35 | haut de tranche médiane | couple à un revenu, 2 enfants |
-      | B2 | 2024 | 98106600 | 42.19 | 41391174.50 | bas de dernière tranche | couple à un revenu, 2 enfants |
-      | B2 | 2024 | 99999999 | 42.19 | 42189999.55 | plafond de saisie | couple à un revenu, 2 enfants |
-      | B3 | 2024 | 0 | 0.00 | 0.00 | revenu nul | couple à un revenu, 3 enfants |
-      | B3 | 2024 | 112799 | 0.00 | 0.00 | dernier franc sans impôt | couple à un revenu, 3 enfants |
-      | B3 | 2024 | 112800 | 0.05 | 56.40 | premier franc imposé | couple à un revenu, 3 enfants |
-      | B3 | 2024 | 966600 | 32.13 | 310568.55 | bas de tranche médiane | couple à un revenu, 3 enfants |
-      | B3 | 2024 | 968999 | 32.13 | 311339.35 | haut de tranche médiane | couple à un revenu, 3 enfants |
-      | B3 | 2024 | 98106600 | 42.18 | 41381363.85 | bas de dernière tranche | couple à un revenu, 3 enfants |
-      | B3 | 2024 | 99999999 | 42.18 | 42179999.55 | plafond de saisie | couple à un revenu, 3 enfants |
-      | B4 | 2024 | 0 | 0.00 | 0.00 | revenu nul | couple à un revenu, 4 enfants |
-      | B4 | 2024 | 130199 | 0.00 | 0.00 | dernier franc sans impôt | couple à un revenu, 4 enfants |
-      | B4 | 2024 | 130200 | 0.03 | 39.05 | premier franc imposé | couple à un revenu, 4 enfants |
-      | B4 | 2024 | 1000200 | 31.87 | 318763.70 | bas de tranche médiane | couple à un revenu, 4 enfants |
-      | B4 | 2024 | 1002599 | 31.87 | 319528.30 | haut de tranche médiane | couple à un revenu, 4 enfants |
-      | B4 | 2024 | 98106600 | 42.18 | 41381363.85 | bas de dernière tranche | couple à un revenu, 4 enfants |
-      | B4 | 2024 | 99999999 | 42.18 | 42179999.55 | plafond de saisie | couple à un revenu, 4 enfants |
-      | B5 | 2024 | 0 | 0.00 | 0.00 | revenu nul | couple à un revenu, 5 enfants |
-      | B5 | 2024 | 147599 | 0.00 | 0.00 | dernier franc sans impôt | couple à un revenu, 5 enfants |
-      | B5 | 2024 | 147600 | 0.01 | 14.75 | premier franc imposé | couple à un revenu, 5 enfants |
-      | B5 | 2024 | 1036200 | 31.65 | 327957.30 | bas de tranche médiane | couple à un revenu, 5 enfants |
-      | B5 | 2024 | 1038599 | 31.65 | 328716.55 | haut de tranche médiane | couple à un revenu, 5 enfants |
-      | B5 | 2024 | 98106600 | 42.17 | 41371553.20 | bas de dernière tranche | couple à un revenu, 5 enfants |
-      | B5 | 2024 | 99999999 | 42.17 | 42169999.55 | plafond de saisie | couple à un revenu, 5 enfants |
-      | C0 | 2024 | 0 | 0.00 | 0.00 | revenu nul | couple à deux revenus, sans enfant |
-      | C0 | 2024 | 30599 | 0.00 | 0.00 | dernier franc sans impôt | couple à deux revenus, sans enfant |
-      | C0 | 2024 | 30600 | 0.18 | 55.05 | premier franc imposé | couple à deux revenus, sans enfant |
-      | C0 | 2024 | 801000 | 33.15 | 265531.50 | bas de tranche médiane | couple à deux revenus, sans enfant |
-      | C0 | 2024 | 803399 | 33.15 | 266326.75 | haut de tranche médiane | couple à deux revenus, sans enfant |
-      | C0 | 2024 | 98106600 | 42.20 | 41400985.20 | bas de dernière tranche | couple à deux revenus, sans enfant |
-      | C0 | 2024 | 99999999 | 42.20 | 42199999.55 | plafond de saisie | couple à deux revenus, sans enfant |
-      | C1 | 2024 | 0 | 0.00 | 0.00 | revenu nul | couple à deux revenus, 1 enfant |
-      | C1 | 2024 | 39599 | 0.00 | 0.00 | dernier franc sans impôt | couple à deux revenus, 1 enfant |
-      | C1 | 2024 | 39600 | 0.12 | 47.50 | premier franc imposé | couple à deux revenus, 1 enfant |
-      | C1 | 2024 | 820200 | 32.86 | 269517.70 | bas de tranche médiane | couple à deux revenus, 1 enfant |
-      | C1 | 2024 | 822599 | 32.86 | 270306.00 | haut de tranche médiane | couple à deux revenus, 1 enfant |
-      | C1 | 2024 | 98106600 | 42.20 | 41400985.20 | bas de dernière tranche | couple à deux revenus, 1 enfant |
-      | C1 | 2024 | 99999999 | 42.20 | 42199999.55 | plafond de saisie | couple à deux revenus, 1 enfant |
-      | C2 | 2024 | 0 | 0.00 | 0.00 | revenu nul | couple à deux revenus, 2 enfants |
-      | C2 | 2024 | 48599 | 0.00 | 0.00 | dernier franc sans impôt | couple à deux revenus, 2 enfants |
-      | C2 | 2024 | 48600 | 0.09 | 43.70 | premier franc imposé | couple à deux revenus, 2 enfants |
-      | C2 | 2024 | 837000 | 32.57 | 272610.90 | bas de tranche médiane | couple à deux revenus, 2 enfants |
-      | C2 | 2024 | 839399 | 32.57 | 273392.25 | haut de tranche médiane | couple à deux revenus, 2 enfants |
-      | C2 | 2024 | 98106600 | 42.20 | 41400985.20 | bas de dernière tranche | couple à deux revenus, 2 enfants |
-      | C2 | 2024 | 99999999 | 42.20 | 42199999.55 | plafond de saisie | couple à deux revenus, 2 enfants |
-      | C3 | 2024 | 0 | 0.00 | 0.00 | revenu nul | couple à deux revenus, 3 enfants |
-      | C3 | 2024 | 57599 | 0.00 | 0.00 | dernier franc sans impôt | couple à deux revenus, 3 enfants |
-      | C3 | 2024 | 57600 | 0.06 | 34.55 | premier franc imposé | couple à deux revenus, 3 enfants |
-      | C3 | 2024 | 856200 | 32.31 | 276638.20 | bas de tranche médiane | couple à deux revenus, 3 enfants |
-      | C3 | 2024 | 858599 | 32.31 | 277413.30 | haut de tranche médiane | couple à deux revenus, 3 enfants |
-      | C3 | 2024 | 98106600 | 42.19 | 41391174.50 | bas de dernière tranche | couple à deux revenus, 3 enfants |
-      | C3 | 2024 | 99999999 | 42.19 | 42189999.55 | plafond de saisie | couple à deux revenus, 3 enfants |
-      | C4 | 2024 | 0 | 0.00 | 0.00 | revenu nul | couple à deux revenus, 4 enfants |
-      | C4 | 2024 | 66599 | 0.00 | 0.00 | dernier franc sans impôt | couple à deux revenus, 4 enfants |
-      | C4 | 2024 | 66600 | 0.04 | 26.60 | premier franc imposé | couple à deux revenus, 4 enfants |
-      | C4 | 2024 | 873000 | 32.05 | 279796.50 | bas de tranche médiane | couple à deux revenus, 4 enfants |
-      | C4 | 2024 | 875399 | 32.05 | 280565.35 | haut de tranche médiane | couple à deux revenus, 4 enfants |
-      | C4 | 2024 | 98106600 | 42.19 | 41391174.50 | bas de dernière tranche | couple à deux revenus, 4 enfants |
-      | C4 | 2024 | 99999999 | 42.19 | 42189999.55 | plafond de saisie | couple à deux revenus, 4 enfants |
-      | C5 | 2024 | 0 | 0.00 | 0.00 | revenu nul | couple à deux revenus, 5 enfants |
-      | C5 | 2024 | 82199 | 0.00 | 0.00 | dernier franc sans impôt | couple à deux revenus, 5 enfants |
-      | C5 | 2024 | 82200 | 0.02 | 16.40 | premier franc imposé | couple à deux revenus, 5 enfants |
-      | C5 | 2024 | 904200 | 31.98 | 289163.15 | bas de tranche médiane | couple à deux revenus, 5 enfants |
-      | C5 | 2024 | 906599 | 31.98 | 289930.35 | haut de tranche médiane | couple à deux revenus, 5 enfants |
-      | C5 | 2024 | 98106600 | 42.19 | 41391174.50 | bas de dernière tranche | couple à deux revenus, 5 enfants |
-      | C5 | 2024 | 99999999 | 42.19 | 42189999.55 | plafond de saisie | couple à deux revenus, 5 enfants |
-      | H0 | 2024 | 0 | 0.00 | 0.00 | revenu nul | famille monoparentale, sans enfant |
-      | H0 | 2024 | 44999 | 0.00 | 0.00 | dernier franc sans impôt | famille monoparentale, sans enfant |
-      | H0 | 2024 | 45000 | 0.06 | 27.00 | premier franc imposé | famille monoparentale, sans enfant |
-      | H0 | 2024 | 829800 | 33.15 | 275078.70 | bas de tranche médiane | famille monoparentale, sans enfant |
-      | H0 | 2024 | 832199 | 33.15 | 275873.95 | haut de tranche médiane | famille monoparentale, sans enfant |
-      | H0 | 2024 | 98106600 | 42.20 | 41400985.20 | bas de dernière tranche | famille monoparentale, sans enfant |
-      | H0 | 2024 | 99999999 | 42.20 | 42199999.55 | plafond de saisie | famille monoparentale, sans enfant |
-      | H1 | 2024 | 0 | 0.00 | 0.00 | revenu nul | famille monoparentale, 1 enfant |
-      | H1 | 2024 | 70199 | 0.00 | 0.00 | dernier franc sans impôt | famille monoparentale, 1 enfant |
-      | H1 | 2024 | 70200 | 0.10 | 70.20 | premier franc imposé | famille monoparentale, 1 enfant |
-      | H1 | 2024 | 98106600 | 42.20 | 41400985.20 | bas de dernière tranche | famille monoparentale, 1 enfant |
-      | H1 | 2024 | 99999999 | 42.20 | 42199999.55 | plafond de saisie | famille monoparentale, 1 enfant |
-      | H2 | 2024 | 0 | 0.00 | 0.00 | revenu nul | famille monoparentale, 2 enfants |
-      | H2 | 2024 | 87599 | 0.00 | 0.00 | dernier franc sans impôt | famille monoparentale, 2 enfants |
-      | H2 | 2024 | 87600 | 0.06 | 52.55 | premier franc imposé | famille monoparentale, 2 enfants |
-      | H2 | 2024 | 916200 | 32.53 | 298039.85 | bas de tranche médiane | famille monoparentale, 2 enfants |
-      | H2 | 2024 | 918599 | 32.53 | 298820.25 | haut de tranche médiane | famille monoparentale, 2 enfants |
-      | H2 | 2024 | 98106600 | 42.19 | 41391174.50 | bas de dernière tranche | famille monoparentale, 2 enfants |
-      | H2 | 2024 | 99999999 | 42.19 | 42189999.55 | plafond de saisie | famille monoparentale, 2 enfants |
-      | H3 | 2024 | 0 | 0.00 | 0.00 | revenu nul | famille monoparentale, 3 enfants |
-      | H3 | 2024 | 104999 | 0.00 | 0.00 | dernier franc sans impôt | famille monoparentale, 3 enfants |
-      | H3 | 2024 | 105000 | 0.03 | 31.50 | premier franc imposé | famille monoparentale, 3 enfants |
-      | H3 | 2024 | 949800 | 32.24 | 306215.50 | bas de tranche médiane | famille monoparentale, 3 enfants |
-      | H3 | 2024 | 952199 | 32.24 | 306988.95 | haut de tranche médiane | famille monoparentale, 3 enfants |
-      | H3 | 2024 | 98106600 | 42.18 | 41381363.85 | bas de dernière tranche | famille monoparentale, 3 enfants |
-      | H3 | 2024 | 99999999 | 42.18 | 42179999.55 | plafond de saisie | famille monoparentale, 3 enfants |
-      | H4 | 2024 | 0 | 0.00 | 0.00 | revenu nul | famille monoparentale, 4 enfants |
-      | H4 | 2024 | 122399 | 0.00 | 0.00 | dernier franc sans impôt | famille monoparentale, 4 enfants |
-      | H4 | 2024 | 122400 | 0.01 | 12.20 | premier franc imposé | famille monoparentale, 4 enfants |
-      | H4 | 2024 | 985800 | 31.99 | 315357.40 | bas de tranche médiane | famille monoparentale, 4 enfants |
-      | H4 | 2024 | 988199 | 31.99 | 316124.85 | haut de tranche médiane | famille monoparentale, 4 enfants |
-      | H4 | 2024 | 98106600 | 42.18 | 41381363.85 | bas de dernière tranche | famille monoparentale, 4 enfants |
-      | H4 | 2024 | 99999999 | 42.18 | 42179999.55 | plafond de saisie | famille monoparentale, 4 enfants |
-      | H5 | 2024 | 0 | 0.00 | 0.00 | revenu nul | famille monoparentale, 5 enfants |
-      | H5 | 2024 | 140399 | 0.00 | 0.00 | dernier franc sans impôt | famille monoparentale, 5 enfants |
-      | H5 | 2024 | 140400 | 0.04 | 56.15 | premier franc imposé | famille monoparentale, 5 enfants |
-      | H5 | 2024 | 1021800 | 31.76 | 324523.65 | bas de tranche médiane | famille monoparentale, 5 enfants |
-      | H5 | 2024 | 1024199 | 31.76 | 325285.60 | haut de tranche médiane | famille monoparentale, 5 enfants |
-      | H5 | 2024 | 98106600 | 42.17 | 41371553.20 | bas de dernière tranche | famille monoparentale, 5 enfants |
-      | H5 | 2024 | 99999999 | 42.17 | 42169999.55 | plafond de saisie | famille monoparentale, 5 enfants |
       | A0 | 2025 | 0 | 0.00 | 0.00 | revenu nul | personne seule sans enfant |
       | A0 | 2025 | 29399 | 0.00 | 0.00 | dernier franc sans impôt | personne seule sans enfant |
       | A0 | 2025 | 29400 | 0.09 | 26.45 | premier franc imposé | personne seule sans enfant |
@@ -591,9 +424,164 @@ Fonctionnalité: Taux et impôt prélevés sur le salaire (barèmes A, B, C et H
       | H5 | 2026 | 1031399 | 29.75 | 306841.20 | haut de tranche médiane | famille monoparentale, 5 enfants |
       | H5 | 2026 | 98106600 | 40.47 | 39703741.00 | bas de dernière tranche | famille monoparentale, 5 enfants |
       | H5 | 2026 | 99999999 | 40.47 | 40469999.55 | plafond de saisie | famille monoparentale, 5 enfants |
-
-    @sans-ecran @ecart-publication
-    Exemples: écarts entre le service existant et la publication officielle
-      | barème | année | revenu | taux | impôt | cas | situation |
-      | H1 | 2024 | 880200 | 32.83 | 288969.65 | bas de tranche médiane | famille monoparentale, 1 enfant |
-      | H1 | 2024 | 882599 | 32.83 | 289757.25 | haut de tranche médiane | famille monoparentale, 1 enfant |
+      | A0 | 2027 | 0 | 0.00 | 0.00 | revenu nul | personne seule sans enfant |
+      | A0 | 2027 | 29399 | 0.00 | 0.00 | dernier franc sans impôt | personne seule sans enfant |
+      | A0 | 2027 | 29400 | 0.09 | 26.45 | premier franc imposé | personne seule sans enfant |
+      | A0 | 2027 | 798600 | 33.58 | 268169.85 | bas de tranche médiane | personne seule sans enfant |
+      | A0 | 2027 | 800999 | 33.58 | 268975.45 | haut de tranche médiane | personne seule sans enfant |
+      | A0 | 2027 | 98106600 | 40.55 | 39782226.30 | bas de dernière tranche | personne seule sans enfant |
+      | A0 | 2027 | 99999999 | 40.55 | 40549999.55 | plafond de saisie | personne seule sans enfant |
+      | A1 | 2027 | 0 | 0.00 | 0.00 | revenu nul | personne seule versant une pension, 1 charge |
+      | A1 | 2027 | 38399 | 0.00 | 0.00 | dernier franc sans impôt | personne seule versant une pension, 1 charge |
+      | A1 | 2027 | 38400 | 0.07 | 26.85 | premier franc imposé | personne seule versant une pension, 1 charge |
+      | A1 | 2027 | 817800 | 32.99 | 269792.20 | bas de tranche médiane | personne seule versant une pension, 1 charge |
+      | A1 | 2027 | 820199 | 32.99 | 270583.65 | haut de tranche médiane | personne seule versant une pension, 1 charge |
+      | A1 | 2027 | 98106600 | 40.55 | 39782226.30 | bas de dernière tranche | personne seule versant une pension, 1 charge |
+      | A1 | 2027 | 99999999 | 40.55 | 40549999.55 | plafond de saisie | personne seule versant une pension, 1 charge |
+      | A2 | 2027 | 0 | 0.00 | 0.00 | revenu nul | personne seule versant une pension, 2 charges |
+      | A2 | 2027 | 47399 | 0.00 | 0.00 | dernier franc sans impôt | personne seule versant une pension, 2 charges |
+      | A2 | 2027 | 47400 | 0.05 | 23.70 | premier franc imposé | personne seule versant une pension, 2 charges |
+      | A2 | 2027 | 834600 | 32.41 | 270493.85 | bas de tranche médiane | personne seule versant une pension, 2 charges |
+      | A2 | 2027 | 836999 | 32.41 | 271271.35 | haut de tranche médiane | personne seule versant une pension, 2 charges |
+      | A2 | 2027 | 98106600 | 40.54 | 39772415.60 | bas de dernière tranche | personne seule versant une pension, 2 charges |
+      | A2 | 2027 | 99999999 | 40.54 | 40539999.55 | plafond de saisie | personne seule versant une pension, 2 charges |
+      | A3 | 2027 | 0 | 0.00 | 0.00 | revenu nul | personne seule versant une pension, 3 charges |
+      | A3 | 2027 | 56399 | 0.00 | 0.00 | dernier franc sans impôt | personne seule versant une pension, 3 charges |
+      | A3 | 2027 | 56400 | 0.04 | 22.55 | premier franc imposé | personne seule versant une pension, 3 charges |
+      | A3 | 2027 | 853800 | 31.88 | 272191.40 | bas de tranche médiane | personne seule versant une pension, 3 charges |
+      | A3 | 2027 | 856199 | 31.88 | 272956.20 | haut de tranche médiane | personne seule versant une pension, 3 charges |
+      | A3 | 2027 | 98106600 | 40.53 | 39762604.95 | bas de dernière tranche | personne seule versant une pension, 3 charges |
+      | A3 | 2027 | 99999999 | 40.53 | 40529999.55 | plafond de saisie | personne seule versant une pension, 3 charges |
+      | A4 | 2027 | 0 | 0.00 | 0.00 | revenu nul | personne seule versant une pension, 4 charges |
+      | A4 | 2027 | 65399 | 0.00 | 0.00 | dernier franc sans impôt | personne seule versant une pension, 4 charges |
+      | A4 | 2027 | 65400 | 0.04 | 26.15 | premier franc imposé | personne seule versant une pension, 4 charges |
+      | A4 | 2027 | 870600 | 31.34 | 272846.00 | bas de tranche médiane | personne seule versant une pension, 4 charges |
+      | A4 | 2027 | 872999 | 31.34 | 273597.85 | haut de tranche médiane | personne seule versant une pension, 4 charges |
+      | A4 | 2027 | 98106600 | 40.53 | 39762604.95 | bas de dernière tranche | personne seule versant une pension, 4 charges |
+      | A4 | 2027 | 99999999 | 40.53 | 40529999.55 | plafond de saisie | personne seule versant une pension, 4 charges |
+      | A5 | 2027 | 0 | 0.00 | 0.00 | revenu nul | personne seule versant une pension, 5 charges |
+      | A5 | 2027 | 74399 | 0.00 | 0.00 | dernier franc sans impôt | personne seule versant une pension, 5 charges |
+      | A5 | 2027 | 74400 | 0.04 | 29.75 | premier franc imposé | personne seule versant une pension, 5 charges |
+      | A5 | 2027 | 889800 | 30.85 | 274503.30 | bas de tranche médiane | personne seule versant une pension, 5 charges |
+      | A5 | 2027 | 892199 | 30.85 | 275243.35 | haut de tranche médiane | personne seule versant une pension, 5 charges |
+      | A5 | 2027 | 98106600 | 40.52 | 39752794.30 | bas de dernière tranche | personne seule versant une pension, 5 charges |
+      | A5 | 2027 | 99999999 | 40.52 | 40519999.55 | plafond de saisie | personne seule versant une pension, 5 charges |
+      | B0 | 2027 | 0 | 0.00 | 0.00 | revenu nul | couple à un revenu, sans enfant |
+      | B0 | 2027 | 50999 | 0.00 | 0.00 | dernier franc sans impôt | couple à un revenu, sans enfant |
+      | B0 | 2027 | 51000 | 0.05 | 25.50 | premier franc imposé | couple à un revenu, sans enfant |
+      | B0 | 2027 | 841800 | 30.77 | 259021.85 | bas de tranche médiane | couple à un revenu, sans enfant |
+      | B0 | 2027 | 844199 | 30.77 | 259760.00 | haut de tranche médiane | couple à un revenu, sans enfant |
+      | B0 | 2027 | 98106600 | 40.52 | 39752794.30 | bas de dernière tranche | couple à un revenu, sans enfant |
+      | B0 | 2027 | 99999999 | 40.52 | 40519999.55 | plafond de saisie | couple à un revenu, sans enfant |
+      | B1 | 2027 | 0 | 0.00 | 0.00 | revenu nul | couple à un revenu, 1 enfant |
+      | B1 | 2027 | 80999 | 0.00 | 0.00 | dernier franc sans impôt | couple à un revenu, 1 enfant |
+      | B1 | 2027 | 81000 | 0.04 | 32.40 | premier franc imposé | couple à un revenu, 1 enfant |
+      | B1 | 2027 | 901800 | 30.55 | 275499.90 | bas de tranche médiane | couple à un revenu, 1 enfant |
+      | B1 | 2027 | 904199 | 30.55 | 276232.75 | haut de tranche médiane | couple à un revenu, 1 enfant |
+      | B1 | 2027 | 98106600 | 40.52 | 39752794.30 | bas de dernière tranche | couple à un revenu, 1 enfant |
+      | B1 | 2027 | 99999999 | 40.52 | 40519999.55 | plafond de saisie | couple à un revenu, 1 enfant |
+      | B2 | 2027 | 0 | 0.00 | 0.00 | revenu nul | couple à un revenu, 2 enfants |
+      | B2 | 2027 | 98999 | 0.00 | 0.00 | dernier franc sans impôt | couple à un revenu, 2 enfants |
+      | B2 | 2027 | 99000 | 0.01 | 9.90 | premier franc imposé | couple à un revenu, 2 enfants |
+      | B2 | 2027 | 937800 | 30.29 | 284059.60 | bas de tranche médiane | couple à un revenu, 2 enfants |
+      | B2 | 2027 | 940199 | 30.29 | 284786.25 | haut de tranche médiane | couple à un revenu, 2 enfants |
+      | B2 | 2027 | 98106600 | 40.51 | 39742983.65 | bas de dernière tranche | couple à un revenu, 2 enfants |
+      | B2 | 2027 | 99999999 | 40.51 | 40509999.55 | plafond de saisie | couple à un revenu, 2 enfants |
+      | B3 | 2027 | 0 | 0.00 | 0.00 | revenu nul | couple à un revenu, 3 enfants |
+      | B3 | 2027 | 117599 | 0.00 | 0.00 | dernier franc sans impôt | couple à un revenu, 3 enfants |
+      | B3 | 2027 | 117600 | 0.05 | 58.80 | premier franc imposé | couple à un revenu, 3 enfants |
+      | B3 | 2027 | 976200 | 30.07 | 293543.30 | bas de tranche médiane | couple à un revenu, 3 enfants |
+      | B3 | 2027 | 978599 | 30.07 | 294264.70 | haut de tranche médiane | couple à un revenu, 3 enfants |
+      | B3 | 2027 | 98106600 | 40.50 | 39733173.00 | bas de dernière tranche | couple à un revenu, 3 enfants |
+      | B3 | 2027 | 99999999 | 40.50 | 40499999.55 | plafond de saisie | couple à un revenu, 3 enfants |
+      | B4 | 2027 | 0 | 0.00 | 0.00 | revenu nul | couple à un revenu, 4 enfants |
+      | B4 | 2027 | 135599 | 0.00 | 0.00 | dernier franc sans impôt | couple à un revenu, 4 enfants |
+      | B4 | 2027 | 135600 | 0.03 | 40.65 | premier franc imposé | couple à un revenu, 4 enfants |
+      | B4 | 2027 | 1012200 | 29.85 | 302141.70 | bas de tranche médiane | couple à un revenu, 4 enfants |
+      | B4 | 2027 | 1014599 | 29.85 | 302857.80 | haut de tranche médiane | couple à un revenu, 4 enfants |
+      | B4 | 2027 | 98106600 | 40.50 | 39733173.00 | bas de dernière tranche | couple à un revenu, 4 enfants |
+      | B4 | 2027 | 99999999 | 40.50 | 40499999.55 | plafond de saisie | couple à un revenu, 4 enfants |
+      | B5 | 2027 | 0 | 0.00 | 0.00 | revenu nul | couple à un revenu, 5 enfants |
+      | B5 | 2027 | 153599 | 0.00 | 0.00 | dernier franc sans impôt | couple à un revenu, 5 enfants |
+      | B5 | 2027 | 153600 | 0.02 | 30.70 | premier franc imposé | couple à un revenu, 5 enfants |
+      | B5 | 2027 | 1048200 | 29.65 | 310791.30 | bas de tranche médiane | couple à un revenu, 5 enfants |
+      | B5 | 2027 | 1050599 | 29.65 | 311502.60 | haut de tranche médiane | couple à un revenu, 5 enfants |
+      | B5 | 2027 | 98106600 | 40.49 | 39723362.30 | bas de dernière tranche | couple à un revenu, 5 enfants |
+      | B5 | 2027 | 99999999 | 40.49 | 40489999.55 | plafond de saisie | couple à un revenu, 5 enfants |
+      | C0 | 2027 | 0 | 0.00 | 0.00 | revenu nul | couple à deux revenus, sans enfant |
+      | C0 | 2027 | 31799 | 0.00 | 0.00 | dernier franc sans impôt | couple à deux revenus, sans enfant |
+      | C0 | 2027 | 31800 | 0.06 | 19.05 | premier franc imposé | couple à deux revenus, sans enfant |
+      | C0 | 2027 | 803400 | 31.03 | 249295.00 | bas de tranche médiane | couple à deux revenus, sans enfant |
+      | C0 | 2027 | 805799 | 31.03 | 250039.40 | haut de tranche médiane | couple à deux revenus, sans enfant |
+      | C0 | 2027 | 98106600 | 40.52 | 39752794.30 | bas de dernière tranche | couple à deux revenus, sans enfant |
+      | C0 | 2027 | 99999999 | 40.52 | 40519999.55 | plafond de saisie | couple à deux revenus, sans enfant |
+      | C1 | 2027 | 0 | 0.00 | 0.00 | revenu nul | couple à deux revenus, 1 enfant |
+      | C1 | 2027 | 41399 | 0.00 | 0.00 | dernier franc sans impôt | couple à deux revenus, 1 enfant |
+      | C1 | 2027 | 41400 | 0.11 | 45.50 | premier franc imposé | couple à deux revenus, 1 enfant |
+      | C1 | 2027 | 822600 | 30.76 | 253031.75 | bas de tranche médiane | couple à deux revenus, 1 enfant |
+      | C1 | 2027 | 824999 | 30.76 | 253769.65 | haut de tranche médiane | couple à deux revenus, 1 enfant |
+      | C1 | 2027 | 98106600 | 40.52 | 39752794.30 | bas de dernière tranche | couple à deux revenus, 1 enfant |
+      | C1 | 2027 | 99999999 | 40.52 | 40519999.55 | plafond de saisie | couple à deux revenus, 1 enfant |
+      | C2 | 2027 | 0 | 0.00 | 0.00 | revenu nul | couple à deux revenus, 2 enfants |
+      | C2 | 2027 | 50399 | 0.00 | 0.00 | dernier franc sans impôt | couple à deux revenus, 2 enfants |
+      | C2 | 2027 | 50400 | 0.01 | 5.00 | premier franc imposé | couple à deux revenus, 2 enfants |
+      | C2 | 2027 | 841800 | 30.49 | 256664.80 | bas de tranche médiane | couple à deux revenus, 2 enfants |
+      | C2 | 2027 | 844199 | 30.49 | 257396.25 | haut de tranche médiane | couple à deux revenus, 2 enfants |
+      | C2 | 2027 | 98106600 | 40.52 | 39752794.30 | bas de dernière tranche | couple à deux revenus, 2 enfants |
+      | C2 | 2027 | 99999999 | 40.52 | 40519999.55 | plafond de saisie | couple à deux revenus, 2 enfants |
+      | C3 | 2027 | 0 | 0.00 | 0.00 | revenu nul | couple à deux revenus, 3 enfants |
+      | C3 | 2027 | 59999 | 0.00 | 0.00 | dernier franc sans impôt | couple à deux revenus, 3 enfants |
+      | C3 | 2027 | 60000 | 0.05 | 30.00 | premier franc imposé | couple à deux revenus, 3 enfants |
+      | C3 | 2027 | 861000 | 30.24 | 260366.40 | bas de tranche médiane | couple à deux revenus, 3 enfants |
+      | C3 | 2027 | 863399 | 30.24 | 261091.85 | haut de tranche médiane | couple à deux revenus, 3 enfants |
+      | C3 | 2027 | 98106600 | 40.51 | 39742983.65 | bas de dernière tranche | couple à deux revenus, 3 enfants |
+      | C3 | 2027 | 99999999 | 40.51 | 40509999.55 | plafond de saisie | couple à deux revenus, 3 enfants |
+      | C4 | 2027 | 0 | 0.00 | 0.00 | revenu nul | couple à deux revenus, 4 enfants |
+      | C4 | 2027 | 69599 | 0.00 | 0.00 | dernier franc sans impôt | couple à deux revenus, 4 enfants |
+      | C4 | 2027 | 69600 | 0.08 | 55.65 | premier franc imposé | couple à deux revenus, 4 enfants |
+      | C4 | 2027 | 880200 | 30.00 | 264060.00 | bas de tranche médiane | couple à deux revenus, 4 enfants |
+      | C4 | 2027 | 882599 | 30.00 | 264779.70 | haut de tranche médiane | couple à deux revenus, 4 enfants |
+      | C4 | 2027 | 98106600 | 40.51 | 39742983.65 | bas de dernière tranche | couple à deux revenus, 4 enfants |
+      | C4 | 2027 | 99999999 | 40.51 | 40509999.55 | plafond de saisie | couple à deux revenus, 4 enfants |
+      | C5 | 2027 | 0 | 0.00 | 0.00 | revenu nul | couple à deux revenus, 5 enfants |
+      | C5 | 2027 | 85799 | 0.00 | 0.00 | dernier franc sans impôt | couple à deux revenus, 5 enfants |
+      | C5 | 2027 | 85800 | 0.01 | 8.55 | premier franc imposé | couple à deux revenus, 5 enfants |
+      | C5 | 2027 | 911400 | 29.89 | 272417.45 | bas de tranche médiane | couple à deux revenus, 5 enfants |
+      | C5 | 2027 | 913799 | 29.89 | 273134.50 | haut de tranche médiane | couple à deux revenus, 5 enfants |
+      | C5 | 2027 | 98106600 | 40.51 | 39742983.65 | bas de dernière tranche | couple à deux revenus, 5 enfants |
+      | C5 | 2027 | 99999999 | 40.51 | 40509999.55 | plafond de saisie | couple à deux revenus, 5 enfants |
+      | H1 | 2027 | 0 | 0.00 | 0.00 | revenu nul | famille monoparentale, 1 enfant |
+      | H1 | 2027 | 72599 | 0.00 | 0.00 | dernier franc sans impôt | famille monoparentale, 1 enfant |
+      | H1 | 2027 | 72600 | 0.06 | 43.55 | premier franc imposé | famille monoparentale, 1 enfant |
+      | H1 | 2027 | 885000 | 30.74 | 272049.00 | bas de tranche médiane | famille monoparentale, 1 enfant |
+      | H1 | 2027 | 887399 | 30.74 | 272786.45 | haut de tranche médiane | famille monoparentale, 1 enfant |
+      | H1 | 2027 | 98106600 | 40.52 | 39752794.30 | bas de dernière tranche | famille monoparentale, 1 enfant |
+      | H1 | 2027 | 99999999 | 40.52 | 40519999.55 | plafond de saisie | famille monoparentale, 1 enfant |
+      | H2 | 2027 | 0 | 0.00 | 0.00 | revenu nul | famille monoparentale, 2 enfants |
+      | H2 | 2027 | 90599 | 0.00 | 0.00 | dernier franc sans impôt | famille monoparentale, 2 enfants |
+      | H2 | 2027 | 90600 | 0.03 | 27.15 | premier franc imposé | famille monoparentale, 2 enfants |
+      | H2 | 2027 | 921000 | 30.41 | 280076.10 | bas de tranche médiane | famille monoparentale, 2 enfants |
+      | H2 | 2027 | 923399 | 30.41 | 280805.60 | haut de tranche médiane | famille monoparentale, 2 enfants |
+      | H2 | 2027 | 98106600 | 40.51 | 39742983.65 | bas de dernière tranche | famille monoparentale, 2 enfants |
+      | H2 | 2027 | 99999999 | 40.51 | 40509999.55 | plafond de saisie | famille monoparentale, 2 enfants |
+      | H3 | 2027 | 0 | 0.00 | 0.00 | revenu nul | famille monoparentale, 3 enfants |
+      | H3 | 2027 | 108599 | 0.00 | 0.00 | dernier franc sans impôt | famille monoparentale, 3 enfants |
+      | H3 | 2027 | 108600 | 0.01 | 10.85 | premier franc imposé | famille monoparentale, 3 enfants |
+      | H3 | 2027 | 957000 | 30.16 | 288631.20 | bas de tranche médiane | famille monoparentale, 3 enfants |
+      | H3 | 2027 | 959399 | 30.16 | 289354.70 | haut de tranche médiane | famille monoparentale, 3 enfants |
+      | H3 | 2027 | 98106600 | 40.51 | 39742983.65 | bas de dernière tranche | famille monoparentale, 3 enfants |
+      | H3 | 2027 | 99999999 | 40.51 | 40509999.55 | plafond de saisie | famille monoparentale, 3 enfants |
+      | H4 | 2027 | 0 | 0.00 | 0.00 | revenu nul | famille monoparentale, 4 enfants |
+      | H4 | 2027 | 127199 | 0.00 | 0.00 | dernier franc sans impôt | famille monoparentale, 4 enfants |
+      | H4 | 2027 | 127200 | 0.04 | 50.85 | premier franc imposé | famille monoparentale, 4 enfants |
+      | H4 | 2027 | 995400 | 29.96 | 298221.80 | bas de tranche médiane | famille monoparentale, 4 enfants |
+      | H4 | 2027 | 997799 | 29.96 | 298940.55 | haut de tranche médiane | famille monoparentale, 4 enfants |
+      | H4 | 2027 | 98106600 | 40.50 | 39733173.00 | bas de dernière tranche | famille monoparentale, 4 enfants |
+      | H4 | 2027 | 99999999 | 40.50 | 40499999.55 | plafond de saisie | famille monoparentale, 4 enfants |
+      | H5 | 2027 | 0 | 0.00 | 0.00 | revenu nul | famille monoparentale, 5 enfants |
+      | H5 | 2027 | 145199 | 0.00 | 0.00 | dernier franc sans impôt | famille monoparentale, 5 enfants |
+      | H5 | 2027 | 145200 | 0.02 | 29.00 | premier franc imposé | famille monoparentale, 5 enfants |
+      | H5 | 2027 | 1031400 | 29.74 | 306738.35 | bas de tranche médiane | famille monoparentale, 5 enfants |
+      | H5 | 2027 | 1033799 | 29.74 | 307451.80 | haut de tranche médiane | famille monoparentale, 5 enfants |
+      | H5 | 2027 | 98106600 | 40.49 | 39723362.30 | bas de dernière tranche | famille monoparentale, 5 enfants |
+      | H5 | 2027 | 99999999 | 40.49 | 40489999.55 | plafond de saisie | famille monoparentale, 5 enfants |

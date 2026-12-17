@@ -21,9 +21,20 @@ const REVENU_MAX = 99_999_999;
 const PERCEPTION = ['A', 'B', 'C', 'H'].flatMap((f) => [0, 1, 2, 3, 4, 5].map((n) => `${f}${n}`));
 const RECTIFICATION = [0, 1, 2, 3, 4, 5].map((n) => `Cr${n}`);
 
+/** Années où les publications de rectification (Cr0-Cr5) et H0 sont disponibles.
+ *  À étendre dès que l'AFC publie les barèmes de rectification 2027. */
+const ANNEES_RECTIFICATION = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+
 /** 80 % sur les années de l'écran, 20 % sur celles que seule l'API expose. */
-const annee = (h: Hasard) => (h.reel() < 0.8 ? h.parmi([2024, 2025, 2026]) : h.parmi([2018, 2019, 2020, 2021, 2022, 2023]));
-const perception = (h: Hasard): Demande => ({ annee: annee(h), bareme: h.parmi(PERCEPTION), revenuContribuable: 0 });
+const annee = (h: Hasard) => (h.reel() < 0.8 ? h.parmi([2025, 2026, 2027]) : h.parmi([2018, 2019, 2020, 2021, 2022, 2023, 2024]));
+const anneeRectification = (h: Hasard) => h.parmi(ANNEES_RECTIFICATION);
+const perception = (h: Hasard): Demande => {
+  const a = annee(h);
+  const bareme = h.parmi(PERCEPTION);
+  // H0 2027 : en attente de la publication de rectification
+  if (bareme === 'H0' && !ANNEES_RECTIFICATION.includes(a)) return { ...perception(h) };
+  return { annee: a, bareme, revenuContribuable: 0 };
+};
 const taxees = (tranches: Tranche[]) => tranches.slice(tranches.findIndex((t) => t.tauxCentiemes > 0));
 const borne = (r: number) => Math.min(REVENU_MAX, Math.max(0, r));
 
@@ -79,21 +90,21 @@ function troncature(h: Hasard): Demande {
 }
 
 function coupleSurLaFrontiere(h: Hasard): Demande {
-  const [a, bareme] = [annee(h), h.parmi(RECTIFICATION)];
+  const [a, bareme] = [anneeRectification(h), h.parmi(RECTIFICATION)];
   const t = h.reel() < 0.3 ? h.parmi(taxees(tranchesDe(a, bareme)).slice(0, 5)) : trancheCiblee(h, tranchesDe(a, bareme).slice(1));
   const [contribuable, conjoint] = repartir(h, revenuAnnuelMinimal(t) + h.entier(-1, 1));
   return { annee: a, bareme, revenuContribuable: contribuable, revenuConjoint: conjoint };
 }
 
 function coupleSurPrelevement(h: Hasard): Demande {
-  const [a, bareme] = [annee(h), h.parmi(RECTIFICATION)];
+  const [a, bareme] = [anneeRectification(h), h.parmi(RECTIFICATION)];
   const t = trancheCiblee(h, tranchesDe(a, `C${bareme.slice(2)}`).slice(1));
   return { annee: a, bareme, revenuContribuable: borne(revenuAnnuelMinimal(t) + h.entier(-1, 0)), revenuConjoint: h.entier(0, 300_000) };
 }
 
 /** Couples dont le solde frôle 0 : le signe du bilan y bascule. Le choix se fait sur l'oracle, sans appel. */
 function soldeProcheDeZero(h: Hasard): Demande {
-  const [a, bareme] = [annee(h), h.parmi(RECTIFICATION)];
+  const [a, bareme] = [anneeRectification(h), h.parmi(RECTIFICATION)];
   const candidats = Array.from({ length: 40 }, (): Demande => {
     const base = h.entier(30_000, 150_000);
     return { annee: a, bareme, revenuContribuable: base, revenuConjoint: base + h.entier(-500, 500) };
@@ -106,7 +117,7 @@ function soldeProcheDeZero(h: Hasard): Demande {
 }
 
 function extreme(h: Hasard): Demande {
-  const d = h.reel() < 0.3 ? { annee: annee(h), bareme: h.parmi(RECTIFICATION), revenuConjoint: h.parmi([0, 1, REVENU_MAX]) } : perception(h);
+  const d = h.reel() < 0.3 ? { annee: anneeRectification(h), bareme: h.parmi(RECTIFICATION), revenuConjoint: h.parmi([0, 1, REVENU_MAX]) } : perception(h);
   const derniere = tranchesDe(d.annee, d.bareme).at(-1)!;
   return { ...d, revenuContribuable: h.parmi([0, 1, 2, 11, 12, 13, REVENU_MAX, REVENU_MAX - 1, revenuAnnuelMinimal(derniere), revenuAnnuelMinimal(derniere) - 1]) };
 }
@@ -120,7 +131,7 @@ function decimal(h: Hasard): Demande {
 }
 
 function quelconque(h: Hasard): Demande {
-  const d = h.reel() < 0.3 ? { annee: annee(h), bareme: h.parmi(RECTIFICATION), revenuConjoint: Math.floor(10 ** (h.reel() * 6)) } : perception(h);
+  const d = h.reel() < 0.3 ? { annee: anneeRectification(h), bareme: h.parmi(RECTIFICATION), revenuConjoint: Math.floor(10 ** (h.reel() * 6)) } : perception(h);
   return { ...d, revenuContribuable: Math.floor(10 ** (h.reel() * 7.99)) };
 }
 

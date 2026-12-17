@@ -1,8 +1,8 @@
 import { resultatAttendu } from '../domaine/oracle.ts';
 import { CalculRefuse, type Calculette, type Demande, type Resultat } from './port.ts';
 
-const ANNEES = [2024, 2025, 2026];
-const ANNEES_API = [2018, 2019, 2020, 2021, 2022, 2023, ...ANNEES];
+const ANNEES = [2025, 2026, 2027];
+const ANNEES_API = [2018, 2019, 2020, 2021, 2022, 2023, 2024, ...ANNEES];
 const BAREMES = ['A', 'B', 'C', 'H', 'Cr'].flatMap((f) => [0, 1, 2, 3, 4, 5].map((n) => `${f}${n}`));
 
 /**

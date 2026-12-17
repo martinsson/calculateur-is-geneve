@@ -166,7 +166,7 @@ When('j\'attends le taux de change de {int}', async function (this: Monde, annee
 // --- Simulateur de backend : pour les situations impossibles à provoquer sur le service réel.
 Given('le backend répond sans jeton aux listes et au taux de change', async function (this: Monde) {
   const json = (r: Route, corps: unknown) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(corps) });
-  await this.ui.page.route('**/bareme/lastPeriod/**', (r) => json(r, [2024, 2025, 2026]));
+  await this.ui.page.route('**/bareme/lastPeriod/**', (r) => json(r, [2025, 2026, 2027]));
   await this.ui.page.route('**/bareme/list/**', (r) => json(r, [{ id: 1, code: 'A0' }]));
   await this.ui.page.route('**/titre/coursAnnuel/**', (r) => json(r, { valeurMoyen: 1, valeurCloture: 1 }));
 });
