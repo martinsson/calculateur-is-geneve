@@ -38,3 +38,11 @@ Avec `CALCULETTE_DELAI_MS=0` et `CALCULETTE_PAS_EXHAUSTIF=1`, le balayage couvre
 | `docs/` | Connaissance fonctionnelle, API, front, anomalies, conception des tests |
 
 Commencer par `docs/fonctionnel.md`, puis `docs/anomalies.md`. La réécriture : `docs/perimetre-reecriture.md`, `docs/architecture-reecriture.md`, et `reecriture/LANCEMENT.md` pour lancer une expérience.
+
+## Mise à jour annuelle
+
+Dès que l'AFC publie les PDFs de rectification 2027, il faudra :
+1. Télécharger les PDFs dans `testdata/baremes/sources/`
+2. Relancer `python3 tools/exporter_baremes.py` pour régénérer les CSVs
+3. Étendre `ANNEES_RECTIFICATION` dans `generer-exemples.ts` et `generateur.ts`
+4. Relancer `npm run generer:exemples`
